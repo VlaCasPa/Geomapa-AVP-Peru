@@ -45,4 +45,4 @@ Geomapa-AVP-Peru/
     ├── VIADUCTO.geojson
     ├── PEAJES.geojson
     ├── CRUCES.geojson
-    └── DISTRITOS DE LIMA Y CALLAO (2).geojson
+    └── DISTRITOS DE LIMA Y CALLAO.geojson
