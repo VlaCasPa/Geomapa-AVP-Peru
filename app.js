@@ -1,708 +1,928 @@
-:root {
-  --navy: #0f172a;
-  --navy-light: #1e293b;
-  --primary: #0284c7;
-  --primary-dark: #0369a1;
-  --t1: #eab308;
-  --t1-soft: #fef9c3;
-  --t2: #10b981;
-  --t2-soft: #d1fae5;
-  --t3: #0284c7;
-  --t3-soft: #e0f2fe;
-  --bg: #e2e8f0;
-  --card: #ffffff;
-  --text: #0f172a;
-  --muted: #475569;
-  --border: #94a3b8;
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAnalytics, logEvent } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, doc, setDoc, getDoc, updateDoc, increment, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+// 1. CONFIGURACIÓN DE FIREBASE (geomapa-anillo-vial-peru)
+const firebaseConfig = {
+  apiKey: "AIzaSyBMQkYlsGnUFRUW525jjHGCkO1YjFn-_b4",
+  authDomain: "geomapa-anillo-vial-peru.firebaseapp.com",
+  projectId: "geomapa-anillo-vial-peru",
+  storageBucket: "geomapa-anillo-vial-peru.firebasestorage.app",
+  messagingSenderId: "531559068142",
+  appId: "1:531559068142:web:f984204182111da1c15eff",
+  measurementId: "G-X0FSRK7RBJ"
+};
+
+let app, analytics = null, auth = null, db = null, provider = null;
+try {
+  app = initializeApp(firebaseConfig);
+  auth = getAuth(app);
+  db = getFirestore(app);
+  provider = new GoogleAuthProvider();
+  try { analytics = getAnalytics(app); } catch (_) {}
+} catch (e) {
+  console.warn("Firebase en modo contingencia:", e);
 }
 
-* { box-sizing: border-box; margin: 0; padding: 0; }
-body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); height: 100vh; overflow: hidden; }
-.hidden { display: none !important; }
-
-/* MAPAS BASE GOOGLE (GRIS SUAVE Y SATÉLITE ATENUADO) */
-.google-gray-tiles {
-  filter: grayscale(100%) contrast(92%) brightness(101%);
-}
-.google-sat-tiles {
-  opacity: 0.62;
-  filter: contrast(88%) saturate(75%) brightness(97%);
-}
-
-/* CONMUTADOR DE MAPA BASE FLOTANTE */
-.basemap-switch {
-  position: absolute; top: 12px; right: 14px; z-index: 500;
-  display: flex; background: #1e293b; padding: 4px;
-  border-radius: 9px; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.28); border: 1px solid #475569;
-}
-.bm-btn {
-  border: none; background: transparent; padding: 5px 10px; border-radius: 6px;
-  font-size: 11px; font-weight: 700; color: #cbd5e1; cursor: pointer; transition: 0.15s;
-}
-.bm-btn.active { background: #38bdf8; color: #0f172a; }
-
-/* ETIQUETAS DE TRAMOS (ÁMBAR / ESMERALDA / CELESTE) */
-.leaflet-div-icon.tramo-label-wrapper {
-  background: transparent !important;
-  border: none !important;
-  width: max-content !important;
-  height: auto !important;
-}
-.tramo-map-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  width: max-content;
-  border: 2px solid #0f172a;
-  border-radius: 8px;
-  padding: 5px 11px;
-  font-family: 'Inter', sans-serif;
-  font-size: 11.5px;
-  font-weight: 800;
-  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.25);
-  white-space: nowrap;
-  letter-spacing: 0.2px;
-}
-.tramo-map-label.lbl-t1 { border-color: #ca8a04; color: #713f12; background: rgba(254, 249, 195, 0.97); }
-.tramo-map-label.lbl-t2 { border-color: #059669; color: #064e3b; background: rgba(209, 250, 229, 0.97); }
-.tramo-map-label.lbl-t3 { border-color: #0284c7; color: #0c4a6e; background: rgba(224, 242, 254, 0.97); }
-
-.tunnel-portal-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  width: max-content;
-  background: #0f172a;
-  color: #ffffff;
-  border: 2px solid #f8fafc;
-  border-radius: 7px;
-  padding: 3px 8px;
-  font-family: 'Inter', sans-serif;
-  font-size: 10.5px;
-  font-weight: 800;
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
-  white-space: nowrap;
-}
-
-.struct-badge-icon {
-  display: flex; align-items: center; justify-content: center;
-  border-radius: 50%; border: 2px solid #ffffff;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.35);
-  font-weight: 800; font-size: 10px; font-family: 'Inter', sans-serif;
-}
-
-/* MODALES */
-.modal-backdrop {
-  position: fixed; inset: 0; background: rgba(15, 23, 42, 0.8); backdrop-filter: blur(6px);
-  display: flex; align-items: center; justify-content: center; z-index: 9999; padding: 16px;
-}
-.modal-card {
-  background: var(--card); max-width: 550px; width: 100%; border-radius: 16px; padding: 26px;
-  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35); border: 1px solid var(--border);
-  max-height: 92vh; overflow-y: auto;
-}
-.modal-card.wide { max-width: 780px; }
-.modal-header-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-.btn-close { background: none; border: none; font-size: 26px; cursor: pointer; color: var(--muted); }
-.modal-badge {
-  display: inline-block; background: #e0f2fe; color: var(--primary-dark); font-size: 11px;
-  font-weight: 700; padding: 4px 10px; border-radius: 999px; letter-spacing: 0.4px; margin-bottom: 10px;
-}
-.modal-card h1, .modal-card h2 { font-size: 20px; font-weight: 800; color: var(--navy); margin-bottom: 8px; }
-.modal-subtitle { font-size: 13.5px; color: var(--muted); line-height: 1.5; margin-bottom: 14px; }
-.disclaimer-box {
-  background: #f8fafc; border-left: 4px solid var(--primary); padding: 11px 14px; border-radius: 8px;
-  font-size: 12px; color: #334155; margin-bottom: 14px; line-height: 1.45;
-}
-.disclaimer-box ul { margin-left: 16px; margin-top: 5px; }
-.disclaimer-box li { margin-bottom: 4px; }
-.profile-select-group { margin-bottom: 14px; }
-.profile-select-group label { display: block; font-size: 12.5px; font-weight: 600; margin-bottom: 6px; color: var(--navy); }
-.profile-select-group select, select, textarea {
-  width: 100%; padding: 10px 12px; border: 1.5px solid #94a3b8; border-radius: 8px; font-family: inherit; font-size: 13px; background: #fff;
-}
-.btn-google {
-  width: 100%; display: flex; align-items: center; justify-content: center; gap: 10px;
-  background: var(--navy); color: #fff; border: none; padding: 12px; border-radius: 10px;
-  font-size: 14px; font-weight: 600; cursor: pointer; transition: 0.2s;
-}
-.btn-google:hover { background: var(--primary-dark); }
-.btn-google img { width: 18px; height: 18px; background: #fff; border-radius: 50%; padding: 2px; }
-
-.btn-guest {
-  width: 100%; margin-top: 9px; background: #f8fafc; color: #334155; border: 1.5px solid #cbd5e1;
-  padding: 10px; border-radius: 10px; font-size: 12.5px; font-weight: 700; cursor: pointer; transition: 0.2s;
-}
-.btn-guest:hover { background: #e2e8f0; color: var(--navy); }
-
-.auth-error { color: #dc2626; font-size: 12px; margin-top: 8px; text-align: center; }
-.modal-footer { margin-top: 14px; padding-top: 10px; border-top: 1px solid #e2e8f0; font-size: 11.5px; color: var(--muted); text-align: center; }
-
-/* TOPBAR */
-.app-shell { display: flex; flex-direction: column; height: 100vh; }
-.topbar {
-  height: 58px; background: var(--navy); color: #fff; display: flex; align-items: center;
-  justify-content: space-between; padding: 0 18px; border-bottom: 1px solid #334155; flex-shrink: 0; gap: 10px;
-}
-.topbar-brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
-.brand-dot { width: 11px; height: 11px; border-radius: 50%; background: #38bdf8; box-shadow: 0 0 10px #38bdf8; flex-shrink: 0; }
-.brand-title { display: flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 700; letter-spacing: 0.3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.version-pill {
-  background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.45);
-  font-size: 10px; font-weight: 800; padding: 1px 7px; border-radius: 999px; letter-spacing: 0.3px;
-}
-.brand-sub { display: block; font-size: 11px; color: #94a3b8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.topbar-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
-.visit-pill {
-  background: rgba(255,255,255,0.08); padding: 5px 10px; border-radius: 999px; font-size: 12px;
-  display: flex; align-items: center; gap: 6px; white-space: nowrap;
-}
-.pulse-green { width: 8px; height: 8px; border-radius: 50%; background: #10b981; }
-.btn-topbar-icon {
-  display: flex; align-items: center; gap: 6px; background: rgba(255,255,255,0.12); color: #f8fafc;
-  border: 1px solid #475569; padding: 6px 11px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap;
-}
-.btn-topbar-icon:hover { background: rgba(255,255,255,0.22); }
-.btn-sustento {
-  background: var(--primary); color: #fff; border: none; padding: 7px 13px;
-  border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; transition: 0.2s; white-space: nowrap;
-}
-.btn-sustento:hover { background: var(--primary-dark); }
-.user-chip {
-  display: flex; align-items: center; gap: 7px; background: var(--navy-light); padding: 4px 10px 4px 5px;
-  border-radius: 999px; font-size: 12px;
-}
-.user-chip img { width: 24px; height: 24px; border-radius: 50%; }
-#btn-logout { background: none; border: none; color: #94a3b8; font-size: 16px; cursor: pointer; margin-left: 2px; }
-
-/* WORKSPACE */
-.workspace { display: flex; flex: 1; overflow: hidden; }
-.map-pane { position: relative; flex: 1; height: 100%; background: #cbd5e1; }
-#map { width: 100%; height: 100%; z-index: 1; }
-
-.tramo-bar {
-  position: absolute; top: 12px; left: 54px; z-index: 500; display: flex; gap: 6px;
-  background: #f8fafc; padding: 6px; border-radius: 10px; box-shadow: 0 6px 18px rgba(15, 23, 42, 0.2);
-  border: 1.5px solid #94a3b8; width: fit-content; max-width: calc(100% - 210px); overflow-x: auto;
-}
-.tramo-btn {
-  border: 1px solid transparent; background: transparent; padding: 6px 10px; border-radius: 7px; font-size: 11.5px;
-  font-weight: 700; color: #334155; cursor: pointer; display: flex; align-items: center; gap: 5px; white-space: nowrap;
-}
-.tramo-btn.active { background: var(--navy); color: #fff; }
-.pill-dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
-
-.layers-card {
-  position: absolute; bottom: 22px; left: 14px; z-index: 500; background: #f1f5f9;
-  border-radius: 12px; width: 274px; box-shadow: 0 10px 28px rgba(15, 23, 42, 0.24); border: 1.5px solid #64748b;
-  font-size: 12px; overflow: hidden;
-}
-.layers-header {
-  background: #1e293b; color: #fff; padding: 9px 12px; font-weight: 700; display: flex;
-  justify-content: space-between; align-items: center; cursor: pointer;
-}
-.layers-header button { background: none; border: none; color: #38bdf8; font-size: 16px; cursor: pointer; font-weight: 800; }
-.layers-body { padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; max-height: 380px; overflow-y: auto; background: #f8fafc; }
-.layers-group-title { font-size: 10.5px; font-weight: 800; text-transform: uppercase; color: #475569; letter-spacing: 0.4px; }
-.layers-body hr { border: none; border-top: 1px solid #cbd5e1; margin: 2px 0; }
-.layer-item { display: flex; align-items: center; gap: 8px; cursor: pointer; color: #0f172a; font-weight: 500; }
-.swatch { width: 16px; height: 6px; border-radius: 2px; display: inline-block; flex-shrink: 0; }
-.ico-legend {
-  width: 18px; height: 18px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
-  font-size: 9px; font-weight: 800; flex-shrink: 0;
-}
-.edi-micro-note { font-size: 10px; color: #475569; line-height: 1.35; margin-top: 4px; border-top: 1px dashed #94a3b8; padding-top: 5px; }
-
-/* DASHBOARD DERECHO */
-.dashboard-pane {
-  width: 465px; max-width: 100%; background: #e2e8f0; border-left: 2px solid #94a3b8;
-  display: flex; flex-direction: column; height: 100%; overflow: hidden;
-}
-.quick-search-bar {
-  display: flex; align-items: center; padding: 8px 12px; background: #f1f5f9;
-  border-bottom: 1px solid #cbd5e1; gap: 6px; flex-shrink: 0;
-}
-.quick-search-bar input {
-  flex: 1; padding: 7px 10px; border: 1.5px solid #94a3b8; border-radius: 8px;
-  font-size: 12px; font-family: inherit; outline: none; background: #ffffff;
-}
-.quick-search-bar input:focus { border-color: var(--primary); }
-#btn-clear-search {
-  background: #ffffff; border: 1px solid #94a3b8; border-radius: 6px; width: 26px; height: 28px;
-  cursor: pointer; color: #475569; font-size: 15px;
-}
-
-.tabs-nav {
-  display: flex; border-bottom: 1.5px solid #94a3b8; background: #f8fafc; flex-shrink: 0;
-  overflow-x: auto; scrollbar-width: none;
-}
-.tabs-nav::-webkit-scrollbar { display: none; }
-.tab-btn {
-  flex: 1; padding: 10px 5px; border: none; background: none; font-size: 11px; font-weight: 700;
-  color: #475569; cursor: pointer; border-bottom: 3px solid transparent; transition: 0.15s; white-space: nowrap;
-}
-.tab-btn.active { color: var(--primary-dark); border-bottom-color: var(--primary); background: #e0f2fe; }
-.tab-btn.tab-env-highlight { position: relative; }
-.tab-dot-new {
-  display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #10b981;
-  margin-left: 3px; vertical-align: middle;
-}
-.tab-content { display: none; padding: 14px; overflow-y: auto; flex: 1; }
-.tab-content.active { display: block; }
-
-.kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
-.kpi-card { border-radius: 12px; padding: 12px; border: 1.5px solid #94a3b8; background: #fff; box-shadow: 0 3px 8px rgba(15,23,42,0.06); }
-.kpi-amber { background: #fefce8; border-color: #eab308; }
-.kpi-sky { background: #f0f9ff; border-color: #38bdf8; }
-.kpi-emerald { background: #ecfdf5; border-color: #10b981; }
-.kpi-violet { background: #f5f3ff; border-color: #a78bfa; }
-.kpi-label { display: block; font-size: 11px; font-weight: 600; color: #475569; margin-bottom: 3px; }
-.kpi-value { display: block; font-size: 17.5px; font-weight: 800; color: var(--navy); }
-.kpi-note { display: block; font-size: 10.5px; color: #64748b; margin-top: 2px; }
-
-.card-section {
-  background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 14px; margin-bottom: 14px;
-  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06);
-}
-.card-section h3 { font-size: 13.5px; font-weight: 800; color: var(--navy); margin-bottom: 8px; padding-bottom: 6px; border-bottom: 1px solid #e2e8f0; }
-.small-muted { font-size: 12px; color: var(--muted); margin-bottom: 10px; line-height: 1.4; }
-
-.capex-bars { display: flex; flex-direction: column; gap: 7px; margin-bottom: 10px; }
-.bar-row { display: flex; align-items: center; gap: 8px; font-size: 12px; }
-.bar-row span { width: 36px; font-weight: 700; color: #334155; }
-.bar-track { flex: 1; height: 9px; background: #e2e8f0; border-radius: 99px; overflow: hidden; }
-.bar-fill { height: 100%; border-radius: 99px; }
-.bar-row strong { width: 76px; text-align: right; font-size: 11.5px; color: var(--navy); }
-.finance-badges { display: flex; flex-wrap: wrap; gap: 6px; font-size: 11px; color: #334155; }
-.finance-badges span { background: #f1f5f9; border: 1px solid #cbd5e1; padding: 4px 8px; border-radius: 6px; }
-
-/* PILARES DE INGENIERÍA CON ACENTO CROMÁTICO */
-.pillars-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.pillar-box {
-  background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 10px;
-  display: flex; flex-direction: column; gap: 4px;
-}
-.pillar-box.p-sky { background: #f0f9ff; border-color: #bae6fd; }
-.pillar-box.p-emerald { background: #ecfdf5; border-color: #a7f3d0; }
-.pillar-box.p-amber { background: #fefce8; border-color: #fef08a; }
-.pillar-box.p-violet { background: #f5f3ff; border-color: #ddd6fe; }
-
-.pillar-ico {
-  display: inline-block; width: fit-content; background: var(--navy); color: #fff;
-  font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 5px;
-}
-.pillar-box strong { font-size: 12px; color: var(--navy); }
-.pillar-box span { font-size: 11px; color: #334155; line-height: 1.35; }
-
-/* ==========================================================================
-   ESTILOS NUEVO MÓDULO v2.0: AMBIENTAL, HITOS & CONECTIVIDAD (SOBRIO Y DIDÁCTICO)
-   ========================================================================== */
-.env-hero-banner {
-  background: linear-gradient(135deg, #064e3b 0%, #0f172a 100%);
-  color: #ffffff; border-radius: 12px; padding: 14px 15px; margin-bottom: 14px;
-  border: 1px solid #10b981; box-shadow: 0 4px 14px rgba(6, 78, 59, 0.2);
-}
-.env-hero-top {
-  display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; flex-wrap: wrap;
-}
-.env-status-pill {
-  display: inline-flex; align-items: center; gap: 5px; background: rgba(16, 185, 129, 0.22);
-  color: #a7f3d0; border: 1px solid #34d399; font-size: 10px; font-weight: 800;
-  padding: 3px 9px; border-radius: 999px; letter-spacing: 0.4px;
-}
-.env-waipa-tag {
-  font-size: 10px; font-weight: 700; color: #fde047; background: rgba(234, 179, 8, 0.16);
-  border: 1px solid rgba(250, 204, 21, 0.45); padding: 2px 8px; border-radius: 6px;
-}
-.env-hero-banner h3 { font-size: 14.5px; font-weight: 800; color: #ffffff; margin-bottom: 5px; }
-.env-hero-banner p { font-size: 11.8px; color: #cbd5e1; line-height: 1.45; margin-bottom: 10px; }
-.btn-env-map-focus {
-  width: 100%; display: flex; align-items: center; justify-content: center; gap: 7px;
-  background: #10b981; color: #064e3b; border: none; padding: 8px 12px; border-radius: 8px;
-  font-size: 12px; font-weight: 800; cursor: pointer; transition: 0.18s;
-}
-.btn-env-map-focus:hover { background: #34d399; color: #022c22; }
-
-/* SEMÁFORO DE MADUREZ TÉCNICO-AMBIENTAL POR TRAMO */
-.env-tramo-list { display: flex; flex-direction: column; gap: 8px; }
-.env-tramo-card {
-  border-radius: 10px; padding: 10px 12px; border: 1.5px solid #cbd5e1; background: #f8fafc;
-}
-.env-tramo-card.approved-t1 {
-  background: #ecfdf5; border-color: #10b981; border-left: 5px solid #059669;
-}
-.env-tramo-head {
-  display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 4px; flex-wrap: wrap;
-}
-.env-tramo-head strong { font-size: 12.2px; color: var(--navy); }
-.badge-approved {
-  background: #059669; color: #ffffff; font-size: 10px; font-weight: 800;
-  padding: 2px 8px; border-radius: 999px; letter-spacing: 0.2px;
-}
-.badge-progress {
-  background: #e0f2fe; color: #0369a1; border: 1px solid #7dd3fc;
-  font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 999px;
-}
-.env-tramo-card p { font-size: 11.5px; color: #334155; line-height: 1.4; }
-
-/* DIAGRAMA VISUAL DEL CORREDOR TRAMO I (8.7 KM) */
-.eiad-corridor-box {
-  background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 10px; margin-bottom: 10px;
-}
-.eiad-svg { width: 100%; height: auto; display: block; }
-.env-specs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.env-spec-item {
-  background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 9px; padding: 9px 10px;
-  display: flex; align-items: flex-start; gap: 8px;
-}
-.env-spec-ico {
-  width: 26px; height: 26px; border-radius: 7px; display: flex; align-items: center; justify-content: center;
-  flex-shrink: 0; font-size: 13px;
-}
-.env-spec-item strong { display: block; font-size: 11.5px; color: var(--navy); margin-bottom: 2px; }
-.env-spec-item span { display: block; font-size: 10.8px; color: #475569; line-height: 1.35; }
-
-/* TARJETAS DE IMPACTO SOCIOECONÓMICO Y TIEMPOS DE VIAJE */
-.impact-metrics-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
-.impact-tile {
-  border-radius: 10px; padding: 10px; border: 1.5px solid #cbd5e1; background: #f8fafc;
-}
-.impact-tile.it-sky { background: #f0f9ff; border-color: #7dd3fc; }
-.impact-tile.it-amber { background: #fefce8; border-color: #fde047; }
-.impact-tile.it-emerald { background: #ecfdf5; border-color: #6ee7b7; }
-.impact-tile.it-violet { background: #f5f3ff; border-color: #c4b5fd; }
-.impact-num { display: block; font-size: 16.5px; font-weight: 800; color: var(--navy); }
-.impact-lbl { display: block; font-size: 10.8px; color: #334155; line-height: 1.3; margin-top: 2px; }
-
-.travel-times-strip {
-  display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
-}
-.tt-card {
-  background: #0f172a; color: #ffffff; border-radius: 9px; padding: 8px 6px; text-align: center;
-  border-bottom: 3px solid #10b981;
-}
-.tt-route { display: block; font-size: 9.8px; color: #cbd5e1; line-height: 1.25; margin-bottom: 3px; font-weight: 600; }
-.tt-min { display: block; font-size: 14px; font-weight: 800; color: #34d399; }
-
-.calp-highlight-box {
-  display: flex; align-items: center; gap: 11px; background: #ecfdf5; border: 1.5px solid #10b981;
-  border-radius: 10px; padding: 10px 12px;
-}
-.calp-ico-badge {
-  width: 36px; height: 36px; border-radius: 9px; background: #059669; color: #ffffff;
-  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-}
-.calp-highlight-box strong { display: block; font-size: 12.2px; color: #064e3b; margin-bottom: 2px; }
-.calp-highlight-box span { display: block; font-size: 11.2px; color: #065f46; line-height: 1.35; }
-
-.pmo-author-note {
-  background: #f8fafc; border-left: 3px solid #0284c7; padding: 8px 10px; border-radius: 6px;
-  font-size: 10.8px; color: #475569; line-height: 1.4;
-}
-
-/* TRAMOS Y TABLA COLOREADA POR TRAMO */
-.tramo-visual-bars { display: flex; flex-direction: column; gap: 10px; }
-.tv-row { background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 8px; padding: 8px 10px; transition: 0.2s; }
-.tv-row.active-highlight { border-color: var(--navy); background: #e0f2fe; box-shadow: 0 0 0 2px rgba(2,132,199,0.2); }
-.tv-head { display: flex; justify-content: space-between; align-items: center; font-size: 11.5px; margin-bottom: 5px; }
-.tag-t1 { background: #fef9c3; color: #713f12; font-weight: 700; padding: 2px 7px; border-radius: 5px; border: 1px solid #fde047; }
-.tag-t2 { background: #d1fae5; color: #064e3b; font-weight: 700; padding: 2px 7px; border-radius: 5px; border: 1px solid #6ee7b7; }
-.tag-t3 { background: #e0f2fe; color: #075985; font-weight: 700; padding: 2px 7px; border-radius: 5px; border: 1px solid #7dd3fc; }
-.tv-track { height: 8px; background: #e2e8f0; border-radius: 99px; overflow: hidden; }
-.tv-fill { height: 100%; border-radius: 99px; }
-
-.mini-table { width: 100%; border-collapse: collapse; font-size: 12px; }
-.mini-table th, .mini-table td { padding: 7px 8px; border: 1px solid #cbd5e1; text-align: center; }
-.mini-table th:first-child, .mini-table td:first-child { text-align: left; background: #f8fafc; }
-.colored-table th.col-t1-head { background: #ca8a04; color: #fff; }
-.colored-table th.col-t2-head { background: #059669; color: #fff; }
-.colored-table th.col-t3-head { background: #0284c7; color: #fff; }
-.colored-table td.col-t1 { background: #fefce8; font-weight: 600; color: #713f12; }
-.colored-table td.col-t2 { background: #ecfdf5; font-weight: 600; color: #064e3b; }
-.colored-table td.col-t3 { background: #f0f9ff; font-weight: 600; color: #0c4a6e; }
-
-.ps-bar { display: flex; height: 24px; border-radius: 7px; overflow: hidden; font-size: 11px; font-weight: 700; color: #fff; margin-bottom: 10px; }
-.ps-bar div { display: flex; align-items: center; justify-content: center; }
-.ps-cards { display: flex; flex-direction: column; gap: 7px; font-size: 11.8px; line-height: 1.4; }
-.ps-item { padding: 8px 10px; border-radius: 8px; border: 1px solid #cbd5e1; background: #f8fafc; }
-.b-t1 { border-left: 4px solid #eab308; background: #fefce8; }
-.b-t2 { border-left: 4px solid #10b981; background: #ecfdf5; }
-.b-t3 { border-left: 4px solid #0284c7; background: #f0f9ff; }
-
-.district-selector-box { margin-bottom: 12px; background: #fff; border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 12px; box-shadow: 0 2px 6px rgba(15,23,42,0.05); }
-.district-selector-box label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 6px; color: var(--navy); }
-.district-panel { background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 14px; box-shadow: 0 3px 10px rgba(15,23,42,0.06); }
-.dist-hero { padding: 12px; border-radius: 10px; margin-bottom: 12px; border: 1px solid rgba(0,0,0,0.08); }
-.dist-hero h4 { font-size: 15.5px; font-weight: 800; color: var(--navy); margin-bottom: 4px; }
-.dist-tramo-pill { display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 99px; background: #fff; color: var(--navy); margin-bottom: 8px; }
-.dist-hero p { font-size: 12.2px; color: #1e293b; line-height: 1.45; }
-.dist-cards-list { display: flex; flex-direction: column; gap: 8px; }
-.dist-benefit-card {
-  display: flex; align-items: flex-start; gap: 10px; background: #f8fafc; border: 1px solid #cbd5e1;
-  border-radius: 9px; padding: 10px; font-size: 12px; line-height: 1.4;
-}
-.dist-benefit-ico { font-size: 18px; flex-shrink: 0; }
-
-/* GESTIÓN Y PLAZOS CON PROGRESIÓN CROMÁTICA */
-.timeline-flow { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; }
-.tl-badge {
-  display: inline-block; background: linear-gradient(90deg, #0f172a, #0369a1); color: #fff;
-  font-size: 11px; font-weight: 700; padding: 6px 11px; border-radius: 7px; width: 100%;
-}
-.tl-step {
-  display: flex; align-items: center; gap: 10px; border-radius: 9px; padding: 9px 11px; font-size: 12px;
-  border: 1.5px solid #cbd5e1;
-}
-.tl-step.step-c1 { background: #f0f9ff; border-color: #bae6fd; }
-.tl-step.step-c2 { background: #fefce8; border-color: #fef08a; }
-.tl-step.step-c3 { background: #f5f3ff; border-color: #ddd6fe; }
-.tl-step.step-c4 { background: #ecfdf5; border-color: #a7f3d0; font-weight: 600; }
-
-.tl-num {
-  width: 23px; height: 23px; border-radius: 50%; color: #fff;
-  font-weight: 800; font-size: 11px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-}
-.modal-triggers-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.btn-schema {
-  display: flex; align-items: center; gap: 9px; border: 1.5px solid #cbd5e1;
-  border-radius: 10px; padding: 10px; text-align: left; cursor: pointer; transition: 0.15s;
-}
-.btn-schema.schema-amber { background: #fefce8; border-color: #fde047; }
-.btn-schema.schema-amber:hover { background: #fef9c3; border-color: #eab308; }
-.btn-schema.schema-emerald { background: #ecfdf5; border-color: #6ee7b7; }
-.btn-schema.schema-emerald:hover { background: #d1fae5; border-color: #10b981; }
-.schema-badge-ico {
-  width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-}
-.btn-schema strong { display: block; font-size: 12px; color: var(--navy); }
-.btn-schema span { display: block; font-size: 10.5px; color: #334155; }
-
-/* GUÍA RÁPIDA Y GLOSARIO */
-.guide-steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-.guide-step-box { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 12px; font-size: 12px; line-height: 1.45; }
-.gs-num { display: inline-block; background: var(--primary); color: #fff; font-size: 10px; font-weight: 800; padding: 2px 8px; border-radius: 99px; margin-bottom: 6px; }
-.guide-step-box strong { display: block; font-size: 13px; color: var(--navy); margin-bottom: 4px; }
-.glossary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 12px; background: #f8fafc; padding: 12px; border-radius: 10px; border: 1px solid #cbd5e1; }
-
-.btn-primary {
-  margin-top: 10px; width: 100%; background: var(--primary); color: #fff; border: none; padding: 11px;
-  border-radius: 8px; font-weight: 700; font-size: 13px; cursor: pointer;
-}
-.btn-primary:hover { background: var(--primary-dark); }
-
-.panel-footer {
-  padding: 10px 14px; background: #f1f5f9; border-top: 1.5px solid #94a3b8; font-size: 11px;
-  color: #334155; text-align: center; flex-shrink: 0;
-}
-.panel-footer a { color: var(--primary-dark); text-decoration: none; font-weight: 700; }
-
-/* MÓDULO DE LECTURA AMPLIADO DEL SUSTENTO TÉCNICO */
-.reader-backdrop {
-  position: fixed; inset: 0; background: rgba(15, 23, 42, 0.86); backdrop-filter: blur(5px);
-  z-index: 9500; display: flex; justify-content: center; overflow-y: auto; padding: 18px 14px;
-}
-.reader-container {
-  background: #ffffff; width: 94%; max-width: 1200px; border-radius: 16px;
-  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45); display: flex; flex-direction: column;
-  max-height: calc(100vh - 36px); overflow: hidden; border: 1px solid #cbd5e1;
-}
-.reader-topbar {
-  background: var(--navy); color: #fff; padding: 14px 24px; display: flex;
-  justify-content: space-between; align-items: center; gap: 16px; flex-shrink: 0;
-}
-.reader-topbar-info { display: flex; flex-direction: column; gap: 3px; }
-.reader-pill { font-size: 10.5px; font-weight: 700; color: #38bdf8; letter-spacing: 0.5px; }
-.reader-topbar-info strong { font-size: 14.5px; font-weight: 700; }
-.reader-topbar-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
-.btn-reader-secondary {
-  background: rgba(255,255,255,0.1); color: #e2e8f0; border: 1px solid #475569;
-  padding: 8px 14px; border-radius: 8px; font-size: 12.5px; font-weight: 600; cursor: pointer;
-}
-.btn-reader-close {
-  background: #ffffff; color: var(--navy); border: none; padding: 8px 16px;
-  border-radius: 8px; font-size: 12.5px; font-weight: 700; cursor: pointer;
-}
-.btn-reader-close:hover { background: #e0f2fe; color: var(--primary-dark); }
-
-.reader-body { padding: 36px 48px; overflow-y: auto; line-height: 1.7; color: #1e293b; font-size: 14.2px; }
-.doc-cover { border-bottom: 2px solid #e2e8f0; padding-bottom: 24px; margin-bottom: 28px; }
-.doc-kicker { font-size: 11.5px; font-weight: 700; color: var(--primary-dark); letter-spacing: 0.6px; margin-bottom: 8px; }
-.doc-cover h1 { font-size: 26px; font-weight: 800; color: var(--navy); line-height: 1.25; margin-bottom: 12px; }
-.doc-lead { font-size: 15px; color: var(--muted); line-height: 1.6; margin-bottom: 18px; }
-.doc-meta-strip {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px;
-  background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 12px 16px; font-size: 12.5px;
-}
-.doc-meta-strip span { color: var(--muted); }
-.doc-meta-strip a { color: var(--primary-dark); font-weight: 600; text-decoration: none; }
-
-.doc-section { margin-bottom: 34px; }
-.doc-section h2 {
-  font-size: 18.5px; font-weight: 800; color: var(--navy); margin-bottom: 12px;
-  padding-bottom: 6px; border-bottom: 1.5px solid #e2e8f0;
-}
-.doc-section p { margin-bottom: 12px; }
-
-.doc-kpi-banner { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 18px; }
-.dk-item {
-  background: #f8fafc; border: 1px solid #cbd5e1; border-top: 4px solid var(--primary);
-  border-radius: 10px; padding: 14px; text-align: center;
-}
-.dk-item strong { display: block; font-size: 20px; font-weight: 800; color: var(--navy); margin-bottom: 4px; }
-.dk-item span { font-size: 11.5px; color: var(--muted); line-height: 1.35; display: block; }
-
-.table-wrapper { overflow-x: auto; margin: 16px 0 22px; border: 1px solid #cbd5e1; border-radius: 10px; }
-.doc-table { width: 100%; border-collapse: collapse; font-size: 12.8px; line-height: 1.5; }
-.doc-table th { background: var(--navy); color: #fff; text-align: left; padding: 11px 14px; font-weight: 700; }
-.doc-table td { padding: 11px 14px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
-.doc-table tr:nth-child(even) td { background: #f8fafc; }
-
-.charts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 10px; }
-.chart-card { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 12px; padding: 18px; }
-.chart-card h4 { font-size: 14px; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
-.chart-sub { font-size: 12px; color: var(--muted); margin-bottom: 14px; }
-.svg-chart { width: 100%; height: auto; display: block; }
-
-.stacked-visual { display: flex; flex-direction: column; gap: 12px; }
-.sv-label { font-size: 12px; font-weight: 600; color: #334155; }
-.sv-bar { display: flex; height: 30px; border-radius: 8px; overflow: hidden; font-size: 11.5px; font-weight: 700; color: #fff; }
-.sv-bar div { display: flex; align-items: center; justify-content: center; white-space: nowrap; padding: 0 6px; }
-.sv-stats { display: grid; grid-template-columns: 1fr; gap: 8px; }
-.sv-stats div {
-  background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 9px 12px;
-  display: flex; align-items: center; gap: 10px; font-size: 12px;
-}
-.sv-stats strong { color: var(--primary-dark); min-width: 78px; font-size: 13px; }
-
-.multimodal-diagram { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
-.mm-node { background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 12px; }
-.mm-badge { display: inline-block; font-size: 10px; font-weight: 800; padding: 2px 8px; border-radius: 99px; margin-bottom: 6px; }
-.mm-node strong { display: block; font-size: 13px; color: var(--navy); margin-bottom: 5px; }
-.mm-node p { font-size: 12px; color: var(--muted); line-height: 1.45; margin: 0; }
-
-.process-steps { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-.p-step {
-  flex: 1; min-width: 140px; background: #fff; border: 1px solid #cbd5e1; border-radius: 10px;
-  padding: 12px; text-align: center;
-}
-.p-step span {
-  display: inline-flex; width: 24px; height: 24px; border-radius: 50%; background: var(--navy); color: #fff;
-  font-size: 11.5px; font-weight: 800; align-items: center; justify-content: center; margin-bottom: 6px;
-}
-.p-step strong { display: block; font-size: 12.5px; color: var(--navy); margin-bottom: 3px; }
-.p-step small { font-size: 11px; color: var(--muted); line-height: 1.3; display: block; }
-.p-arrow { font-size: 18px; font-weight: 800; color: var(--primary); }
-
-.official-sources-list { margin-left: 20px; font-size: 13px; }
-.official-sources-list li { margin-bottom: 12px; }
-.official-sources-list a { color: var(--primary-dark); word-break: break-all; font-weight: 500; }
-
-.doc-signoff { margin-top: 24px; padding-top: 16px; border-top: 1px solid #cbd5e1; font-size: 13px; color: var(--muted); }
-.doc-signoff a { color: var(--primary-dark); font-weight: 700; text-decoration: none; }
-
-/* ==========================================================================
-   ADAPTACIÓN TABLET (<= 960px)
-   ========================================================================== */
-@media (max-width: 960px) {
-  .workspace { flex-direction: column; }
-  .map-pane { height: 50%; flex: none; }
-  .dashboard-pane { width: 100%; height: 50%; border-left: none; border-top: 2px solid #94a3b8; }
-  .brand-sub { display: none; }
-  .reader-body { padding: 22px 18px; }
-  .doc-kpi-banner, .charts-grid, .multimodal-diagram, .guide-steps-grid { grid-template-columns: 1fr; }
-}
-
-/* ==========================================================================
-   AJUSTES EXCLUSIVOS PARA CELULAR (<= 640px) — WEB BLINDADA
-   ========================================================================== */
-@media (max-width: 640px) {
-  .topbar {
-    height: auto;
-    flex-direction: column;
-    align-items: stretch;
-    padding: 8px 12px;
-    gap: 7px;
+// 2. BENEFICIOS OPERATIVOS POR DISTRITO (PALETA ÁMBAR / ESMERALDA / CELESTE)
+const BENEFICIOS_DISTRITOS = {
+  "CALLAO": {
+    titulo: "Provincia Constitucional del Callao",
+    tramo: "Tramo I • EIA-d Aprobado • Óvalo 200 Millas / Av. Néstor Gambetta",
+    bgPastel: "#fef9c3",
+    resumen: "Consolidación como puerta logística internacional del Perú con conectividad expresa sin semáforos hacia el Puerto del Callao y el nuevo Aeropuerto Jorge Chávez.",
+    tarjetas: [
+      { ico: "🛫", texto: "Intercambios Viales de alta capacidad en Néstor Gambetta (km 0+550) y Elmer Faucett (km 1+555)." },
+      { ico: "🚛", texto: "Separación ordenada del transporte de carga logística respecto al tránsito vecinal de Oquendo y Bocanegra." },
+      { ico: "🛣️", texto: "Vías laterales libres de peaje renovadas para la movilidad local y pasos peatonales cada 500 metros." }
+    ]
+  },
+  "SAN MARTIN DE PORRES": {
+    titulo: "San Martín de Porres",
+    tramo: "Tramo I • EIA-d Aprobado • Eje Av. Canta Callao",
+    bgPastel: "#fef9c3",
+    resumen: "Permeabilidad vial transversal y reducción sustancial de tiempos de viaje entre Lima Norte, el Callao y Lima Este.",
+    tarjetas: [
+      { ico: "🌉", texto: "Intercambio Vial Canta Callao (km 5+800) y pasos a desnivel en Bertello (km 2+100), Carlos Izaguirre (km 3+200) y Los Alisos (km 4+500)." },
+      { ico: "⚡", texto: "Conexión rápida para zonas residenciales e industriales livianas sin cruzar el centro congestionado." },
+      { ico: "🛡️", texto: "Vías auxiliares gratuitas y gestión de tráfico inteligente (ITS) con monitoreo permanente." }
+    ]
+  },
+  "LOS OLIVOS": {
+    titulo: "Los Olivos",
+    tramo: "Tramo I • EIA-d Aprobado • Eje Av. Naranjal / Universitaria",
+    bgPastel: "#fef9c3",
+    resumen: "Potenciación como centro comercial, universitario y de servicios de Lima Norte con acceso directo a toda la red metropolitana.",
+    tarjetas: [
+      { ico: "🎓", texto: "Intercambios Viales en Av. Universitaria (km 7+050) y Panamericana Norte (km 8+250)." },
+      { ico: "🚗", texto: "Pasos a desnivel en Próceres de Huandoy (km 6+300) y Las Palmeras (km 7+500) que ordenan el flujo local." },
+      { ico: "⏱️", texto: "Conexión directa de estudiantes y comercios hacia San Juan de Lurigancho y Lima Este en pocos minutos." }
+    ]
+  },
+  "INDEPENDENCIA": {
+    titulo: "Independencia",
+    tramo: "Articulación Tramo I (EIA-d Aprobado) y Tramo II",
+    bgPastel: "#d1fae5",
+    resumen: "Nodo estratégico de integración multimodal entre el sistema troncal del Metropolitano y la nueva autopista periférica (Ate en 15 min; SJL en 5 min).",
+    tarjetas: [
+      { ico: "🚌", texto: "Articulación directa en Panamericana Norte / Óvalo Naranjal y paso a desnivel en Av. Túpac Amaru (km 8+900)." },
+      { ico: "🏢", texto: "Descompresión del eje comercial e institucional mediante vías expresas y calzadas laterales gratuitas." },
+      { ico: "🌐", texto: "Acceso rápido hacia el Aeropuerto Jorge Chávez y los polos industriales de Lima Este." }
+    ]
+  },
+  "COMAS": {
+    titulo: "Comas",
+    tramo: "Tramo II • Conexión Portal Túnel 1",
+    bgPastel: "#d1fae5",
+    resumen: "Ruptura de la barrera geográfica histórica entre Lima Norte y San Juan de Lurigancho mediante ingeniería subterránea.",
+    tarjetas: [
+      { ico: "🚇", texto: "Acceso directo al Túnel 1 (2,285 m de longitud), conectando Comas con San Juan de Lurigancho en minutos." },
+      { ico: "🛣️", texto: "Pasos a desnivel en Huamachuco (km 9+900) y José G. Condorcanqui (km 11+100)." },
+      { ico: "📈", texto: "Revalorización urbana y dinamización comercial de los ejes articulados al corredor." }
+    ]
+  },
+  "SAN JUAN DE LURIGANCHO": {
+    titulo: "San Juan de Lurigancho",
+    tramo: "Tramo II • Corredor Central y Túneles 1 y 2",
+    bgPastel: "#d1fae5",
+    resumen: "El mayor salto en conectividad urbana de Lima: enlace hacia Independencia en 5 minutos y hacia Ate en 10 minutos.",
+    tarjetas: [
+      { ico: "🚇", texto: "Túnel 1 (2,285 m) hacia Comas/Panamericana Norte y Túnel 2 (1,935 m) hacia Ramiro Prialé." },
+      { ico: "🌉", texto: "Viaducto Av. El Sol (1,412 m), IVD Próceres de la Independencia (km 15+050, conexión Línea 1) y 8 pasos a desnivel." },
+      { ico: "🚶", texto: "Vías laterales libres de peaje y puentes peatonales que integran Canto Grande, San Carlos y Campoy." }
+    ]
+  },
+  "LURIGANCHO": {
+    titulo: "Lurigancho - Chosica (Huachipa / Nievería)",
+    tramo: "Articulación Tramo II y Tramo III",
+    bgPastel: "#d1fae5",
+    resumen: "Impulso al polo agroindustrial y logístico de Lima Este junto con una intervención emblemática de recuperación ambiental.",
+    tarjetas: [
+      { ico: "🌱", texto: "Remediación ambiental definitiva y recuperación del ex vertedero La Vizcachera, eliminando un pasivo histórico." },
+      { ico: "🏭", texto: "Conexión directa con Autopista Ramiro Prialé (IVD km 23+900) y el Puerto del Callao para transporte productivo." },
+      { ico: "🏗️", texto: "Infraestructura vial moderna ejecutada bajo estándares ambientales y sociales internacionales." }
+    ]
+  },
+  "EL AGUSTINO": {
+    titulo: "El Agustino",
+    tramo: "Tramo III • Eje Río Rímac / Vía de Evitamiento",
+    bgPastel: "#e0f2fe",
+    resumen: "Integración vial moderna en la ribera del Rímac y ordenamiento del tránsito de paso mediante estructuras a desnivel.",
+    tarjetas: [
+      { ico: "🌊", texto: "Cruce moderno sobre el Río Rímac (km 23+950 al 24+150) y enlace con IVD Ramiro Prialé y Evitamiento." },
+      { ico: "🚦", texto: "Pasos a desnivel que separan el tránsito metropolitano de largo recorrido de las calles vecinales." },
+      { ico: "💡", texto: "Mejora integral en seguridad vial, iluminación LED y accesibilidad peatonal." }
+    ]
+  },
+  "SANTA ANITA": {
+    titulo: "Santa Anita",
+    tramo: "Tramo III • Nodo Logístico Carretera Central",
+    bgPastel: "#e0f2fe",
+    resumen: "Consolidación como principal centro de abastecimiento y logística de Lima con conexión directa al puerto y aeropuerto.",
+    tarjetas: [
+      { ico: "🚆", texto: "Sinergia multimodal con la Línea 2 del Metro de Lima, IVD Carretera Central (km 27+150) y Cruce FFCC Central (km 25+200)." },
+      { ico: "📦", texto: "Acceso logístico directo para el Gran Mercado Mayorista sin saturar las avenidas locales." },
+      { ico: "🌉", texto: "Pasos a desnivel en San Pablo (km 24+700), Av. San Juan (km 25+200) y Metropolitana (km 25+900)." }
+    ]
+  },
+  "ATE": {
+    titulo: "Ate",
+    tramo: "Tramo III • Eje Separadora Industrial",
+    bgPastel: "#e0f2fe",
+    resumen: "Revalorización urbana, modernización industrial y conectividad directa hacia SJL (10 min) e Independencia (15 min).",
+    tarjetas: [
+      { ico: "🌳", texto: "Creación del Parque Lineal de Separadora Industrial: paisajismo, áreas verdes y zonas recreativas." },
+      { ico: "🏭", texto: "Intercambio Vial Huarochirí (km 28+800) y pasos a desnivel en Asturias (km 28+300) y Santa Rosa (km 32+100)." },
+      { ico: "🛣️", texto: "Vías auxiliares gratuitas que ordenan el transporte local y potencian el corredor empresarial." }
+    ]
+  },
+  "LA MOLINA": {
+    titulo: "La Molina",
+    tramo: "Tramo III • Eje Av. La Molina / Los Frutales",
+    bgPastel: "#e0f2fe",
+    resumen: "Solución estructural de conectividad rápida hacia Lima Norte, el Aeropuerto Jorge Chávez y el eje centro-sur.",
+    tarjetas: [
+      { ico: "⚡", texto: "Intercambio Vial Av. La Molina (km 30+050) y pasos a desnivel en Los Ingenieros (km 29+700) y Los Frutales (km 31+200)." },
+      { ico: "🏫", texto: "Alternativa vial expresa de alta velocidad para residentes, universidades y centros empresariales." },
+      { ico: "⏱️", texto: "Reducción significativa de tiempos de desplazamiento hacia el norte y oeste de la capital." }
+    ]
+  },
+  "SAN LUIS": {
+    titulo: "San Luis",
+    tramo: "Tramo III • Cierre en Av. Circunvalación",
+    bgPastel: "#e0f2fe",
+    resumen: "Punto estratégico de cierre del anillo en su empalme con la Av. Circunvalación y la red vial del centro-sur de Lima.",
+    tarjetas: [
+      { ico: "🔄", texto: "Intercambio Vial Circunvalación (km 34+400) y paso a desnivel en Av. Las Torres (km 33+900)." },
+      { ico: "🚗", texto: "Ordenamiento del tránsito comercial y conexión fluida con Vía de Evitamiento." },
+      { ico: "🗺️", texto: "Integración directa del distrito con toda la red periférica metropolitana de 34.8 km." }
+    ]
   }
-  .topbar-brand { width: 100%; justify-content: flex-start; }
-  .brand-title { font-size: 12px; letter-spacing: 0.2px; }
-  .topbar-actions { width: 100%; justify-content: space-between; gap: 5px; }
-  .visit-pill { padding: 4px 8px; font-size: 11px; }
-  .visit-text { display: inline; font-size: 10.5px; }
-  .btn-topbar-icon { padding: 5px 8px; font-size: 11px; }
-  .btn-topbar-icon span { display: inline; }
-  .btn-sustento { padding: 5px 9px; font-size: 11px; }
-  #user-name { display: none; }
-  .user-chip { padding: 3px 6px 3px 4px; }
+};
 
-  .tramo-bar {
-    left: 52px;
-    top: 10px;
-    padding: 4px;
-    gap: 4px;
-    max-width: calc(100% - 175px);
-    -webkit-overflow-scrolling: touch;
+// 3. ESCENARIOS DE GESTIÓN PREDIAL E INTERFERENCIAS
+const ESCENARIOS_GESTION = {
+  trato_directo: {
+    plazo: "Plazo Referencial: 4 a 6 meses (Avance CALP: 174 cheques / >S/ 86 millones)",
+    pasos: [
+      "Diagnóstico Técnico-Legal (DTL-S) y Expediente Técnico-Legal (ETL)",
+      "Tasación comercial oficial (DGPRVU) + Incentivo legal del 20%",
+      "Adelanto de recursos vía mecanismo CALP y suscripción de acuerdo",
+      "Pago directo e inscripción registral / Entrega de área libre a obra"
+    ]
+  },
+  expropiacion: {
+    plazo: "Plazo Referencial: 8 a 14 meses (96% concentrado en Tramo II)",
+    pasos: [
+      "Emisión de Resolución Ministerial aprobando tasación y sujeto pasivo",
+      "Consignación del valor de tasación en el Banco de la Nación",
+      "Inscripción preventiva/definitiva a favor del MTC en SUNARP",
+      "Ejecución coactiva y aplicación de programas sociales BID/BM"
+    ]
+  },
+  telecom: {
+    plazo: "Plazo Referencial: 6 a 13 meses (Convenios Tramo I vigentes a 13m)",
+    pasos: [
+      "Catastro en campo y verificación de redes aéreas/subterráneas",
+      "Suscripción de Convenio Específico entre Concedente y Operadora",
+      "Aprobación de ingeniería de traslado y canalización subterránea",
+      "Migración de fibra óptica en ventana de corte y liberación de frente"
+    ]
+  },
+  saneamiento: {
+    plazo: "Plazo Referencial: 10 a 18 meses (SEDAPAL, Pluz Energía, Luz del Sur)",
+    pasos: [
+      "Factibilidad técnica y aprobación de proyecto de reubicación de redes",
+      "Aprobación de presupuesto y transferencia financiera al prestador",
+      "Ejecución de obra civil de variante/desvío de matriz o línea AT/MT",
+      "Empalme programado, pruebas hidráulicas/eléctricas y puesta en servicio"
+    ]
   }
-  .tramo-btn { padding: 4px 7px; font-size: 10.5px; }
-  .basemap-switch { top: 10px; right: 8px; padding: 3px; }
-  .bm-btn { padding: 4px 7px; font-size: 10px; }
+};
 
-  .layers-card { bottom: 12px; left: 10px; width: 230px; }
-  .layers-body { max-height: 200px; font-size: 11px; }
+// 4. INICIALIZACIÓN DE MAPA, CAPAS BASE Y BUSCADOR DE ESTRUCTURAS
+let map;
+let tileGray, tileSat;
+const layerGroups = {};
+const searchIndex = [];
+const DISTRITOS_OBJETIVO = new Set(Object.keys(BENEFICIOS_DISTRITOS));
 
-  .quick-search-bar { padding: 6px 10px; }
-  .quick-search-bar input { font-size: 11.5px; padding: 6px 8px; }
-  .tabs-nav { -webkit-overflow-scrolling: touch; }
-  .tab-btn { flex: 0 0 auto; font-size: 10.5px; padding: 9px 9px; }
-  .tab-content { padding: 10px; }
-  .kpi-value { font-size: 15px; }
-  .pillars-grid, .modal-triggers-grid, .glossary-grid, .env-specs-grid, .impact-metrics-grid { grid-template-columns: 1fr; }
-  .travel-times-strip { grid-template-columns: repeat(3, 1fr); gap: 4px; }
-  .tt-min { font-size: 12.5px; }
+function normalizarDistrito(nombre) {
+  if (!nombre) return "";
+  return nombre.toString().toUpperCase()
+    .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .replace("LURIGANCHO-CHOSICA", "LURIGANCHO")
+    .trim();
+}
 
-  .modal-card { padding: 16px; border-radius: 12px; }
-  .modal-card h2 { font-size: 16px; line-height: 1.25; }
-  .modal-subtitle { font-size: 12px; line-height: 1.35; margin-bottom: 10px; }
-  #schema-modal .doc-table th,
-  #schema-modal .doc-table td {
-    padding: 6px 7px;
-    font-size: 11px;
-    line-height: 1.3;
+function crearIconoSVG(texto, bg, color, size = 24) {
+  return L.divIcon({
+    className: "",
+    html: `<div class="struct-badge-icon" style="width:${size}px;height:${size}px;background:${bg};color:${color};">${texto}</div>`,
+    iconSize: [size, size],
+    iconAnchor: [size / 2, size / 2]
+  });
+}
+
+function registrarEnBuscador(label, latlng, layerKey, marker) {
+  searchIndex.push({ label, latlng, layerKey, marker });
+  const dl = document.getElementById("struct-datalist");
+  if (dl) {
+    const opt = document.createElement("option");
+    opt.value = label;
+    dl.appendChild(opt);
+  }
+}
+
+function resaltarTarjetaTramo(tramoId) {
+  document.querySelectorAll(".tv-row").forEach(r => r.classList.remove("active-highlight"));
+  const target = document.getElementById(`card-tramo-${tramoId}`);
+  if (target) target.classList.add("active-highlight");
+}
+
+function initMap() {
+  map = L.map("map", { zoomControl: true }).setView([-12.015, -77.025], 11);
+
+  map.createPane("paneDistritos");
+  map.getPane("paneDistritos").style.zIndex = 350;
+
+  map.createPane("paneDerechoVia");
+  map.getPane("paneDerechoVia").style.zIndex = 410;
+
+  map.createPane("paneEiadHighlight");
+  map.getPane("paneEiadHighlight").style.zIndex = 430;
+
+  map.createPane("paneTramos");
+  map.getPane("paneTramos").style.zIndex = 450;
+
+  map.createPane("paneEstructuras");
+  map.getPane("paneEstructuras").style.zIndex = 620;
+
+  tileGray = L.tileLayer("https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}", {
+    attribution: "&copy; Google Maps | Geoportal AVP v2.0 - Ing. Vladimir Casas",
+    maxZoom: 20,
+    className: "google-gray-tiles"
+  }).addTo(map);
+
+  tileSat = L.tileLayer("https://mt1.google.com/vt/lyrs=s,h&x={x}&y={y}&z={z}", {
+    attribution: "&copy; Google Satélite | Geoportal AVP v2.0 - Ing. Vladimir Casas",
+    maxZoom: 20,
+    className: "google-sat-tiles"
+  });
+
+  // 3 Ejes troncales activos al inicio (Ámbar / Esmeralda / Celeste)
+  cargarLinea("tramo1", "I", "data/TRAZO TRAMO I.geojson", "#eab308", "Tramo I (8.7 km) — Callao a Panamericana Norte (EIA-d Aprobado)", "Tramo 1 • 8.7 km", "lbl-t1", true);
+  cargarLinea("tramo2", "II", "data/TRAZO TRAMO II.geojson", "#10b981", "Tramo II (15.1 km) — Panamericana Norte a Ramiro Prialé", "Tramo 2 • 15.1 km", "lbl-t2", true);
+  cargarLinea("tramo3", "III", "data/TRAZO TRAMO III.geojson", "#0284c7", "Tramo III (11.0 km) — Ramiro Prialé a Circunvalación", "Tramo 3 • 11.0 km", "lbl-t3", true);
+
+  // Nueva capa v2.0: Halo verde esmeralda de habilitación ambiental EIA-d Tramo I (8.7 km)
+  cargarCapaEiadTramo1();
+
+  cargarDistritos(false);
+  cargarPoligono("derechoVia", "data/DERECHO DE VIA.geojson", {
+    color: "#8b5cf6",
+    weight: 1.2,
+    dashArray: "4,3",
+    fillColor: "#c4b5fd",
+    fillOpacity: 0.24
+  }, "Derecho de Vía Referencial (R.M. N.° 869-2025-MTC/01.02)", false);
+
+  cargarPuntos("ivd", "data/INTERCAMBIOS VIALES.geojson", "IV", "#facc15", "#713f12", "Intercambio Vial (IVD)", false);
+  cargarPuntos("bypass", "data/PASO DESNIVEL.geojson", "BP", "#ef4444", "#ffffff", "Paso a Desnivel (Bypass)", false);
+  cargarTuneles("tuneles", "data/TUNELES_Points.geojson", false);
+  cargarPuntos("viaducto", "data/VIADUCTO.geojson", "VD", "#ec4899", "#ffffff", "Viaducto Av. El Sol (1,412 m)", false);
+  cargarPuntos("peajes", "data/PEAJES.geojson", "PJ", "#0284c7", "#ffffff", "Estación de Peaje", false);
+  cargarPuntos("cruces", "data/CRUCES.geojson", "CR", "#0d9488", "#ffffff", "Cruce Especial (Río / FFCC)", false);
+
+  map.on("zoomend", () => {
+    const chkBypass = document.querySelector("input[data-layer='bypass']");
+    if (!chkBypass || !chkBypass.checked || !layerGroups.bypass) return;
+    if (map.getZoom() < 12) {
+      if (map.hasLayer(layerGroups.bypass)) map.removeLayer(layerGroups.bypass);
+    } else {
+      if (!map.hasLayer(layerGroups.bypass)) map.addLayer(layerGroups.bypass);
+    }
+  });
+}
+
+async function cargarCapaEiadTramo1() {
+  try {
+    const res = await fetch("data/TRAZO TRAMO I.geojson");
+    const data = await res.json();
+    const haloLayer = L.geoJSON(data, {
+      pane: "paneEiadHighlight",
+      style: {
+        color: "#10b981",
+        weight: 18,
+        opacity: 0.42,
+        lineCap: "round"
+      },
+      onEachFeature: (f, lyr) => {
+        lyr.bindPopup(`
+          <div style="font-family:Inter,sans-serif;font-size:12.5px;max-width:265px;">
+            <span style="font-size:10px;font-weight:800;color:#059669;text-transform:uppercase;">CERTIFICACIÓN AMBIENTAL APROBADA</span><br/>
+            <strong style="font-size:13.5px;color:#0f172a;">EIA-d del Tramo I (8.7 km)</strong><br/>
+            <span>Comprende el eje entre el <strong>Óvalo 200 Millas</strong> y el <strong>Óvalo Naranjal</strong>, conectando Callao, San Martín de Porres, Los Olivos e Independencia.</span>
+          </div>
+        `);
+      }
+    });
+
+    const center = haloLayer.getBounds().getCenter();
+    const badgeMarker = L.marker([center.lat + 0.0045, center.lng], {
+      pane: "paneEstructuras",
+      interactive: false,
+      icon: L.divIcon({
+        className: "tramo-label-wrapper",
+        html: `<div class="tramo-map-label" style="border-color:#059669;color:#064e3b;background:rgba(209,250,229,0.98);">✅ EIA-d Tramo I Aprobado</div>`,
+        iconSize: null,
+        iconAnchor: [65, 14]
+      })
+    });
+
+    const group = L.layerGroup([haloLayer, badgeMarker]);
+    group.getBounds = () => haloLayer.getBounds();
+    layerGroups.eiadTramo1 = group;
+  } catch (e) {
+    console.warn("Error cargando capa EIA-d Tramo I:", e);
+  }
+}
+
+async function cargarLinea(key, tramoId, url, color, titulo, etiquetaCorta, claseLabel, visibleInicial) {
+  try {
+    const res = await fetch(url);
+    const data = await res.json();
+    const layer = L.geoJSON(data, {
+      pane: "paneTramos",
+      style: { color, weight: 5.5, opacity: 0.96 },
+      onEachFeature: (f, lyr) => {
+        lyr.bindPopup(`
+          <div style="font-family:Inter,sans-serif;font-size:12.5px;">
+            <strong style="color:#0f172a;font-size:13.5px;">${titulo}</strong><br/>
+            <span>Autopista urbana expresa de 3 carriles por sentido + vías laterales libres de peaje.</span>
+          </div>
+        `);
+        lyr.on("click", () => {
+          activarTab("tramos");
+          resaltarTarjetaTramo(tramoId);
+        });
+      }
+    });
+
+    const center = layer.getBounds().getCenter();
+    const labelMarker = L.marker(center, {
+      pane: "paneEstructuras",
+      interactive: false,
+      icon: L.divIcon({
+        className: "tramo-label-wrapper",
+        html: `<div class="tramo-map-label ${claseLabel}">${etiquetaCorta}</div>`,
+        iconSize: null,
+        iconAnchor: [55, 14]
+      })
+    });
+
+    const group = L.layerGroup([layer, labelMarker]);
+    group.getBounds = () => layer.getBounds();
+    if (visibleInicial) group.addTo(map);
+    layerGroups[key] = group;
+  } catch (e) {
+    console.warn(`Error cargando ${url}:`, e);
+  }
+}
+
+async function cargarPoligono(key, url, styleObj, titulo, visibleInicial) {
+  try {
+    const res = await fetch(url);
+    const data = await res.json();
+    const layer = L.geoJSON(data, {
+      pane: "paneDerechoVia",
+      style: styleObj,
+      onEachFeature: (f, lyr) => {
+        lyr.bindPopup(`<strong>${titulo}</strong><br/>Franja oficial de dominio vial (2,798 vértices WGS84).`);
+      }
+    });
+    if (visibleInicial) layer.addTo(map);
+    layerGroups[key] = layer;
+  } catch (e) {
+    console.warn(`Error cargando ${url}:`, e);
+  }
+}
+
+async function cargarPuntos(key, url, sigla, bg, color, categoria, visibleInicial) {
+  try {
+    const res = await fetch(url);
+    const data = await res.json();
+    const layer = L.geoJSON(data, {
+      pane: "paneEstructuras",
+      pointToLayer: (feature, latlng) => L.marker(latlng, {
+        pane: "paneEstructuras",
+        icon: crearIconoSVG(sigla, bg, color, 24)
+      }),
+      onEachFeature: (feature, lyr) => {
+        const p = feature.properties || {};
+        const nombre = p["INTERCAMBIO VIAL (IVD)"] || p["PASO A DESNIVEL"] || p["PEAJE"] || p["VIA DUCTO"] || p["CRUCE"] || p["NOMBRE"] || categoria;
+        const tramo = p["TRAMO"] || "";
+        const pk = p["KILOMETRAJE (PK)"] || (p["PK INICIO"] ? `${p["PK INICIO"]} al ${p["PK FIN"]}` : "");
+        const longM = p["LONGITUD (m)"] ? `<br/><strong>Longitud:</strong> ${p["LONGITUD (m)"]} m` : "";
+        const labelBuscador = `${sigla}: ${nombre}${pk ? ` (km ${pk})` : ""}`;
+
+        lyr.bindTooltip(`${nombre} ${pk ? `(km ${pk})` : ""}`, { direction: "top", offset: [0, -10] });
+        lyr.bindPopup(`
+          <div style="font-family:Inter,sans-serif;font-size:12.5px;max-width:250px;">
+            <span style="font-size:10px;font-weight:800;color:#0284c7;text-transform:uppercase;">${categoria}</span><br/>
+            <strong style="font-size:13.5px;color:#0f172a;">${nombre}</strong>
+            ${tramo ? `<br/><strong>Tramo:</strong> Tramo ${tramo}` : ""}
+            ${pk ? `<br/><strong>Progresiva (PK):</strong> km ${pk}` : ""}
+            ${longM}
+            <div style="margin-top:6px;padding-top:5px;border-top:1px dashed #cbd5e1;font-size:10.5px;color:#64748b;">
+              Ubicación referencial; corroborar con los planos del <strong>EDI</strong>.
+            </div>
+          </div>
+        `);
+
+        if (feature.geometry?.coordinates) {
+          const [lng, lat] = feature.geometry.coordinates;
+          registrarEnBuscador(labelBuscador, [lat, lng], key, lyr);
+        }
+      }
+    });
+    if (visibleInicial) layer.addTo(map);
+    layerGroups[key] = layer;
+  } catch (e) {
+    console.warn(`Error cargando ${url}:`, e);
+  }
+}
+
+async function cargarTuneles(key, url, visibleInicial) {
+  try {
+    const res = await fetch(url);
+    const data = await res.json();
+    const ptsLayer = L.geoJSON(data, {
+      pane: "paneEstructuras",
+      pointToLayer: (feature, latlng) => L.marker(latlng, {
+        pane: "paneEstructuras",
+        icon: crearIconoSVG("🚇", "#0f172a", "#ffffff", 26)
+      }),
+      onEachFeature: (feature, lyr) => {
+        const p = feature.properties || {};
+        const nombre = p["TUNEL"] || p["NOMBRE"] || "Portal de Túnel (Tramo II)";
+        const pk = p["KILOMETRAJE (PK)"] || "";
+        const longM = p["LONGITUD (m)"] || "";
+        lyr.bindPopup(`
+          <div style="font-family:Inter,sans-serif;font-size:12.5px;max-width:255px;">
+            <span style="font-size:10px;font-weight:800;color:#059669;">OBRA SUBTERRÁNEA &bull; TRAMO II</span><br/>
+            <strong style="font-size:13.5px;color:#0f172a;">${nombre}</strong><br/>
+            ${pk ? `<strong>Progresiva:</strong> km ${pk}<br/>` : ""}
+            ${longM ? `<strong>Longitud total:</strong> ${longM} metros<br/>` : ""}
+            <span>Ventilación longitudinal, iluminación adaptativa y postes SOS.</span>
+            <div style="margin-top:6px;padding-top:5px;border-top:1px dashed #cbd5e1;font-size:10.5px;color:#64748b;">
+              Trazo y portales referenciales; corroborar con planos del <strong>EDI</strong>.
+            </div>
+          </div>
+        `);
+      }
+    });
+
+    const t1Coords = [[-11.974414, -77.039031], [-11.978363, -77.021086]];
+    const t2Coords = [[-11.989201, -76.973580], [-12.000910, -76.964178]];
+
+    const tunel1Sombra = L.polyline(t1Coords, { pane: "paneDerechoVia", color: "#334155", weight: 15, opacity: 0.52 });
+    const tunel1Eje = L.polyline(t1Coords, { pane: "paneEstructuras", color: "#0f172a", weight: 4, dashArray: "7, 6", opacity: 0.95 })
+      .bindPopup("<strong>Túnel 1 (L: 2,285 m)</strong><br/>km 11+195 al km 13+480 (Comas &ndash; SJL)<br/><small>Ubicación referencial; corroborar con planos del EDI.</small>");
+
+    const tunel2Sombra = L.polyline(t2Coords, { pane: "paneDerechoVia", color: "#334155", weight: 15, opacity: 0.52 });
+    const tunel2Eje = L.polyline(t2Coords, { pane: "paneEstructuras", color: "#0f172a", weight: 4, dashArray: "7, 6", opacity: 0.95 })
+      .bindPopup("<strong>Túnel 2 (L: 1,935 m)</strong><br/>km 19+202 al km 21+138 (SJL &ndash; Lurigancho)<br/><small>Ubicación referencial; corroborar con planos del EDI.</small>");
+
+    registrarEnBuscador("TN: Túnel 1 (km 11+195 al 13+480 - 2,285 m)", t1Coords[0], "tuneles", tunel1Eje);
+    registrarEnBuscador("TN: Túnel 2 (km 19+202 al 21+138 - 1,935 m)", t2Coords[0], "tuneles", tunel2Eje);
+
+    const portales = [
+      { coords: t1Coords[0], txt: "🚇 Inicio Túnel 1" },
+      { coords: t1Coords[1], txt: "🚇 Fin Túnel 1 (2,285m)" },
+      { coords: t2Coords[0], txt: "🚇 Inicio Túnel 2" },
+      { coords: t2Coords[1], txt: "🚇 Fin Túnel 2 (1,935m)" }
+    ].map(pt => L.marker(pt.coords, {
+      pane: "paneEstructuras",
+      interactive: false,
+      icon: L.divIcon({
+        className: "tramo-label-wrapper",
+        html: `<div class="tunnel-portal-badge">${pt.txt}</div>`,
+        iconSize: null,
+        iconAnchor: [55, -10]
+      })
+    }));
+
+    const group = L.layerGroup([tunel1Sombra, tunel2Sombra, tunel1Eje, tunel2Eje, ptsLayer, ...portales]);
+    if (visibleInicial) group.addTo(map);
+    layerGroups[key] = group;
+  } catch (e) {
+    console.warn("Error cargando túneles:", e);
+  }
+}
+
+async function cargarDistritos(visibleInicial) {
+  try {
+    const res = await fetch("data/DISTRITOS DE LIMA Y CALLAO (2).geojson");
+    const data = await res.json();
+    const layer = L.geoJSON(data, {
+      pane: "paneDistritos",
+      filter: (feature) => {
+        const nom = normalizarDistrito(feature.properties?.NOMBDIST);
+        return DISTRITOS_OBJETIVO.has(nom);
+      },
+      style: {
+        color: "#475569",
+        weight: 1.5,
+        dashArray: "4,4",
+        fillColor: "#38bdf8",
+        fillOpacity: 0.1
+      },
+      onEachFeature: (feature, lyr) => {
+        const rawName = feature.properties?.NOMBDIST || "Distrito";
+        const key = normalizarDistrito(rawName);
+        lyr.bindTooltip(`<strong>${rawName}</strong><br/><small>Clic para ver beneficios del AVP</small>`, { sticky: true });
+        lyr.on("mouseover", () => lyr.setStyle({ fillOpacity: 0.28, weight: 2.5, color: "#0284c7" }));
+        lyr.on("mouseout", () => lyr.setStyle({ fillOpacity: 0.1, weight: 1.5, color: "#475569" }));
+        lyr.on("click", () => {
+          mostrarBeneficioDistrito(key);
+          activarTab("distrito");
+          registrarEvento("consulta_distrito", { distrito: key });
+        });
+      }
+    });
+    if (visibleInicial) layer.addTo(map);
+    layerGroups.distritos = layer;
+  } catch (e) {
+    console.warn("Error cargando distritos:", e);
+  }
+}
+
+// 5. INTERACTIVIDAD DE UI, TABS, DISTRITOS Y MODALES GRÁFICOS
+function activarTab(tabId) {
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabId));
+  document.querySelectorAll(".tab-content").forEach(c => c.classList.toggle("active", c.id === `tab-${tabId}`));
+}
+
+function mostrarBeneficioDistrito(key) {
+  const info = BENEFICIOS_DISTRITOS[key] || BENEFICIOS_DISTRITOS["CALLAO"];
+  const select = document.getElementById("district-select");
+  if (select && BENEFICIOS_DISTRITOS[key]) select.value = key;
+
+  const container = document.getElementById("district-benefit-panel");
+  if (!container) return;
+  container.innerHTML = `
+    <div class="dist-hero" style="background:${info.bgPastel};">
+      <span class="dist-tramo-pill">${info.tramo}</span>
+      <h4>${info.titulo}</h4>
+      <p>${info.resumen}</p>
+    </div>
+    <div class="dist-cards-list">
+      ${info.tarjetas.map(t => `
+        <div class="dist-benefit-card">
+          <span class="dist-benefit-ico">${t.ico}</span>
+          <div>${t.texto}</div>
+        </div>
+      `).join("")}
+    </div>
+  `;
+}
+
+function actualizarSimulador() {
+  const simEl = document.getElementById("sim-tipo");
+  const outEl = document.getElementById("sim-visual-timeline");
+  if (!simEl || !outEl) return;
+  const tipo = simEl.value;
+  const data = ESCENARIOS_GESTION[tipo];
+  const stepClasses = ["step-c1", "step-c2", "step-c3", "step-c4"];
+  const badgeColors = ["#0284c7", "#ca8a04", "#7c3aed", "#059669"];
+
+  outEl.innerHTML = `
+    <div class="tl-badge">${data.plazo}</div>
+    ${data.pasos.map((p, idx) => `
+      <div class="tl-step ${stepClasses[idx] || 'step-c1'}">
+        <div class="tl-num" style="background:${badgeColors[idx] || '#0284c7'};">${idx + 1}</div>
+        <div>${p}</div>
+      </div>
+    `).join("")}
+  `;
+}
+
+function abrirEsquemaModal(tipo) {
+  const modal = document.getElementById("schema-modal");
+  const title = document.getElementById("schema-modal-title");
+  const body = document.getElementById("schema-modal-body");
+
+  if (tipo === "cronograma") {
+    title.textContent = "Cronograma Maestro Contractual por Tramo (Corte Dic. 2026)";
+    body.innerHTML = `
+      <p class="small-muted">Comparativa de duraciones referenciales de Ingeniería (EDI), Certificación Ambiental (EIA-d / IGA), Liberación de Áreas y Obra:</p>
+      <div class="table-wrapper">
+        <table class="doc-table">
+          <thead>
+            <tr><th>Hito Contractual</th><th style="background:#ca8a04;">Tramo I (8.7 km)</th><th style="background:#059669;">Tramo II (15.1 km)</th><th style="background:#0284c7;">Tramo III (11.0 km)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Estudio Definitivo (EDI)</strong></td><td><strong>Aprobado</strong> (13m / 12m)</td><td>35m / 28m (2 EDI aprobados)</td><td>17m / 13m</td></tr>
+            <tr><td><strong>Certificación Ambiental (EIA-d)</strong></td><td><strong>EIA-d APROBADO</strong> (8.7 km)</td><td>35m / 33m</td><td>17m / 20m</td></tr>
+            <tr><td><strong>Meta Liberación 100% Predios</strong></td><td><strong>Mes 24</strong> (CALP &gt;S/ 86M)</td><td><strong>Mes 46/66</strong> (Vizcachera Mes 78)</td><td><strong>Mes 28</strong></td></tr>
+            <tr><td><strong>Remoción de Interferencias</strong></td><td>24 / 38 meses</td><td>48 / 66 meses</td><td>28 / 43 meses</td></tr>
+            <tr><td><strong>Ejecución de Obras Civiles</strong></td><td><strong>38 meses</strong></td><td><strong>60m Túneles</strong> / 48m Resto</td><td><strong>42 meses</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    `;
+  } else {
+    title.textContent = "Estrategia Integral Socio-Predial y Mecanismo CALP (Cláusula 6.29)";
+    body.innerHTML = `
+      <p class="small-muted">Articulación entre el marco legal nacional (TUO D. Leg. N.° 1192), adelantos CALP (174 cheques / &gt;S/ 86M) y estándares BID/Banco Mundial:</p>
+      <div class="process-steps" style="margin-top:12px;">
+        <div class="p-step"><span>1</span><strong>Censo Social</strong><small>Diagnóstico socioeconómico</small></div>
+        <div class="p-arrow">&rarr;</div>
+        <div class="p-step"><span>2</span><strong>DTL-S / ETL</strong><small>Levantamiento físico-legal</small></div>
+        <div class="p-arrow">&rarr;</div>
+        <div class="p-step"><span>3</span><strong>Tasación &amp; CALP</strong><small>Valuación + 20% y adelanto</small></div>
+        <div class="p-arrow">&rarr;</div>
+        <div class="p-step"><span>4</span><strong>Adquisición</strong><small>174 cheques pagados o expropiación</small></div>
+        <div class="p-arrow">&rarr;</div>
+        <div class="p-step"><span>5</span><strong>Inscripción</strong><small>Registro MTC y programas PAP</small></div>
+      </div>
+    `;
+  }
+  modal.classList.remove("hidden");
+}
+
+// 6. FIREBASE AUTH, MODO INVITADO, CONTADOR DE VISITAS Y FEEDBACK
+function entrarAlPortal(user) {
+  document.getElementById("auth-modal").classList.add("hidden");
+  document.getElementById("app-shell").classList.remove("hidden");
+
+  if (user) {
+    document.getElementById("user-name").textContent = user.displayName?.split(" ")[0] || "Profesional";
+    document.getElementById("user-photo").src = user.photoURL || "https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg";
+  } else {
+    document.getElementById("user-name").textContent = "Invitado";
+    document.getElementById("user-photo").src = "https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg";
   }
 
-  .reader-backdrop { padding: 8px; }
-  .reader-container { width: 100%; max-height: calc(100vh - 16px); border-radius: 12px; }
-  .reader-topbar { flex-direction: column; align-items: flex-start; padding: 10px 12px; gap: 6px; }
-  .reader-pill { font-size: 9.5px; }
-  .reader-topbar-info strong { font-size: 12.5px; line-height: 1.25; }
-  .reader-topbar-actions { width: 100%; justify-content: flex-end; gap: 6px; }
-  .btn-reader-secondary, .btn-reader-close { padding: 6px 10px; font-size: 11.5px; }
-
-  .reader-body { padding: 16px 14px; font-size: 12.8px; line-height: 1.48; }
-  .doc-cover { padding-bottom: 14px; margin-bottom: 18px; }
-  .doc-kicker { font-size: 10px; line-height: 1.3; }
-  .doc-cover h1 { font-size: 18.5px; line-height: 1.25; margin-bottom: 8px; }
-  .doc-lead { font-size: 12.8px; line-height: 1.45; margin-bottom: 12px; }
-  .doc-meta-strip { grid-template-columns: 1fr; padding: 10px 12px; font-size: 11.5px; gap: 5px; line-height: 1.35; }
-
-  .doc-section { margin-bottom: 22px; }
-  .doc-section h2 { font-size: 15.5px; line-height: 1.3; margin-bottom: 8px; }
-  .doc-section p { margin-bottom: 9px; line-height: 1.45; }
-
-  .dk-item { padding: 10px; }
-  .dk-item strong { font-size: 17px; }
-  .dk-item span { font-size: 11px; line-height: 1.3; }
-
-  .doc-table th, .doc-table td { padding: 7px 8px; font-size: 11.2px; line-height: 1.35; }
-  .chart-card { padding: 12px; }
-  .chart-card h4 { font-size: 12.8px; line-height: 1.3; }
-  .chart-sub { font-size: 11px; line-height: 1.35; margin-bottom: 10px; }
-  .sv-bar { font-size: 10px; height: 26px; }
-  .sv-stats div { padding: 7px 9px; font-size: 11px; line-height: 1.35; }
-  .mm-node { padding: 10px; }
-  .mm-node p { font-size: 11.5px; line-height: 1.38; }
-
-  .process-steps { flex-direction: column; align-items: stretch; gap: 6px; }
-  .p-step { min-width: 100%; padding: 9px; }
-  .p-arrow { display: none; }
-  .official-sources-list { font-size: 11.8px; line-height: 1.4; margin-left: 16px; }
+  if (!map) initMap();
+  setTimeout(() => map.invalidateSize(), 200);
 }
+
+async function registrarAccesoUsuario(user) {
+  if (!db) return;
+  try {
+    const perfil = document.getElementById("visitor-role")?.value || "No especificado";
+    const userRef = doc(db, "usuarios", user.uid);
+    const snap = await getDoc(userRef);
+
+    if (!snap.exists()) {
+      await setDoc(userRef, {
+        uid: user.uid,
+        nombre: user.displayName,
+        email: user.email,
+        perfil_profesional: perfil,
+        primer_acceso: serverTimestamp(),
+        ultimo_acceso: serverTimestamp(),
+        visitas: 1
+      });
+    } else {
+      await updateDoc(userRef, {
+        ultimo_acceso: serverTimestamp(),
+        visitas: increment(1)
+      });
+    }
+
+    const metricRef = doc(db, "metricas", "global");
+    const metricSnap = await getDoc(metricRef);
+    if (!metricSnap.exists()) {
+      await setDoc(metricRef, { total_visitas: 1 });
+      document.getElementById("visit-counter").textContent = "1";
+    } else {
+      await updateDoc(metricRef, { total_visitas: increment(1) });
+      const updated = await getDoc(metricRef);
+      document.getElementById("visit-counter").textContent = updated.data().total_visitas;
+    }
+  } catch (e) {
+    console.warn("Métricas no disponibles en este modo:", e);
+  }
+}
+
+function registrarEvento(nombreEvento, params) {
+  try { if (analytics) logEvent(analytics, nombreEvento, params); } catch (_) {}
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  mostrarBeneficioDistrito("CALLAO");
+  actualizarSimulador();
+
+  if (window.innerWidth <= 640) {
+    document.getElementById("layers-body").classList.add("hidden");
+    document.getElementById("toggle-layers").textContent = "+";
+  }
+
+  document.getElementById("btn-google-login").addEventListener("click", async () => {
+    try {
+      if (!auth || !provider) throw new Error("Auth no disponible");
+      await signInWithPopup(auth, provider);
+    } catch (err) {
+      const errBox = document.getElementById("auth-error");
+      errBox.textContent = "Si estás en el navegador de LinkedIn/Instagram o bloqueador de ventanas, usa 'Explorar como Invitado' abajo.";
+      errBox.classList.remove("hidden");
+    }
+  });
+
+  document.getElementById("btn-guest-login").addEventListener("click", () => {
+    sessionStorage.setItem("avp_guest_mode", "1");
+    entrarAlPortal(null);
+    document.getElementById("visit-counter").textContent = "Activo";
+    registrarEvento("acceso_invitado", {});
+  });
+
+  document.getElementById("btn-logout").addEventListener("click", () => {
+    sessionStorage.removeItem("avp_guest_mode");
+    if (auth && auth.currentUser) signOut(auth);
+    else {
+      document.getElementById("auth-modal").classList.remove("hidden");
+      document.getElementById("app-shell").classList.add("hidden");
+    }
+  });
+
+  if (auth) {
+    onAuthStateChanged(auth, async (user) => {
+      if (user) {
+        entrarAlPortal(user);
+        await registrarAccesoUsuario(user);
+      } else if (sessionStorage.getItem("avp_guest_mode") === "1") {
+        entrarAlPortal(null);
+        document.getElementById("visit-counter").textContent = "Activo";
+      } else {
+        document.getElementById("auth-modal").classList.remove("hidden");
+        document.getElementById("app-shell").classList.add("hidden");
+      }
+    });
+  } else if (sessionStorage.getItem("avp_guest_mode") === "1") {
+    entrarAlPortal(null);
+    document.getElementById("visit-counter").textContent = "Activo";
+  }
+
+  const btnGray = document.getElementById("btn-base-gray");
+  const btnSat = document.getElementById("btn-base-sat");
+  btnGray.addEventListener("click", () => {
+    btnGray.classList.add("active");
+    btnSat.classList.remove("active");
+    if (map && tileSat) map.removeLayer(tileSat);
+    if (map && tileGray && !map.hasLayer(tileGray)) tileGray.addTo(map);
+  });
+  btnSat.addEventListener("click", () => {
+    btnSat.classList.add("active");
+    btnGray.classList.remove("active");
+    if (map && tileGray) map.removeLayer(tileGray);
+    if (map && tileSat && !map.hasLayer(tileSat)) tileSat.addTo(map);
+  });
+
+  const searchInput = document.getElementById("struct-search-input");
+  searchInput.addEventListener("change", () => {
+    const val = searchInput.value.trim().toLowerCase();
+    if (!val) return;
+    const found = searchIndex.find(item => item.label.toLowerCase() === val || item.label.toLowerCase().includes(val));
+    if (found && map) {
+      const chk = document.querySelector(`input[data-layer='${found.layerKey}']`);
+      if (chk && !chk.checked) {
+        chk.checked = true;
+        if (layerGroups[found.layerKey]) map.addLayer(layerGroups[found.layerKey]);
+      }
+      map.setView(found.latlng, 15);
+      if (found.marker && found.marker.openPopup) {
+        setTimeout(() => found.marker.openPopup(), 300);
+      }
+    }
+  });
+  document.getElementById("btn-clear-search").addEventListener("click", () => {
+    searchInput.value = "";
+  });
+
+  document.querySelectorAll(".tab-btn").forEach(btn => {
+    btn.addEventListener("click", () => activarTab(btn.dataset.tab));
+  });
+
+  // Botón de acción directa desde el módulo Ambiental & Hitos para encender y enfocar EIA-d Tramo I
+  const btnFocusEiad = document.getElementById("btn-focus-eiad-t1");
+  if (btnFocusEiad) {
+    btnFocusEiad.addEventListener("click", () => {
+      if (!map || !layerGroups.eiadTramo1) return;
+      const chk = document.querySelector("input[data-layer='eiadTramo1']");
+      if (chk && !chk.checked) {
+        chk.checked = true;
+      }
+      if (!map.hasLayer(layerGroups.eiadTramo1)) {
+        map.addLayer(layerGroups.eiadTramo1);
+      }
+      map.fitBounds(layerGroups.eiadTramo1.getBounds(), { padding: [38, 38] });
+      registrarEvento("visualizar_eiad_tramo1", {});
+    });
+  }
+
+  document.querySelectorAll(".tramo-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".tramo-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      const t = btn.dataset.tramo;
+      if (t === "ALL") {
+        map.setView([-12.015, -77.025], 11);
+        document.querySelectorAll(".tv-row").forEach(r => r.classList.remove("active-highlight"));
+      } else if (t === "I" && layerGroups.tramo1) {
+        map.fitBounds(layerGroups.tramo1.getBounds(), { padding: [35, 35] });
+        activarTab("tramos");
+        resaltarTarjetaTramo("I");
+      } else if (t === "II" && layerGroups.tramo2) {
+        map.fitBounds(layerGroups.tramo2.getBounds(), { padding: [35, 35] });
+        activarTab("tramos");
+        resaltarTarjetaTramo("II");
+      } else if (t === "III" && layerGroups.tramo3) {
+        map.fitBounds(layerGroups.tramo3.getBounds(), { padding: [35, 35] });
+        activarTab("tramos");
+        resaltarTarjetaTramo("III");
+      }
+    });
+  });
+
+  document.querySelectorAll("#layers-body input[type='checkbox']").forEach(chk => {
+    chk.addEventListener("change", () => {
+      const lyr = layerGroups[chk.dataset.layer];
+      if (!lyr) return;
+      if (chk.checked) {
+        if (chk.dataset.layer === "bypass" && map.getZoom() < 12) {
+          map.setZoom(12);
+        }
+        map.addLayer(lyr);
+      } else {
+        map.removeLayer(lyr);
+      }
+    });
+  });
+
+  document.getElementById("layers-header-bar").addEventListener("click", () => {
+    const body = document.getElementById("layers-body");
+    const btn = document.getElementById("toggle-layers");
+    const isHidden = body.classList.toggle("hidden");
+    btn.textContent = isHidden ? "+" : "−";
+  });
+
+  document.getElementById("district-select").addEventListener("change", (e) => mostrarBeneficioDistrito(e.target.value));
+  document.getElementById("sim-tipo").addEventListener("change", actualizarSimulador);
+
+  document.getElementById("btn-chart-cronograma").addEventListener("click", () => abrirEsquemaModal("cronograma"));
+  document.getElementById("btn-chart-predial").addEventListener("click", () => abrirEsquemaModal("predial"));
+  document.getElementById("close-schema").addEventListener("click", () => document.getElementById("schema-modal").classList.add("hidden"));
+
+  const guideModal = document.getElementById("guide-modal");
+  document.getElementById("btn-open-guide").addEventListener("click", () => guideModal.classList.remove("hidden"));
+  document.getElementById("close-guide").addEventListener("click", () => guideModal.classList.add("hidden"));
+
+  const buzonModal = document.getElementById("buzon-modal");
+  document.getElementById("btn-open-buzon").addEventListener("click", () => buzonModal.classList.remove("hidden"));
+  document.getElementById("close-buzon").addEventListener("click", () => buzonModal.classList.add("hidden"));
+
+  const sustentoModal = document.getElementById("sustento-modal");
+  document.getElementById("btn-sustento").addEventListener("click", () => {
+    sustentoModal.classList.remove("hidden");
+    registrarEvento("abrir_sustento_tecnico", {});
+  });
+  document.getElementById("btn-close-sustento").addEventListener("click", () => sustentoModal.classList.add("hidden"));
+  document.getElementById("btn-print-sustento").addEventListener("click", () => window.print());
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      sustentoModal.classList.add("hidden");
+      buzonModal.classList.add("hidden");
+      guideModal.classList.add("hidden");
+      document.getElementById("schema-modal").classList.add("hidden");
+    }
+  });
+
+  document.getElementById("btn-send-feedback").addEventListener("click", async () => {
+    const txt = document.getElementById("feedback-text").value.trim();
+    const status = document.getElementById("feedback-status");
+    if (!txt) return;
+    if (!auth || !auth.currentUser || !db) {
+      status.textContent = "Para enviar mensajes al buzón, inicia sesión con Google o contáctame vía LinkedIn.";
+      return;
+    }
+    try {
+      const user = auth.currentUser;
+      await addDoc(collection(db, "comentarios"), {
+        uid: user.uid,
+        nombre: user.displayName || "Profesional",
+        email: user.email || "",
+        mensaje: txt,
+        fecha: serverTimestamp()
+      });
+      document.getElementById("feedback-text").value = "";
+      status.textContent = "Mensaje enviado con éxito. ¡Gracias por tu aporte!";
+    } catch (e) {
+      status.textContent = "No se pudo enviar el mensaje en este momento.";
+    }
+  });
+});
