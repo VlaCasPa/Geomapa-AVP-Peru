@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Geoportal Ejecutivo v2.0 | Anillo Vial Periférico de Lima y Callao</title>
+  <title>Geoportal Ejecutivo v2.1 | Anillo Vial Periférico de Lima y Callao</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -14,7 +14,7 @@
   <!-- MODAL DE ACCESO DUAL Y SUSTENTO OFICIAL -->
   <div id="auth-modal" class="modal-backdrop">
     <div class="modal-card">
-      <div class="modal-badge">VERSIÓN 2.0 &bull; INTELIGENCIA TERRITORIAL &amp; GESTIÓN DE INFRAESTRUCTURA</div>
+      <div class="modal-badge">VERSIÓN 2.1 &bull; INTELIGENCIA TERRITORIAL &amp; GESTIÓN DE INFRAESTRUCTURA</div>
       <h1>Geoportal Ejecutivo: Anillo Vial Periférico (AVP)</h1>
       <p class="modal-subtitle">
         Plataforma WebGIS de análisis estratégico sobre habilitación ambiental (<strong>EIA-d Tramo I aprobado</strong>), ingeniería (<strong>2 EDI aprobados</strong>), avance predial (<strong>CALP &gt;S/ 86M</strong>) e impacto socioeconómico (Corte: Dic. 2026).
@@ -64,7 +64,7 @@
       <div class="topbar-brand">
         <div class="brand-dot"></div>
         <div>
-          <span class="brand-title">ANILLO VIAL PERIFÉRICO &mdash; WEBGIS <span class="version-pill">v2.0</span></span>
+          <span class="brand-title">ANILLO VIAL PERIFÉRICO &mdash; WEBGIS <span class="version-pill">v2.1</span></span>
           <span class="brand-sub">34.8 km &bull; 12 Distritos &bull; EIA-d Tramo I &amp; 2 EDI Aprobados &bull; Corte: Dic. 2026</span>
         </div>
       </div>
@@ -117,7 +117,7 @@
           <button id="btn-base-sat" class="bm-btn">Satélite</button>
         </div>
 
-        <!-- CONTROL FLOTANTE DE CAPAS DINÁMICAS -->
+        <!-- CONTROL FLOTANTE DE CAPAS DINÁMICAS (SIN SCROLL EN WEB + FUCSIA DISTINTIVO PARA EIA-D) -->
         <aside id="layers-card" class="layers-card">
           <div class="layers-header" id="layers-header-bar">
             <span>Capas del Proyecto</span>
@@ -130,7 +130,7 @@
             <label class="layer-item"><input type="checkbox" data-layer="tramo3" checked /><span class="swatch" style="background:#0284c7"></span> Tramo III (Este&ndash;Sur)</label>
             <hr />
             <div class="layers-group-title">Habilitación Ambiental &amp; Territorio</div>
-            <label class="layer-item"><input type="checkbox" data-layer="eiadTramo1" /><span class="swatch" style="background:#10b981; height:8px; border:1px solid #047857;"></span> Tramo I: EIA-d Aprobado (8.7 km)</label>
+            <label class="layer-item"><input type="checkbox" data-layer="eiadTramo1" /><span class="swatch" style="background:#d946ef; height:7px; border:1px solid #a21caf;"></span> Tramo I: EIA-d Aprobado (8.7 km)</label>
             <label class="layer-item"><input type="checkbox" data-layer="derechoVia" /><span class="swatch" style="background:#c4b5fd; border:1px dashed #8b5cf6;"></span> Derecho de Vía Pastel (R.M. 869)</label>
             <label class="layer-item"><input type="checkbox" data-layer="ivd" /><span class="ico-legend" style="background:#fef08a; color:#854d0e;">IV</span> Intercambios Viales (12)</label>
             <label class="layer-item"><input type="checkbox" data-layer="bypass" /><span class="ico-legend" style="background:#fee2e2; color:#991b1b;">BP</span> Pasos a Desnivel (Zoom &ge;12)</label>
@@ -144,11 +144,11 @@
         </aside>
       </section>
 
-      <!-- PANEL DERECHO: DASHBOARD GERENCIAL Y BUSCADOR -->
+      <!-- PANEL DERECHO: DASHBOARD GERENCIAL Y BUSCADOR UNIFICADO -->
       <aside class="dashboard-pane">
-        <!-- BUSCADOR RÁPIDO DE ESTRUCTURAS Y PROGRESIVAS -->
+        <!-- BUSCADOR RÁPIDO DE ESTRUCTURAS, PK Y DISTRITOS -->
         <div class="quick-search-bar">
-          <input type="text" id="struct-search-input" list="struct-datalist" placeholder="🔍 Buscar estructura o PK (ej. Gambetta, Túnel 1, 27+150)..." />
+          <input type="text" id="struct-search-input" list="struct-datalist" placeholder="🔍 Buscar obra, PK o distrito (ej. Gambetta, Túnel 1, Ate)..." />
           <datalist id="struct-datalist"></datalist>
           <button id="btn-clear-search" title="Limpiar búsqueda">&times;</button>
         </div>
@@ -170,17 +170,17 @@
               <span class="kpi-value">US$ 3,400 M</span>
               <span class="kpi-note">APP &bull; Cintra, Sacyr y ACCIONA</span>
             </div>
-            <div class="kpi-card kpi-emerald">
+            <div class="kpi-card kpi-fuchsia">
               <span class="kpi-label">Habilitación Técnica (Dic. 2026)</span>
               <span class="kpi-value">EIA-d T1 + 2 EDI</span>
-              <span class="kpi-note">Aprobados hacia etapa de obra</span>
+              <span class="kpi-note">25% corredor (8.7 km) listo</span>
             </div>
-            <div class="kpi-card kpi-sky">
+            <div class="kpi-card kpi-emerald">
               <span class="kpi-label">Liberación Predial (CALP)</span>
               <span class="kpi-value">+S/ 86 Millones</span>
               <span class="kpi-note">174 cheques pagados a propietarios</span>
             </div>
-            <div class="kpi-card kpi-violet">
+            <div class="kpi-card kpi-sky">
               <span class="kpi-label">Población &amp; Impacto PBI</span>
               <span class="kpi-value">4.5 Millones</span>
               <span class="kpi-note">2.5% PBI Lima &bull; Premio WAIPA 2026</span>
@@ -230,9 +230,9 @@
           </div>
         </div>
 
-        <!-- TAB 2 (NUEVO MÓDULO v2.0): GESTIÓN AMBIENTAL, HITOS E IMPACTO -->
+        <!-- TAB 2 (MÓDULO v2.1): GESTIÓN AMBIENTAL, HITOS E IMPACTO -->
         <div id="tab-ambiental" class="tab-content">
-          <!-- NIVEL 1: BANNER EJECUTIVO DE HITO AMBIENTAL APROBADO -->
+          <!-- NIVEL 1: BANNER EJECUTIVO DE HITO AMBIENTAL APROBADO (TONO FUCSIA/MAGENTA DISTINTIVO) -->
           <div class="env-hero-banner">
             <div class="env-hero-top">
               <span class="env-status-pill">
@@ -245,36 +245,58 @@
             <p>
               Certificación ambiental aprobada entre el <strong>Óvalo 200 Millas</strong> y el <strong>Óvalo Naranjal</strong> (Callao, SMP, Los Olivos e Independencia), sumada a <strong>2 Estudios Definitivos de Ingeniería (EDI) aprobados</strong> hacia el inicio de obras.
             </p>
-            <button id="btn-focus-eiad-t1" class="btn-env-map-focus">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-              <span>Visualizar Tramo I (EIA-d Aprobado) en el Mapa</span>
-            </button>
+            <div class="env-hero-actions">
+              <button id="btn-focus-eiad-t1" class="btn-env-map-focus">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                <span>Ver Tramo I (EIA-d + 5 IVD) en Mapa</span>
+              </button>
+              <button id="btn-quick-sat-env" class="btn-env-sat-quick" title="Alternar vista Satélite / Gris">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                <span>Satélite</span>
+              </button>
+            </div>
           </div>
 
-          <!-- NIVEL 2: FICHA DIDÁCTICA DEL TRAMO I (ESQUEMA CORREDOR + SALVAGUARDAS) -->
+          <!-- NIVEL 2: FICHA DIDÁCTICA DEL TRAMO I + MEDIDOR SHOVEL-READINESS -->
           <div class="card-section">
-            <h3>1. Alcance Territorial y Salvaguardas del EIA-d (Tramo I)</h3>
+            <h3>1. Madurez del Corredor y Alcance del EIA-d (Tramo I)</h3>
+            <div class="readiness-box">
+              <div class="readiness-head">
+                <strong>Habilitación Ambiental &amp; Técnica (34.8 km)</strong>
+                <span>25.0% Listo (8.7 km Tramo I)</span>
+              </div>
+              <div class="readiness-bar">
+                <div style="width:25%; background:#d946ef;" title="Tramo I (8.7 km): EIA-d + EDI Aprobados"></div>
+                <div style="width:43.4%; background:#94a3b8;" title="Tramo II (15.1 km): En estudios/gestión"></div>
+                <div style="width:31.6%; background:#cbd5e1;" title="Tramo III (11.0 km): En estudios/gestión"></div>
+              </div>
+              <div class="readiness-legend">
+                <span><strong style="color:#a21caf;">&bull; Tramo I (25%):</strong> EIA-d + EDI Aprobados</span>
+                <span><strong>&bull; Tramos II y III (75%):</strong> EDI / IGA en curso</span>
+              </div>
+            </div>
+
             <div class="eiad-corridor-box">
               <svg viewBox="0 0 380 86" class="eiad-svg" aria-label="Esquema del Tramo I con EIA-d aprobado">
-                <rect x="4" y="4" width="372" height="78" rx="8" fill="#ecfdf5" stroke="#a7f3d0" />
-                <line x1="34" y1="36" x2="346" y2="36" stroke="#10b981" stroke-width="5" stroke-linecap="round" />
-                <circle cx="34" cy="36" r="7" fill="#064e3b" stroke="#ffffff" stroke-width="2" />
-                <circle cx="138" cy="36" r="5" fill="#059669" stroke="#ffffff" stroke-width="1.5" />
-                <circle cx="242" cy="36" r="5" fill="#059669" stroke="#ffffff" stroke-width="1.5" />
-                <circle cx="346" cy="36" r="7" fill="#064e3b" stroke="#ffffff" stroke-width="2" />
-                <text x="34" y="20" font-size="9.5" font-weight="800" fill="#064e3b" text-anchor="middle">Óv. 200 Millas</text>
-                <text x="34" y="54" font-size="8.5" font-weight="700" fill="#047857" text-anchor="middle">Callao (km 0+000)</text>
+                <rect x="4" y="4" width="372" height="78" rx="8" fill="#fdf4ff" stroke="#f0abfc" />
+                <line x1="34" y1="36" x2="346" y2="36" stroke="#d946ef" stroke-width="5" stroke-linecap="round" />
+                <circle cx="34" cy="36" r="7" fill="#701a75" stroke="#ffffff" stroke-width="2" />
+                <circle cx="138" cy="36" r="5" fill="#c026d3" stroke="#ffffff" stroke-width="1.5" />
+                <circle cx="242" cy="36" r="5" fill="#c026d3" stroke="#ffffff" stroke-width="1.5" />
+                <circle cx="346" cy="36" r="7" fill="#701a75" stroke="#ffffff" stroke-width="2" />
+                <text x="34" y="20" font-size="9.5" font-weight="800" fill="#701a75" text-anchor="middle">Óv. 200 Millas</text>
+                <text x="34" y="54" font-size="8.5" font-weight="700" fill="#a21caf" text-anchor="middle">Callao (km 0+000)</text>
                 <text x="138" y="54" font-size="8.5" font-weight="600" fill="#334155" text-anchor="middle">SMP / Canta Callao</text>
                 <text x="242" y="54" font-size="8.5" font-weight="600" fill="#334155" text-anchor="middle">Los Olivos / Univ.</text>
-                <text x="346" y="20" font-size="9.5" font-weight="800" fill="#064e3b" text-anchor="middle">Óv. Naranjal</text>
-                <text x="346" y="54" font-size="8.5" font-weight="700" fill="#047857" text-anchor="middle">Indep. (km 8+700)</text>
-                <text x="190" y="73" font-size="9" font-weight="800" fill="#065f46" text-anchor="middle">8.7 km Habilitados &bull; 5 Intercambios Viales (IVD) + 5 Pasos a Desnivel</text>
+                <text x="346" y="20" font-size="9.5" font-weight="800" fill="#701a75" text-anchor="middle">Óv. Naranjal</text>
+                <text x="346" y="54" font-size="8.5" font-weight="700" fill="#a21caf" text-anchor="middle">Indep. (km 8+700)</text>
+                <text x="190" y="73" font-size="9" font-weight="800" fill="#86198f" text-anchor="middle">8.7 km Habilitados &bull; 5 Intercambios Viales (IVD) + 5 Pasos a Desnivel</text>
               </svg>
             </div>
 
             <div class="env-specs-grid">
               <div class="env-spec-item">
-                <div class="env-spec-ico" style="background:#d1fae5; color:#065f46;">
+                <div class="env-spec-ico" style="background:#fae8ff; color:#86198f;">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
                 </div>
                 <div>
@@ -322,10 +344,10 @@
             </div>
           </div>
 
-          <!-- NIVEL 4: IMPACTO SOCIOECONÓMICO Y CONECTIVIDAD (ESTUDIO PROINVERSIÓN - R. BARRANTES) -->
+          <!-- NIVEL 4: IMPACTO SOCIOECONÓMICO, CONECTIVIDAD Y GARANTÍA CIUDADANA -->
           <div class="card-section">
             <h3>3. Impacto Urbano y Tiempos de Viaje (Estudio ProInversión)</h3>
-            <p class="small-muted">Resultados del estudio de movilidad urbana (ProInversión &ndash; Dra. Roxana Barrantes Cáceres) y matriz de conectividad:</p>
+            <p class="small-muted">Resultados del estudio de movilidad (ProInversión &ndash; Dra. Roxana Barrantes Cáceres; horizonte operación/2034):</p>
             <div class="impact-metrics-grid">
               <div class="impact-tile it-sky">
                 <span class="impact-num">-50% Tiempo</span>
@@ -366,8 +388,17 @@
               </div>
               <div>
                 <strong>Aceleración Predial (Mecanismo CALP)</strong>
-                <span><strong>174 cheques entregados</strong> por más de <strong>S/ 86 millones</strong> para adelantar pagos directos a propietarios y agilizar liberación de áreas.</span>
+                <span><strong>174 cheques entregados</strong> por más de <strong>S/ 86 millones</strong> (moneda de desembolso) para adelantar pagos directos a propietarios.</span>
               </div>
+            </div>
+
+            <div class="citizen-card-box">
+              <strong>Garantías Directas para Vecinos y Usuarios:</strong>
+              <ul>
+                <li><strong>34.8 km de vías laterales 100% libres de peaje</strong> en ambos sentidos.</li>
+                <li><strong>Puentes peatonales inclusivos cada 500 m</strong> para integración barrial.</li>
+                <li><strong>Trayectos que tomaban hasta 60 min</strong> se reducirán a pocos minutos.</li>
+              </ul>
             </div>
           </div>
 
@@ -510,20 +541,20 @@
   <div id="guide-modal" class="modal-backdrop hidden">
     <div class="modal-card wide">
       <div class="modal-header-row">
-        <h2>Guía Rápida de Uso &amp; Glosario Técnico (v2.0)</h2>
+        <h2>Guía Rápida de Uso &amp; Glosario Técnico (v2.1)</h2>
         <button id="close-guide" class="btn-close">&times;</button>
       </div>
       <p class="modal-subtitle">Explore el Anillo Vial Periférico en 3 pasos sencillos:</p>
       <div class="guide-steps-grid">
         <div class="guide-step-box">
           <span class="gs-num">Paso 1</span>
-          <strong>Navega los 3 Tramos</strong>
-          <p>Usa los botones superiores (<em>Tramo I, II, III</em>) o el buscador rápido para acercarte a cualquier intercambio, túnel o peaje y alterna entre <em>Mapa Gris</em> y <em>Satélite</em>.</p>
+          <strong>Navega los 3 Tramos o Distritos</strong>
+          <p>Usa los botones superiores (<em>Tramo I, II, III</em>) o el buscador unificado para ubicar cualquier intercambio, túnel, peaje o distrito y alterna entre <em>Mapa Gris</em> y <em>Satélite</em>.</p>
         </div>
         <div class="guide-step-box">
           <span class="gs-num">Paso 2</span>
           <strong>Revisa Ambiental &amp; Hitos</strong>
-          <p>Abre la nueva pestaña <em>Ambiental &amp; Hitos</em> para inspeccionar el <strong>EIA-d aprobado del Tramo I</strong>, los 2 EDI aprobados, el avance CALP y enciende la capa verde en el mapa.</p>
+          <p>Abre la pestaña <em>Ambiental &amp; Hitos</em> para inspeccionar el <strong>EIA-d aprobado del Tramo I</strong> (resaltado en fucsia en el mapa), los 2 EDI aprobados y el avance CALP.</p>
         </div>
         <div class="guide-step-box">
           <span class="gs-num">Paso 3</span>
@@ -576,7 +607,7 @@
     <div class="reader-container">
       <div class="reader-topbar">
         <div class="reader-topbar-info">
-          <span class="reader-pill">DOCUMENTO TÉCNICO DE SUSTENTO v2.0 &bull; CORTE: DICIEMBRE 2026</span>
+          <span class="reader-pill">DOCUMENTO TÉCNICO DE SUSTENTO v2.1 &bull; CORTE: DICIEMBRE 2026</span>
           <strong id="sustento-title">Geoportal Ejecutivo: Proyecto Anillo Vial Periférico de Lima y Callao (AVP)</strong>
         </div>
         <div class="reader-topbar-actions">
@@ -588,14 +619,14 @@
       <article class="reader-body">
         <header class="doc-cover">
           <div class="doc-kicker">INFORME TÉCNICO DE ARQUITECTURA, GESTIÓN AMBIENTAL Y DIRECCIÓN DE PROYECTOS</div>
-          <h1>Sustento Técnico y Metodológico: Visor WebGIS del Anillo Vial Periférico (v2.0)</h1>
+          <h1>Sustento Técnico y Metodológico: Visor WebGIS del Anillo Vial Periférico (v2.1)</h1>
           <p class="doc-lead">
             Sistematización cartográfica, contractual, ambiental, financiera y socio-predial de la autopista urbana de 34.8 km que articulará 11 distritos de Lima Metropolitana y la Provincia Constitucional del Callao, elaborada bajo estándares modernos de Dirección de Proyectos (PMBOK, Design Thinking y Analítica Geoespacial).
           </p>
           <div class="doc-meta-strip">
             <div><span>Autor:</span> <strong>Ing. Vladimir J. Casas P.</strong></div>
             <div><span>Especialidad:</span> <strong>Maestría en Gestión de la Construcción (UTP)</strong></div>
-            <div><span>Actualización v2.0:</span> <strong>Diciembre 2026 (EIA-d T1 &amp; CALP)</strong></div>
+            <div><span>Actualización v2.1:</span> <strong>Diciembre 2026 (EIA-d T1 &amp; CALP)</strong></div>
             <div><span>Contacto:</span> <a href="https://www.linkedin.com/in/vjcasasp/" target="_blank" rel="noopener">LinkedIn Oficial</a></div>
           </div>
         </header>
@@ -733,11 +764,11 @@
           </p>
 
           <div class="chart-card" style="margin-bottom: 18px;">
-            <h4>Gráfico 3: Hitos de Habilitación Ambiental, Predial e Impacto Metropolitano (v2.0)</h4>
+            <h4>Gráfico 3: Hitos de Habilitación Ambiental, Predial e Impacto Metropolitano (v2.1)</h4>
             <p class="chart-sub">Articulación entre certificación ambiental del Tramo I, liquidez predial CALP y beneficios urbanos</p>
             <div class="multimodal-diagram">
-              <div class="mm-node" style="border-top: 4px solid #10b981;">
-                <span class="mm-badge" style="background:#d1fae5; color:#065f46;">AMBIENTAL &bull; TRAMO I</span>
+              <div class="mm-node" style="border-top: 4px solid #d946ef;">
+                <span class="mm-badge" style="background:#fae8ff; color:#86198f;">AMBIENTAL &bull; TRAMO I</span>
                 <strong>EIA-d Aprobado (8.7 km)</strong>
                 <p>Habilita el eje Óvalo 200 Millas &ndash; Óvalo Naranjal (Callao, SMP, Los Olivos e Independencia) bajo salvaguardas BID/BM.</p>
               </div>
@@ -746,13 +777,13 @@
                 <strong>2 EDI Aprobados</strong>
                 <p>Avance decisivo de ingeniería de detalle para iniciar frentes de obra civil e intercambios viales.</p>
               </div>
-              <div class="mm-node" style="border-top: 4px solid #0284c7;">
-                <span class="mm-badge" style="background:#e0f2fe; color:#0369a1;">PREDIAL &bull; CALP</span>
+              <div class="mm-node" style="border-top: 4px solid #10b981;">
+                <span class="mm-badge" style="background:#d1fae5; color:#065f46;">PREDIAL &bull; CALP</span>
                 <strong>174 Cheques (&gt;S/ 86 M)</strong>
                 <p>Adelanto de recursos vía CALP para pago directo a propietarios, acelerando la entrega de áreas libres.</p>
               </div>
-              <div class="mm-node" style="border-top: 4px solid #7c3aed;">
-                <span class="mm-badge" style="background:#ede9fe; color:#5b21b6;">IMPACTO &bull; MOVILIDAD</span>
+              <div class="mm-node" style="border-top: 4px solid #0284c7;">
+                <span class="mm-badge" style="background:#e0f2fe; color:#0369a1;">IMPACTO &bull; MOVILIDAD</span>
                 <strong>-50% Tiempo &amp; +20.7% Empleo</strong>
                 <p>Hasta 205 h/año recuperadas por conductor, 1,146 licencias/año desde 2034 y enlaces Ate&ndash;SJL en 10 min.</p>
               </div>
