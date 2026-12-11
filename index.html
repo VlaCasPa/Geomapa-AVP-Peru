@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Geoportal Ejecutivo | Anillo Vial Periférico de Lima y Callao</title>
+  <title>Geoportal Ejecutivo v2.0 | Anillo Vial Periférico de Lima y Callao</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -14,10 +14,10 @@
   <!-- MODAL DE ACCESO DUAL Y SUSTENTO OFICIAL -->
   <div id="auth-modal" class="modal-backdrop">
     <div class="modal-card">
-      <div class="modal-badge">INTELIGENCIA TERRITORIAL &amp; GESTIÓN DE INFRAESTRUCTURA</div>
+      <div class="modal-badge">VERSIÓN 2.0 &bull; INTELIGENCIA TERRITORIAL &amp; GESTIÓN DE INFRAESTRUCTURA</div>
       <h1>Geoportal Ejecutivo: Anillo Vial Periférico (AVP)</h1>
       <p class="modal-subtitle">
-        Plataforma WebGIS de análisis estratégico sobre avance contractual, inversión, derecho de vía, estructuras singulares y beneficios distritales (Corte oficial: 27/11/2026).
+        Plataforma WebGIS de análisis estratégico sobre habilitación ambiental (<strong>EIA-d Tramo I aprobado</strong>), ingeniería (<strong>2 EDI aprobados</strong>), avance predial (<strong>CALP &gt;S/ 86M</strong>) e impacto socioeconómico (Corte: Dic. 2026).
       </p>
 
       <div class="disclaimer-box">
@@ -25,7 +25,7 @@
         <ul>
           <li>Derecho de Vía referencial basado en la <strong>R.M. N.° 869-2025-MTC/01.02</strong> (2,798 vértices WGS84) y cartografía abierta.</li>
           <li><strong>Nota Técnica:</strong> La ubicación puntual de intercambios (IVD), pasos a desnivel, peajes, túneles y cruces es referencial y debe ser corroborada con los planos del <strong>Estudio Definitivo de Ingeniería (EDI)</strong>.</li>
-          <li>Datos financieros y cronogramas extraídos de <strong>OSITRAN</strong>, <strong>PROINVERSIÓN</strong> y la <strong>Sociedad Concesionaria Anillo Vial S.A.C.</strong> (Cintra, Sacyr, ACCIONA).</li>
+          <li>Hitos contractuales, ambientales y estudios de impacto extraídos de <strong>PROINVERSIÓN</strong> (Premio Internacional WAIPA 2026), <strong>OSITRAN</strong> y la <strong>Sociedad Concesionaria Anillo Vial S.A.C.</strong></li>
         </ul>
       </div>
 
@@ -34,7 +34,7 @@
         <select id="visitor-role">
           <option value="Ingeniería Civil / Construcción">Ingeniería Civil / Construcción</option>
           <option value="Gestión de Proyectos / PMO">Gestión de Proyectos / PMO</option>
-          <option value="Gestión Predial / Legal / Permisos">Gestión Predial / Legal / Permisos</option>
+          <option value="Gestión Ambiental / Predial / Permisos">Gestión Ambiental / Predial / Permisos</option>
           <option value="Inversión / Banca / Finanzas">Inversión / Banca / Finanzas</option>
           <option value="Sector Público / Academia / Público General">Sector Público / Academia / Público General</option>
         </select>
@@ -64,8 +64,8 @@
       <div class="topbar-brand">
         <div class="brand-dot"></div>
         <div>
-          <span class="brand-title">ANILLO VIAL PERIFÉRICO &mdash; VISOR WEBGIS</span>
-          <span class="brand-sub">34.8 km &bull; 12 Distritos (Lima y Callao) &bull; Inversión US$ 3,400M &bull; Corte: 27/11/2026</span>
+          <span class="brand-title">ANILLO VIAL PERIFÉRICO &mdash; WEBGIS <span class="version-pill">v2.0</span></span>
+          <span class="brand-sub">34.8 km &bull; 12 Distritos &bull; EIA-d Tramo I &amp; 2 EDI Aprobados &bull; Corte: Dic. 2026</span>
         </div>
       </div>
 
@@ -129,7 +129,8 @@
             <label class="layer-item"><input type="checkbox" data-layer="tramo2" checked /><span class="swatch" style="background:#10b981"></span> Tramo II (Norte&ndash;Este)</label>
             <label class="layer-item"><input type="checkbox" data-layer="tramo3" checked /><span class="swatch" style="background:#0284c7"></span> Tramo III (Este&ndash;Sur)</label>
             <hr />
-            <div class="layers-group-title">Infraestructura (Ref. EDI) y Territorio</div>
+            <div class="layers-group-title">Habilitación Ambiental &amp; Territorio</div>
+            <label class="layer-item"><input type="checkbox" data-layer="eiadTramo1" /><span class="swatch" style="background:#10b981; height:8px; border:1px solid #047857;"></span> Tramo I: EIA-d Aprobado (8.7 km)</label>
             <label class="layer-item"><input type="checkbox" data-layer="derechoVia" /><span class="swatch" style="background:#c4b5fd; border:1px dashed #8b5cf6;"></span> Derecho de Vía Pastel (R.M. 869)</label>
             <label class="layer-item"><input type="checkbox" data-layer="ivd" /><span class="ico-legend" style="background:#fef08a; color:#854d0e;">IV</span> Intercambios Viales (12)</label>
             <label class="layer-item"><input type="checkbox" data-layer="bypass" /><span class="ico-legend" style="background:#fee2e2; color:#991b1b;">BP</span> Pasos a Desnivel (Zoom &ge;12)</label>
@@ -152,12 +153,13 @@
           <button id="btn-clear-search" title="Limpiar búsqueda">&times;</button>
         </div>
 
-        <!-- PESTAÑAS DE NAVEGACIÓN -->
+        <!-- PESTAÑAS DE NAVEGACIÓN (5 MÓDULOS JERARQUIZADOS) -->
         <nav class="tabs-nav">
-          <button class="tab-btn active" data-tab="resumen">Resumen &amp; Finanzas</button>
-          <button class="tab-btn" data-tab="tramos">Tramos &amp; Predios</button>
-          <button class="tab-btn" data-tab="distrito">Beneficios Distrito</button>
-          <button class="tab-btn" data-tab="simulador">Gestión &amp; Plazos</button>
+          <button class="tab-btn active" data-tab="resumen">Resumen</button>
+          <button class="tab-btn tab-env-highlight" data-tab="ambiental">Ambiental &amp; Hitos<span class="tab-dot-new"></span></button>
+          <button class="tab-btn" data-tab="tramos">Tramos</button>
+          <button class="tab-btn" data-tab="distrito">Distritos</button>
+          <button class="tab-btn" data-tab="simulador">Plazos</button>
         </nav>
 
         <!-- TAB 1: RESUMEN EJECUTIVO Y FINANCIERO -->
@@ -168,20 +170,20 @@
               <span class="kpi-value">US$ 3,400 M</span>
               <span class="kpi-note">APP &bull; Cintra, Sacyr y ACCIONA</span>
             </div>
-            <div class="kpi-card kpi-sky">
-              <span class="kpi-label">Impacto Macroeconómico</span>
-              <span class="kpi-value">2.5% PBI Lima</span>
-              <span class="kpi-note">-13% brecha transporte Perú</span>
-            </div>
             <div class="kpi-card kpi-emerald">
-              <span class="kpi-label">Población Beneficiada</span>
-              <span class="kpi-value">4.5 Millones</span>
-              <span class="kpi-note">11 distritos Lima + Callao</span>
+              <span class="kpi-label">Habilitación Técnica (Dic. 2026)</span>
+              <span class="kpi-value">EIA-d T1 + 2 EDI</span>
+              <span class="kpi-note">Aprobados hacia etapa de obra</span>
+            </div>
+            <div class="kpi-card kpi-sky">
+              <span class="kpi-label">Liberación Predial (CALP)</span>
+              <span class="kpi-value">+S/ 86 Millones</span>
+              <span class="kpi-note">174 cheques pagados a propietarios</span>
             </div>
             <div class="kpi-card kpi-violet">
-              <span class="kpi-label">Alcance de Infraestructura</span>
-              <span class="kpi-value">46 Obras Mayores</span>
-              <span class="kpi-note">12 IVD &bull; 24 Bypass &bull; 2 Tún. &bull; 5 Peajes</span>
+              <span class="kpi-label">Población &amp; Impacto PBI</span>
+              <span class="kpi-value">4.5 Millones</span>
+              <span class="kpi-note">2.5% PBI Lima &bull; Premio WAIPA 2026</span>
             </div>
           </div>
 
@@ -228,7 +230,153 @@
           </div>
         </div>
 
-        <!-- TAB 2: TRAMOS Y PREDIOS (PALETA ÁMBAR / ESMERALDA / CELESTE) -->
+        <!-- TAB 2 (NUEVO MÓDULO v2.0): GESTIÓN AMBIENTAL, HITOS E IMPACTO -->
+        <div id="tab-ambiental" class="tab-content">
+          <!-- NIVEL 1: BANNER EJECUTIVO DE HITO AMBIENTAL APROBADO -->
+          <div class="env-hero-banner">
+            <div class="env-hero-top">
+              <span class="env-status-pill">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                HITO AMBIENTAL APROBADO
+              </span>
+              <span class="env-waipa-tag">PROINVERSIÓN &bull; Premio WAIPA 2026</span>
+            </div>
+            <h3>EIA-d del Tramo I Aprobado (8.7 km)</h3>
+            <p>
+              Certificación ambiental aprobada entre el <strong>Óvalo 200 Millas</strong> y el <strong>Óvalo Naranjal</strong> (Callao, SMP, Los Olivos e Independencia), sumada a <strong>2 Estudios Definitivos de Ingeniería (EDI) aprobados</strong> hacia el inicio de obras.
+            </p>
+            <button id="btn-focus-eiad-t1" class="btn-env-map-focus">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span>Visualizar Tramo I (EIA-d Aprobado) en el Mapa</span>
+            </button>
+          </div>
+
+          <!-- NIVEL 2: FICHA DIDÁCTICA DEL TRAMO I (ESQUEMA CORREDOR + SALVAGUARDAS) -->
+          <div class="card-section">
+            <h3>1. Alcance Territorial y Salvaguardas del EIA-d (Tramo I)</h3>
+            <div class="eiad-corridor-box">
+              <svg viewBox="0 0 380 86" class="eiad-svg" aria-label="Esquema del Tramo I con EIA-d aprobado">
+                <rect x="4" y="4" width="372" height="78" rx="8" fill="#ecfdf5" stroke="#a7f3d0" />
+                <line x1="34" y1="36" x2="346" y2="36" stroke="#10b981" stroke-width="5" stroke-linecap="round" />
+                <circle cx="34" cy="36" r="7" fill="#064e3b" stroke="#ffffff" stroke-width="2" />
+                <circle cx="138" cy="36" r="5" fill="#059669" stroke="#ffffff" stroke-width="1.5" />
+                <circle cx="242" cy="36" r="5" fill="#059669" stroke="#ffffff" stroke-width="1.5" />
+                <circle cx="346" cy="36" r="7" fill="#064e3b" stroke="#ffffff" stroke-width="2" />
+                <text x="34" y="20" font-size="9.5" font-weight="800" fill="#064e3b" text-anchor="middle">Óv. 200 Millas</text>
+                <text x="34" y="54" font-size="8.5" font-weight="700" fill="#047857" text-anchor="middle">Callao (km 0+000)</text>
+                <text x="138" y="54" font-size="8.5" font-weight="600" fill="#334155" text-anchor="middle">SMP / Canta Callao</text>
+                <text x="242" y="54" font-size="8.5" font-weight="600" fill="#334155" text-anchor="middle">Los Olivos / Univ.</text>
+                <text x="346" y="20" font-size="9.5" font-weight="800" fill="#064e3b" text-anchor="middle">Óv. Naranjal</text>
+                <text x="346" y="54" font-size="8.5" font-weight="700" fill="#047857" text-anchor="middle">Indep. (km 8+700)</text>
+                <text x="190" y="73" font-size="9" font-weight="800" fill="#065f46" text-anchor="middle">8.7 km Habilitados &bull; 5 Intercambios Viales (IVD) + 5 Pasos a Desnivel</text>
+              </svg>
+            </div>
+
+            <div class="env-specs-grid">
+              <div class="env-spec-item">
+                <div class="env-spec-ico" style="background:#d1fae5; color:#065f46;">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                </div>
+                <div>
+                  <strong>Estándares BID &amp; BM</strong>
+                  <span>Mitigación acústica, calidad de aire, manejo de residuos y reasentamiento justo.</span>
+                </div>
+              </div>
+              <div class="env-spec-item">
+                <div class="env-spec-ico" style="background:#e0f2fe; color:#0369a1;">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                </div>
+                <div>
+                  <strong>Resiliencia Hídrica</strong>
+                  <span>Protección en cuenca Río Chillón y drenaje pluvial bajo Manual DG-2018.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- NIVEL 3: SEMÁFORO DE HABILITACIÓN TÉCNICO-AMBIENTAL POR TRAMO -->
+          <div class="card-section">
+            <h3>2. Semáforo de Habilitación por Tramo (EIA-d + EDI)</h3>
+            <div class="env-tramo-list">
+              <div class="env-tramo-card approved-t1">
+                <div class="env-tramo-head">
+                  <strong>Tramo I (8.7 km &bull; Oeste&ndash;Norte)</strong>
+                  <span class="badge-approved">EIA-d + EDI Aprobados</span>
+                </div>
+                <p>Callao, SMP, Los Olivos e Independencia. Ruta crítica ambiental y de ingeniería resuelta para avanzar hacia ejecución física.</p>
+              </div>
+              <div class="env-tramo-card">
+                <div class="env-tramo-head">
+                  <strong>Tramo II (15.1 km &bull; Norte&ndash;Este)</strong>
+                  <span class="badge-progress">EDI &amp; Gestión Socioambiental</span>
+                </div>
+                <p>Independencia, Comas, SJL y Lurigancho. Incluye remediación ambiental del ex vertedero <em>La Vizcachera</em> (meta contractual Mes 78).</p>
+              </div>
+              <div class="env-tramo-card">
+                <div class="env-tramo-head">
+                  <strong>Tramo III (11.0 km &bull; Este&ndash;Sur)</strong>
+                  <span class="badge-progress">EDI &amp; Recuperación Urbana</span>
+                </div>
+                <p>El Agustino, Santa Anita, Ate, La Molina y San Luis. Cruce Río Rímac (km 23+950) y creación del <em>Parque Lineal Separadora Industrial</em>.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- NIVEL 4: IMPACTO SOCIOECONÓMICO Y CONECTIVIDAD (ESTUDIO PROINVERSIÓN - R. BARRANTES) -->
+          <div class="card-section">
+            <h3>3. Impacto Urbano y Tiempos de Viaje (Estudio ProInversión)</h3>
+            <p class="small-muted">Resultados del estudio de movilidad urbana (ProInversión &ndash; Dra. Roxana Barrantes Cáceres) y matriz de conectividad:</p>
+            <div class="impact-metrics-grid">
+              <div class="impact-tile it-sky">
+                <span class="impact-num">-50% Tiempo</span>
+                <span class="impact-lbl">Reducción a la mitad en viajes de Lima y Callao</span>
+              </div>
+              <div class="impact-tile it-emerald">
+                <span class="impact-num">205 h / año</span>
+                <span class="impact-lbl">Recuperadas por conductor frecuente</span>
+              </div>
+              <div class="impact-tile it-amber">
+                <span class="impact-num">+20.7% Acceso</span>
+                <span class="impact-lbl">Mejora en acceso a empleo y centros de estudio</span>
+              </div>
+              <div class="impact-tile it-violet">
+                <span class="impact-num">1,146 Licencias</span>
+                <span class="impact-lbl">Nuevas edificaciones/año proyectadas desde 2034</span>
+              </div>
+            </div>
+
+            <div class="travel-times-strip" style="margin-bottom:10px;">
+              <div class="tt-card">
+                <span class="tt-route">Ate &harr; Independencia</span>
+                <span class="tt-min">15 min</span>
+              </div>
+              <div class="tt-card">
+                <span class="tt-route">Ate &harr; S.J. Lurigancho</span>
+                <span class="tt-min">10 min</span>
+              </div>
+              <div class="tt-card">
+                <span class="tt-route">SJL &harr; Independencia</span>
+                <span class="tt-min">5 min</span>
+              </div>
+            </div>
+
+            <div class="calp-highlight-box">
+              <div class="calp-ico-badge">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg>
+              </div>
+              <div>
+                <strong>Aceleración Predial (Mecanismo CALP)</strong>
+                <span><strong>174 cheques entregados</strong> por más de <strong>S/ 86 millones</strong> para adelantar pagos directos a propietarios y agilizar liberación de áreas.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="pmo-author-note">
+            <strong>Enfoque PMO &amp; Analítica Territorial:</strong> Síntesis jerárquica estructurada por <strong>Ing. Vladimir J. Casas P.</strong> integrando trazabilidad ambiental (EIA-d), ingeniería (EDI), gestión predial (CALP) e impacto socioeconómico para soporte de decisión ejecutiva.
+          </div>
+        </div>
+
+        <!-- TAB 3: TRAMOS Y PREDIOS (PALETA ÁMBAR / ESMERALDA / CELESTE) -->
         <div id="tab-tramos" class="tab-content">
           <div class="card-section">
             <h3>Distribución de Longitud (34.8 km) y Plazos de Obra</h3>
@@ -277,7 +425,7 @@
                 <div style="width:4%; background:#0284c7;" title="Tramos I y III: 4%"></div>
               </div>
               <div class="ps-cards">
-                <div class="ps-item b-t1" id="predial-tramo-I"><strong>Tramo I:</strong> Meta predios Mes 24. Convenios telecom vigentes (13m) y compensaciones PROINVERSIÓN activas.</div>
+                <div class="ps-item b-t1" id="predial-tramo-I"><strong>Tramo I (EIA-d &amp; EDI Aprobados):</strong> Meta predios Mes 24. Convenios telecom vigentes (13m) y adelantos CALP activos (174 cheques / &gt;S/ 86M).</div>
                 <div class="ps-item b-t2" id="predial-tramo-II"><strong>Tramo II:</strong> ~2,454 expropiaciones (de ~4,100 predios). Remediación ambiental ex vertedero <em>La Vizcachera</em> (Mes 78).</div>
                 <div class="ps-item b-t3" id="predial-tramo-III"><strong>Tramo III:</strong> Meta predios Mes 28. Creación del <em>Parque Lineal Separadora Industrial</em>.</div>
               </div>
@@ -285,7 +433,7 @@
           </div>
         </div>
 
-        <!-- TAB 3: BENEFICIOS POR DISTRITO -->
+        <!-- TAB 4: BENEFICIOS POR DISTRITO -->
         <div id="tab-distrito" class="tab-content">
           <div class="district-selector-box">
             <label for="district-select">Seleccione un distrito o píquelo en el mapa:</label>
@@ -308,13 +456,13 @@
           <div id="district-benefit-panel" class="district-panel"></div>
         </div>
 
-        <!-- TAB 4: GESTIÓN Y PLAZOS (RENOVADA CON PROGRESIÓN CROMÁTICA) -->
+        <!-- TAB 5: GESTIÓN Y PLAZOS (RENOVADA CON PROGRESIÓN CROMÁTICA) -->
         <div id="tab-simulador" class="tab-content">
           <div class="card-section">
             <h3>Flujo Visual de Gestión Predial e Interferencias</h3>
-            <p class="small-muted">Seleccione escenario (TUO D. Leg. N.° 1192 y Estándares BID/BM):</p>
+            <p class="small-muted">Seleccione escenario (TUO D. Leg. N.° 1192, mecanismo CALP y Estándares BID/BM):</p>
             <select id="sim-tipo">
-              <option value="trato_directo">Predial &mdash; Trato Directo (+20% incentivo)</option>
+              <option value="trato_directo">Predial &mdash; Trato Directo (+20% incentivo / CALP)</option>
               <option value="expropiacion">Predial &mdash; Expropiación (TUO D. Leg. 1192)</option>
               <option value="telecom">Interferencias &mdash; Telecomunicaciones / Fibra</option>
               <option value="saneamiento">Interferencias &mdash; Saneamiento / Energía</option>
@@ -342,7 +490,7 @@
                 </div>
                 <div>
                   <strong>Estrategia Socio-Predial</strong>
-                  <span>Flujo DTL-S, ETL, Tasación y PAP</span>
+                  <span>Flujo DTL-S, ETL, CALP y PAP</span>
                 </div>
               </button>
             </div>
@@ -351,7 +499,7 @@
 
         <!-- PIE DE AUTORÍA (SOLO LINKEDIN) -->
         <footer class="panel-footer">
-          <strong>Ing. Vladimir J. Casas P.</strong> &bull; Gestión de Proyectos, Predios &amp; ConTech WebGIS &bull;
+          <strong>Ing. Vladimir J. Casas P.</strong> &bull; Gestión de Proyectos, Predios, Permisos &amp; WebGIS &bull;
           <a href="https://www.linkedin.com/in/vjcasasp/" target="_blank" rel="noopener">Perfil en LinkedIn</a>
         </footer>
       </aside>
@@ -362,7 +510,7 @@
   <div id="guide-modal" class="modal-backdrop hidden">
     <div class="modal-card wide">
       <div class="modal-header-row">
-        <h2>Guía Rápida de Uso &amp; Glosario Técnico</h2>
+        <h2>Guía Rápida de Uso &amp; Glosario Técnico (v2.0)</h2>
         <button id="close-guide" class="btn-close">&times;</button>
       </div>
       <p class="modal-subtitle">Explore el Anillo Vial Periférico en 3 pasos sencillos:</p>
@@ -374,22 +522,22 @@
         </div>
         <div class="guide-step-box">
           <span class="gs-num">Paso 2</span>
-          <strong>Enciende Capas</strong>
-          <p>En <em>Capas del Proyecto</em> activa el Derecho de Vía pastel (R.M. N.° 869-2025-MTC/01.02), obras singulares o los 12 distritos para ver sus beneficios urbanos.</p>
+          <strong>Revisa Ambiental &amp; Hitos</strong>
+          <p>Abre la nueva pestaña <em>Ambiental &amp; Hitos</em> para inspeccionar el <strong>EIA-d aprobado del Tramo I</strong>, los 2 EDI aprobados, el avance CALP y enciende la capa verde en el mapa.</p>
         </div>
         <div class="guide-step-box">
           <span class="gs-num">Paso 3</span>
           <strong>Analiza Indicadores</strong>
-          <p>Revisa las 4 pestañas ejecutivas (<em>Finanzas, Predios, Distritos, Plazos</em>) o abre el <strong>Sustento Técnico</strong> para ver gráficos completos y fuentes oficiales.</p>
+          <p>Consulta <em>Resumen, Tramos, Distritos y Plazos</em> o abre el <strong>Sustento Técnico</strong> para ver gráficos completos y fuentes oficiales actualizadas.</p>
         </div>
       </div>
 
-      <h3 style="font-size:13.5px; color:#0f172a; margin: 14px 0 8px;">Glosario de Siglas de Ingeniería y Concesiones:</h3>
+      <h3 style="font-size:13.5px; color:#0f172a; margin: 14px 0 8px;">Glosario de Siglas de Ingeniería, Ambiente y Concesiones:</h3>
       <div class="glossary-grid">
-        <div><strong>IVD:</strong> Intercambio Vial a Desnivel.</div>
-        <div><strong>EDI:</strong> Estudio Definitivo de Ingeniería (planos de detalle).</div>
-        <div><strong>IGA / EIA-d:</strong> Instrumento / Estudio de Impacto Ambiental Detallado.</div>
-        <div><strong>ITS:</strong> Sistemas Inteligentes de Transporte (Smart Highway).</div>
+        <div><strong>EIA-d / IGA:</strong> Estudio de Impacto Ambiental Detallado (Tramo I aprobado).</div>
+        <div><strong>EDI:</strong> Estudio Definitivo de Ingeniería (2 EDI aprobados).</div>
+        <div><strong>CALP:</strong> Mecanismo de adelanto de recursos para pago directo predial.</div>
+        <div><strong>IVD / ITS:</strong> Intercambio Vial a Desnivel / Sistemas Inteligentes de Transporte.</div>
         <div><strong>PAP:</strong> Plan de Adquisición de Predios (Cláusula 6.29).</div>
         <div><strong>DTL-S / ETL:</strong> Diagnóstico y Expediente Técnico-Legal predial.</div>
       </div>
@@ -428,7 +576,7 @@
     <div class="reader-container">
       <div class="reader-topbar">
         <div class="reader-topbar-info">
-          <span class="reader-pill">DOCUMENTO TÉCNICO DE SUSTENTO &bull; CORTE: 27/11/2026</span>
+          <span class="reader-pill">DOCUMENTO TÉCNICO DE SUSTENTO v2.0 &bull; CORTE: DICIEMBRE 2026</span>
           <strong id="sustento-title">Geoportal Ejecutivo: Proyecto Anillo Vial Periférico de Lima y Callao (AVP)</strong>
         </div>
         <div class="reader-topbar-actions">
@@ -439,15 +587,15 @@
 
       <article class="reader-body">
         <header class="doc-cover">
-          <div class="doc-kicker">INFORME TÉCNICO DE ARQUITECTURA, DATOS OFICIALES Y GESTIÓN DE PROYECTOS</div>
-          <h1>Sustento Técnico y Metodológico: Visor WebGIS del Anillo Vial Periférico (AVP)</h1>
+          <div class="doc-kicker">INFORME TÉCNICO DE ARQUITECTURA, GESTIÓN AMBIENTAL Y DIRECCIÓN DE PROYECTOS</div>
+          <h1>Sustento Técnico y Metodológico: Visor WebGIS del Anillo Vial Periférico (v2.0)</h1>
           <p class="doc-lead">
-            Sistematización cartográfica, contractual, financiera y socio-predial de la autopista urbana de 34.8 km que articulará 11 distritos de Lima Metropolitana y la Provincia Constitucional del Callao, elaborada bajo estándares modernos de Dirección de Proyectos (PMBOK, Design Thinking y Analítica Geoespacial).
+            Sistematización cartográfica, contractual, ambiental, financiera y socio-predial de la autopista urbana de 34.8 km que articulará 11 distritos de Lima Metropolitana y la Provincia Constitucional del Callao, elaborada bajo estándares modernos de Dirección de Proyectos (PMBOK, Design Thinking y Analítica Geoespacial).
           </p>
           <div class="doc-meta-strip">
             <div><span>Autor:</span> <strong>Ing. Vladimir J. Casas P.</strong></div>
             <div><span>Especialidad:</span> <strong>Maestría en Gestión de la Construcción (UTP)</strong></div>
-            <div><span>Fecha de Corte:</span> <strong>27 de noviembre de 2026</strong></div>
+            <div><span>Actualización v2.0:</span> <strong>Diciembre 2026 (EIA-d T1 &amp; CALP)</strong></div>
             <div><span>Contacto:</span> <a href="https://www.linkedin.com/in/vjcasasp/" target="_blank" rel="noopener">LinkedIn Oficial</a></div>
           </div>
         </header>
@@ -456,7 +604,7 @@
         <section class="doc-section">
           <h2>1. Propósito Estratégico y Alcance del Geoportal</h2>
           <p>
-            Los proyectos de infraestructura vial urbana de gran escala concentran información técnica dispersa entre resoluciones ministeriales, cuadros de coordenadas UTM, planos de planta, modelos financieros y planes de gestión socioambiental. En consecuencia, el presente geoportal ha sido concebido como una <strong>plataforma interactiva de inteligencia territorial</strong> destinada a sintetizar dichos insumos en un entorno visual único, facilitando la lectura ejecutiva del avance y los beneficios estructurales del <strong>Anillo Vial Periférico (AVP)</strong>.
+            Los proyectos de infraestructura vial urbana de gran escala concentran información técnica dispersa entre resoluciones ministeriales, instrumentos ambientales, cuadros de coordenadas UTM, planos de planta, modelos financieros y planes de gestión socioambiental. En consecuencia, el presente geoportal ha sido concebido como una <strong>plataforma interactiva de inteligencia territorial</strong> destinada a sintetizar dichos insumos en un entorno visual único, facilitando la lectura ejecutiva del avance y los beneficios estructurales del <strong>Anillo Vial Periférico (AVP)</strong>.
           </p>
           <p>
             <strong>Precisión Cartográfica y Alcance Referencial:</strong> El polígono del Derecho de Vía proviene de los cuadros oficiales de coordenadas UTM WGS84 Zona 18S (<strong>2,798 vértices</strong>) aprobados mediante la <strong>R.M. N.° 869-2025-MTC/01.02</strong>. Por su parte, la ubicación puntual de las estructuras singulares (12 intercambios viales, 24 pasos a desnivel, 5 peajes, 2 túneles, 1 viaducto y 2 cruces) tiene carácter referencial y deberá ser corroborada con los planos de detalle del <strong>Estudio Definitivo de Ingeniería (EDI)</strong>.
@@ -464,9 +612,9 @@
 
           <div class="doc-kpi-banner">
             <div class="dk-item"><strong>34.8 km</strong><span>Longitud total de autopista urbana (3 carriles/sentido)</span></div>
-            <div class="dk-item"><strong>US$ 3,400 M</strong><span>Inversión total estimada bajo modalidad APP</span></div>
-            <div class="dk-item"><strong>4.5 Millones</strong><span>Habitantes beneficiados en 12 jurisdicciones</span></div>
-            <div class="dk-item"><strong>+90,000</strong><span>Empleos proyectados (70k obra + 20k operación)</span></div>
+            <div class="dk-item"><strong>EIA-d T1 + 2 EDI</strong><span>Hitos técnicos y ambientales aprobados (Dic. 2026)</span></div>
+            <div class="dk-item"><strong>&gt; S/ 86 M</strong><span>174 cheques pagados vía mecanismo CALP</span></div>
+            <div class="dk-item"><strong>-50% Tiempo</strong><span>Hasta 205 h/año recuperadas por conductor</span></div>
           </div>
         </section>
 
@@ -490,7 +638,7 @@
               <tbody>
                 <tr>
                   <td><strong>Longitud y Límites</strong></td>
-                  <td><strong>8.7 km</strong><br>Óvalo 200 Millas &ndash; Panamericana Norte</td>
+                  <td><strong>8.7 km</strong><br>Óvalo 200 Millas &ndash; Óvalo Naranjal / Panamericana Norte</td>
                   <td><strong>15.1 km</strong><br>Panamericana Norte &ndash; Av. Ramiro Prialé</td>
                   <td><strong>11.0 km</strong><br>Av. Ramiro Prialé &ndash; Av. Circunvalación</td>
                 </tr>
@@ -507,8 +655,8 @@
                   <td>&bull; 6 Intercambios Viales (IVD)<br>&bull; 8 Pasos a Desnivel (Bypass)<br>&bull; Cruce Río Rímac (km 23+950&ndash;24+150)<br>&bull; Cruce FFCC Central (km 25+200)<br>&bull; 1 Peaje Troncal + 1 Lateral</td>
                 </tr>
                 <tr>
-                  <td><strong>Hitos Prediales y Ambientales</strong></td>
-                  <td>&bull; Meta 100% predios: <strong>Mes 24</strong><br>&bull; Interferencias: <strong>24/38 meses</strong> (convenios telecom vigentes a 13 meses)<br>&bull; Compensaciones PROINVERSIÓN en curso</td>
+                  <td><strong>Hitos Ambientales y Prediales</strong></td>
+                  <td>&bull; <strong>EIA-d del Tramo I APROBADO</strong> (8.7 km)<br>&bull; Parte de los <strong>2 EDI aprobados</strong><br>&bull; Meta 100% predios: Mes 24; adelantos CALP activos (174 cheques / &gt;S/ 86M)</td>
                   <td>&bull; Concentra el <strong>96% de expropiaciones</strong> (~2,454 de ~4,100 predios)<br>&bull; Meta predios: <strong>Mes 46/66</strong><br>&bull; Remediación ambiental ex vertedero <strong>La Vizcachera</strong> (Mes 78)</td>
                   <td>&bull; Meta 100% predios: <strong>Mes 28</strong><br>&bull; Interferencias: <strong>28/43 meses</strong><br>&bull; Creación del <strong>Parque Lineal</strong> en Av. Separadora Industrial</td>
                 </tr>
@@ -570,43 +718,43 @@
                 <div class="sv-stats">
                   <div><strong>37 Bancos</strong><span>Estructuración financiera (65% Internacional, 24% Desarrollo, 11% Local)</span></div>
                   <div><strong>US$ 30 M</strong><span>Carta Fianza de Fiel Cumplimiento vigente (BCP)</span></div>
-                  <div><strong>2.5% PBI</strong><span>Impacto económico estimado en Lima Metropolitana</span></div>
+                  <div><strong>WAIPA 2026</strong><span>Premio Internacional obtenido por PROINVERSIÓN por gestión del AVP</span></div>
                 </div>
               </div>
             </div>
           </div>
         </section>
 
-        <!-- SECCIÓN 3: BENEFICIOS CON GRÁFICO INFOGRÁFICO MULTIMODAL -->
+        <!-- SECCIÓN 3: GESTIÓN AMBIENTAL, HITOS DE DICIEMBRE 2026 E IMPACTO SOCIOECONÓMICO -->
         <section class="doc-section">
-          <h2>3. Beneficios Estructurales, Tecnología y Sinergia Multimodal</h2>
+          <h2>3. Gestión Ambiental (EIA-d Tramo I), Mecanismo CALP e Impacto Urbano</h2>
           <p>
-            Más allá de constituir una vía rápida de circunvalación, el proyecto ha sido diseñado bajo un concepto de <strong>corredor multimodal e inteligente</strong> que transforma la productividad urbana, logística y ambiental de Lima y Callao:
+            Los reportes oficiales de <strong>PROINVERSIÓN</strong> y la <strong>Sociedad Concesionaria Anillo Vial</strong> consolidan la madurez técnica y ambiental del proyecto hacia la fase de construcción, respaldados por estudios económicos desarrollados junto a la Dra. Roxana Barrantes Cáceres:
           </p>
 
           <div class="chart-card" style="margin-bottom: 18px;">
-            <h4>Gráfico 3: Ecosistema de Articulación Multimodal y Beneficios Urbanos del AVP</h4>
-            <p class="chart-sub">Conexión transversal con los principales nodos logísticos, portuarios, aeroportuarios y de transporte masivo</p>
+            <h4>Gráfico 3: Hitos de Habilitación Ambiental, Predial e Impacto Metropolitano (v2.0)</h4>
+            <p class="chart-sub">Articulación entre certificación ambiental del Tramo I, liquidez predial CALP y beneficios urbanos</p>
             <div class="multimodal-diagram">
-              <div class="mm-node" style="border-top: 4px solid #eab308;">
-                <span class="mm-badge" style="background:#fef9c3; color:#854d0e;">TRAMO I &bull; LOGÍSTICA</span>
-                <strong>Puerto del Callao &amp; Aeropuerto</strong>
-                <p>Acceso expreso sin semáforos vía IVD Gambetta y Faucett, separando carga pesada del tránsito local.</p>
-              </div>
               <div class="mm-node" style="border-top: 4px solid #10b981;">
-                <span class="mm-badge" style="background:#d1fae5; color:#065f46;">TRAMO II &bull; INTEGRACIÓN</span>
-                <strong>Metropolitano &amp; Línea 1 Metro</strong>
-                <p>Ruptura de barrera geográfica mediante Túneles 1 y 2 (4.22 km) y conexión directa en Naranjal y Próceres.</p>
+                <span class="mm-badge" style="background:#d1fae5; color:#065f46;">AMBIENTAL &bull; TRAMO I</span>
+                <strong>EIA-d Aprobado (8.7 km)</strong>
+                <p>Habilita el eje Óvalo 200 Millas &ndash; Óvalo Naranjal (Callao, SMP, Los Olivos e Independencia) bajo salvaguardas BID/BM.</p>
+              </div>
+              <div class="mm-node" style="border-top: 4px solid #eab308;">
+                <span class="mm-badge" style="background:#fef9c3; color:#854d0e;">INGENIERÍA &bull; EDI</span>
+                <strong>2 EDI Aprobados</strong>
+                <p>Avance decisivo de ingeniería de detalle para iniciar frentes de obra civil e intercambios viales.</p>
               </div>
               <div class="mm-node" style="border-top: 4px solid #0284c7;">
-                <span class="mm-badge" style="background:#e0f2fe; color:#0369a1;">TRAMO III &bull; INDUSTRIA</span>
-                <strong>Línea 2 Metro &amp; Carretera Central</strong>
-                <p>Articulación con Mercado Mayorista de Santa Anita, FFCC Central, Parque Lineal y 6 rutas nacionales.</p>
+                <span class="mm-badge" style="background:#e0f2fe; color:#0369a1;">PREDIAL &bull; CALP</span>
+                <strong>174 Cheques (&gt;S/ 86 M)</strong>
+                <p>Adelanto de recursos vía CALP para pago directo a propietarios, acelerando la entrega de áreas libres.</p>
               </div>
               <div class="mm-node" style="border-top: 4px solid #7c3aed;">
-                <span class="mm-badge" style="background:#ede9fe; color:#5b21b6;">OPERACIÓN &bull; SMART ITS</span>
-                <strong>Vías Libres &amp; +90,000 Empleos</strong>
-                <p>Vías laterales gratuitas, pasos peatonales c/500 m, OCC y 70,000 empleos en obra + 20,000 en operación.</p>
+                <span class="mm-badge" style="background:#ede9fe; color:#5b21b6;">IMPACTO &bull; MOVILIDAD</span>
+                <strong>-50% Tiempo &amp; +20.7% Empleo</strong>
+                <p>Hasta 205 h/año recuperadas por conductor, 1,146 licencias/año desde 2034 y enlaces Ate&ndash;SJL en 10 min.</p>
               </div>
             </div>
           </div>
@@ -631,22 +779,22 @@
               <tbody>
                 <tr>
                   <td><strong>Guía PMBOK (PMI)</strong></td>
-                  <td>Desglose jerárquico (WBS) del alcance por tramo y estructura, integración de cronograma maestro (hitos MTP Go/No-Go), curva de costos (CAPEX) y matriz de interesados (12 distritos).</td>
-                  <td>Permite evaluar en un solo tablero la interdependencia entre liberación predial, interferencias y plazos de ejecución de obra.</td>
+                  <td>Desglose jerárquico (WBS) del alcance por tramo y estructura, integración de cronograma maestro (EIA-d, EDI, predios), curva CAPEX y matriz de interesados (12 distritos).</td>
+                  <td>Permite evaluar en un solo tablero la interdependencia entre habilitación ambiental, liberación predial (CALP) y ejecución de obra.</td>
                 </tr>
                 <tr>
                   <td><strong>Design Thinking</strong></td>
-                  <td>Diseño centrado en la experiencia del usuario ejecutivo mediante una interfaz de doble panel (Visor Cartográfico + Dashboard Analítico) con acceso en menos de 3 clics.</td>
+                  <td>Diseño centrado en la experiencia del usuario ejecutivo mediante una interfaz de doble panel (Visor Cartográfico + 5 Módulos Analíticos) con acceso en menos de 3 clics.</td>
                   <td>Elimina la fricción de revisar expedientes extensos o planos aislados, facilitando reuniones gerenciales y presentaciones institucionales.</td>
                 </tr>
                 <tr>
                   <td><strong>Data Mining &amp; WebGIS</strong></td>
-                  <td>Extracción, depuración topológica en <strong>RustGIS</strong>, estandarización al sistema geográfico <strong>WGS84 (EPSG:4326)</strong> y optimización de 11 capas GeoJSON ligeras.</td>
+                  <td>Extracción, depuración topológica en <strong>RustGIS</strong>, estandarización al sistema geográfico <strong>WGS84 (EPSG:4326)</strong> y optimización de capas GeoJSON ligeras.</td>
                   <td>Garantiza precisión espacial respaldada en los 2,798 vértices oficiales del MTC y fluidez de carga tanto en PC como en dispositivos móviles.</td>
                 </tr>
                 <tr>
                   <td><strong>Analítica Predictiva Conceptual</strong></td>
-                  <td>Modelamiento referencial de escenarios de gestión predial e interferencias según tipología (Trato Directo, Expropiación, Telecomunicaciones y Saneamiento/Energía).</td>
+                  <td>Modelamiento referencial de escenarios de gestión predial e interferencias según tipología (Trato Directo/CALP, Expropiación, Telecomunicaciones y Saneamiento).</td>
                   <td>Anticipa rutas críticas administrativas y legales en el marco del TUO del D. Leg. N.° 1192 y los estándares socioambientales BID/Banco Mundial.</td>
                 </tr>
               </tbody>
@@ -655,15 +803,15 @@
 
           <div class="chart-card">
             <h4>Gráfico 4: Flujo Metodológico de Liberación de Áreas y Gestión Social (Cláusula 6.29 - PAP)</h4>
-            <p class="chart-sub">Secuencia operativa bajo el TUO del D. Leg. N.° 1192 y estándares socioambientales BID / Banco Mundial</p>
+            <p class="chart-sub">Secuencia operativa bajo el TUO del D. Leg. N.° 1192, mecanismo CALP y estándares BID / Banco Mundial</p>
             <div class="process-steps">
               <div class="p-step"><span>1</span><strong>Censo &amp; Levantamiento</strong><small>Diagnóstico social e identificación física</small></div>
               <div class="p-arrow">&rarr;</div>
               <div class="p-step"><span>2</span><strong>DTL-S &amp; ETL</strong><small>Diagnóstico y Expediente Técnico Legal</small></div>
               <div class="p-arrow">&rarr;</div>
-              <div class="p-step"><span>3</span><strong>Tasación Oficial</strong><small>Valuación comercial + incentivo 20%</small></div>
+              <div class="p-step"><span>3</span><strong>Tasación &amp; CALP</strong><small>Valuación + incentivo 20% y adelanto</small></div>
               <div class="p-arrow">&rarr;</div>
-              <div class="p-step"><span>4</span><strong>Adquisición / Trato</strong><small>Trato directo, expropiación o transferencia</small></div>
+              <div class="p-step"><span>4</span><strong>Adquisición / Trato</strong><small>Pago directo (174 cheques) o expropiación</small></div>
               <div class="p-arrow">&rarr;</div>
               <div class="p-step"><span>5</span><strong>Inscripción &amp; PAP</strong><small>Registro MTC y programas de compensación</small></div>
             </div>
@@ -672,9 +820,9 @@
 
         <!-- SECCIÓN 5: SOLO FUENTES OFICIALES -->
         <section class="doc-section sources-section">
-          <h2>5. Fuentes Oficiales y Trazabilidad Normativa (Corte: 27/11/2026)</h2>
+          <h2>5. Fuentes Oficiales y Trazabilidad Normativa (Corte: Diciembre 2026)</h2>
           <p>
-            Toda la información cartográfica, legal, financiera y técnica contenida en este geoportal proviene exclusivamente de documentos y portales oficiales del Estado Peruano y de las entidades vinculadas al contrato de concesión:
+            Toda la información cartográfica, legal, ambiental, financiera y técnica contenida en este geoportal proviene exclusivamente de documentos y portales oficiales del Estado Peruano y de las entidades vinculadas al contrato de concesión:
           </p>
           <ol class="official-sources-list">
             <li>
@@ -682,12 +830,12 @@
               <a href="https://www.gob.pe/institucion/mtc/normas-legales/7455007-869-2025-mtc-01-02" target="_blank" rel="noopener">https://www.gob.pe/institucion/mtc/normas-legales/7455007-869-2025-mtc-01-02</a>
             </li>
             <li>
-              <strong>Organismo Supervisor de la Inversión en Infraestructura de Transporte de Uso Público (OSITRAN) &amp; Sociedad Concesionaria Anillo Vial S.A.C.:</strong> Plan de Negocios Anillo Vial Periférico (Febrero 2025) e Informe N.° 00052-2025-UFAVP-GSF-OSITRAN.<br>
-              <a href="https://www.ositran.gob.pe/anterior/wp-content/uploads/2025/07/plan-negocios-anillo-vial-periferico-2025-1.pdf" target="_blank" rel="noopener">https://www.ositran.gob.pe/anterior/wp-content/uploads/2025/07/plan-negocios-anillo-vial-periferico-2025-1.pdf</a>
+              <strong>Agencia de Promoción de la Inversión Privada (PROINVERSIÓN) &amp; Sociedad Concesionaria Anillo Vial S.A.C.:</strong> Reportes oficiales de diciembre 2026 sobre la aprobación del <strong>EIA-d del Tramo I (8.7 km)</strong>, aprobación de <strong>2 Estudios Definitivos de Ingeniería (EDI)</strong>, entrega de <strong>174 cheques por más de S/ 86 millones</strong> mediante el mecanismo <strong>CALP</strong>, obtención del <strong>Premio Internacional WAIPA 2026</strong> y estudios de impacto urbano y movilidad (en colaboración con la Dra. Roxana Barrantes Cáceres).<br>
+              <a href="https://www.investinperu.pe/proinversion-consolida-titularidad-del-proyecto-anillo-vial-periferico/" target="_blank" rel="noopener">https://www.investinperu.pe/proinversion-consolida-titularidad-del-proyecto-anillo-vial-periferico/</a>
             </li>
             <li>
-              <strong>Agencia de Promoción de la Inversión Privada (PROINVERSIÓN):</strong> Reportes oficiales de consolidación de titularidad, avances en liberación predial, estimación de generación de empleo (70,000 en construcción y 20,000 en operación) y suscripción de convenios de remoción de interferencias.<br>
-              <a href="https://www.investinperu.pe/proinversion-consolida-titularidad-del-proyecto-anillo-vial-periferico/" target="_blank" rel="noopener">https://www.investinperu.pe/proinversion-consolida-titularidad-del-proyecto-anillo-vial-periferico/</a>
+              <strong>Organismo Supervisor de la Inversión en Infraestructura de Transporte de Uso Público (OSITRAN):</strong> Plan de Negocios Anillo Vial Periférico e Informe N.° 00052-2025-UFAVP-GSF-OSITRAN.<br>
+              <a href="https://www.ositran.gob.pe/anterior/wp-content/uploads/2025/07/plan-negocios-anillo-vial-periferico-2025-1.pdf" target="_blank" rel="noopener">https://www.ositran.gob.pe/anterior/wp-content/uploads/2025/07/plan-negocios-anillo-vial-periferico-2025-1.pdf</a>
             </li>
             <li>
               <strong>Plataforma Digital Única del Estado Peruano (Gob.pe &ndash; MTC):</strong> Marco normativo y procedimiento oficial de adquisición de predios y liberación de interferencias bajo el TUO del Decreto Legislativo N.° 1192.<br>
