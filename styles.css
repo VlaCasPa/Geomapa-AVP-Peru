@@ -146,7 +146,11 @@ body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--tex
 }
 .topbar-brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .brand-dot { width: 11px; height: 11px; border-radius: 50%; background: #38bdf8; box-shadow: 0 0 10px #38bdf8; flex-shrink: 0; }
-.brand-title { display: block; font-size: 14px; font-weight: 700; letter-spacing: 0.3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.brand-title { display: flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 700; letter-spacing: 0.3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.version-pill {
+  background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.45);
+  font-size: 10px; font-weight: 800; padding: 1px 7px; border-radius: 999px; letter-spacing: 0.3px;
+}
 .brand-sub { display: block; font-size: 11px; color: #94a3b8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .topbar-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
 .visit-pill {
@@ -211,7 +215,7 @@ body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--tex
 
 /* DASHBOARD DERECHO */
 .dashboard-pane {
-  width: 455px; max-width: 100%; background: #e2e8f0; border-left: 2px solid #94a3b8;
+  width: 465px; max-width: 100%; background: #e2e8f0; border-left: 2px solid #94a3b8;
   display: flex; flex-direction: column; height: 100%; overflow: hidden;
 }
 .quick-search-bar {
@@ -228,12 +232,21 @@ body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--tex
   cursor: pointer; color: #475569; font-size: 15px;
 }
 
-.tabs-nav { display: flex; border-bottom: 1.5px solid #94a3b8; background: #f8fafc; flex-shrink: 0; }
+.tabs-nav {
+  display: flex; border-bottom: 1.5px solid #94a3b8; background: #f8fafc; flex-shrink: 0;
+  overflow-x: auto; scrollbar-width: none;
+}
+.tabs-nav::-webkit-scrollbar { display: none; }
 .tab-btn {
-  flex: 1; padding: 11px 4px; border: none; background: none; font-size: 11.5px; font-weight: 700;
-  color: #475569; cursor: pointer; border-bottom: 3px solid transparent; transition: 0.15s;
+  flex: 1; padding: 10px 5px; border: none; background: none; font-size: 11px; font-weight: 700;
+  color: #475569; cursor: pointer; border-bottom: 3px solid transparent; transition: 0.15s; white-space: nowrap;
 }
 .tab-btn.active { color: var(--primary-dark); border-bottom-color: var(--primary); background: #e0f2fe; }
+.tab-btn.tab-env-highlight { position: relative; }
+.tab-dot-new {
+  display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #10b981;
+  margin-left: 3px; vertical-align: middle;
+}
 .tab-content { display: none; padding: 14px; overflow-y: auto; flex: 1; }
 .tab-content.active { display: block; }
 
@@ -280,6 +293,112 @@ body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--tex
 }
 .pillar-box strong { font-size: 12px; color: var(--navy); }
 .pillar-box span { font-size: 11px; color: #334155; line-height: 1.35; }
+
+/* ==========================================================================
+   ESTILOS NUEVO MÓDULO v2.0: AMBIENTAL, HITOS & CONECTIVIDAD (SOBRIO Y DIDÁCTICO)
+   ========================================================================== */
+.env-hero-banner {
+  background: linear-gradient(135deg, #064e3b 0%, #0f172a 100%);
+  color: #ffffff; border-radius: 12px; padding: 14px 15px; margin-bottom: 14px;
+  border: 1px solid #10b981; box-shadow: 0 4px 14px rgba(6, 78, 59, 0.2);
+}
+.env-hero-top {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; flex-wrap: wrap;
+}
+.env-status-pill {
+  display: inline-flex; align-items: center; gap: 5px; background: rgba(16, 185, 129, 0.22);
+  color: #a7f3d0; border: 1px solid #34d399; font-size: 10px; font-weight: 800;
+  padding: 3px 9px; border-radius: 999px; letter-spacing: 0.4px;
+}
+.env-waipa-tag {
+  font-size: 10px; font-weight: 700; color: #fde047; background: rgba(234, 179, 8, 0.16);
+  border: 1px solid rgba(250, 204, 21, 0.45); padding: 2px 8px; border-radius: 6px;
+}
+.env-hero-banner h3 { font-size: 14.5px; font-weight: 800; color: #ffffff; margin-bottom: 5px; }
+.env-hero-banner p { font-size: 11.8px; color: #cbd5e1; line-height: 1.45; margin-bottom: 10px; }
+.btn-env-map-focus {
+  width: 100%; display: flex; align-items: center; justify-content: center; gap: 7px;
+  background: #10b981; color: #064e3b; border: none; padding: 8px 12px; border-radius: 8px;
+  font-size: 12px; font-weight: 800; cursor: pointer; transition: 0.18s;
+}
+.btn-env-map-focus:hover { background: #34d399; color: #022c22; }
+
+/* SEMÁFORO DE MADUREZ TÉCNICO-AMBIENTAL POR TRAMO */
+.env-tramo-list { display: flex; flex-direction: column; gap: 8px; }
+.env-tramo-card {
+  border-radius: 10px; padding: 10px 12px; border: 1.5px solid #cbd5e1; background: #f8fafc;
+}
+.env-tramo-card.approved-t1 {
+  background: #ecfdf5; border-color: #10b981; border-left: 5px solid #059669;
+}
+.env-tramo-head {
+  display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 4px; flex-wrap: wrap;
+}
+.env-tramo-head strong { font-size: 12.2px; color: var(--navy); }
+.badge-approved {
+  background: #059669; color: #ffffff; font-size: 10px; font-weight: 800;
+  padding: 2px 8px; border-radius: 999px; letter-spacing: 0.2px;
+}
+.badge-progress {
+  background: #e0f2fe; color: #0369a1; border: 1px solid #7dd3fc;
+  font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+}
+.env-tramo-card p { font-size: 11.5px; color: #334155; line-height: 1.4; }
+
+/* DIAGRAMA VISUAL DEL CORREDOR TRAMO I (8.7 KM) */
+.eiad-corridor-box {
+  background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 10px; margin-bottom: 10px;
+}
+.eiad-svg { width: 100%; height: auto; display: block; }
+.env-specs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.env-spec-item {
+  background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 9px; padding: 9px 10px;
+  display: flex; align-items: flex-start; gap: 8px;
+}
+.env-spec-ico {
+  width: 26px; height: 26px; border-radius: 7px; display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; font-size: 13px;
+}
+.env-spec-item strong { display: block; font-size: 11.5px; color: var(--navy); margin-bottom: 2px; }
+.env-spec-item span { display: block; font-size: 10.8px; color: #475569; line-height: 1.35; }
+
+/* TARJETAS DE IMPACTO SOCIOECONÓMICO Y TIEMPOS DE VIAJE */
+.impact-metrics-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+.impact-tile {
+  border-radius: 10px; padding: 10px; border: 1.5px solid #cbd5e1; background: #f8fafc;
+}
+.impact-tile.it-sky { background: #f0f9ff; border-color: #7dd3fc; }
+.impact-tile.it-amber { background: #fefce8; border-color: #fde047; }
+.impact-tile.it-emerald { background: #ecfdf5; border-color: #6ee7b7; }
+.impact-tile.it-violet { background: #f5f3ff; border-color: #c4b5fd; }
+.impact-num { display: block; font-size: 16.5px; font-weight: 800; color: var(--navy); }
+.impact-lbl { display: block; font-size: 10.8px; color: #334155; line-height: 1.3; margin-top: 2px; }
+
+.travel-times-strip {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+}
+.tt-card {
+  background: #0f172a; color: #ffffff; border-radius: 9px; padding: 8px 6px; text-align: center;
+  border-bottom: 3px solid #10b981;
+}
+.tt-route { display: block; font-size: 9.8px; color: #cbd5e1; line-height: 1.25; margin-bottom: 3px; font-weight: 600; }
+.tt-min { display: block; font-size: 14px; font-weight: 800; color: #34d399; }
+
+.calp-highlight-box {
+  display: flex; align-items: center; gap: 11px; background: #ecfdf5; border: 1.5px solid #10b981;
+  border-radius: 10px; padding: 10px 12px;
+}
+.calp-ico-badge {
+  width: 36px; height: 36px; border-radius: 9px; background: #059669; color: #ffffff;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.calp-highlight-box strong { display: block; font-size: 12.2px; color: #064e3b; margin-bottom: 2px; }
+.calp-highlight-box span { display: block; font-size: 11.2px; color: #065f46; line-height: 1.35; }
+
+.pmo-author-note {
+  background: #f8fafc; border-left: 3px solid #0284c7; padding: 8px 10px; border-radius: 6px;
+  font-size: 10.8px; color: #475569; line-height: 1.4;
+}
 
 /* TRAMOS Y TABLA COLOREADA POR TRAMO */
 .tramo-visual-bars { display: flex; flex-direction: column; gap: 10px; }
@@ -505,7 +624,7 @@ body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--tex
     gap: 7px;
   }
   .topbar-brand { width: 100%; justify-content: flex-start; }
-  .brand-title { font-size: 12.5px; letter-spacing: 0.2px; }
+  .brand-title { font-size: 12px; letter-spacing: 0.2px; }
   .topbar-actions { width: 100%; justify-content: space-between; gap: 5px; }
   .visit-pill { padding: 4px 8px; font-size: 11px; }
   .visit-text { display: inline; font-size: 10.5px; }
@@ -532,10 +651,13 @@ body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--tex
 
   .quick-search-bar { padding: 6px 10px; }
   .quick-search-bar input { font-size: 11.5px; padding: 6px 8px; }
-  .tab-btn { font-size: 10.5px; padding: 9px 2px; }
+  .tabs-nav { -webkit-overflow-scrolling: touch; }
+  .tab-btn { flex: 0 0 auto; font-size: 10.5px; padding: 9px 9px; }
   .tab-content { padding: 10px; }
   .kpi-value { font-size: 15px; }
-  .pillars-grid, .modal-triggers-grid, .glossary-grid { grid-template-columns: 1fr; }
+  .pillars-grid, .modal-triggers-grid, .glossary-grid, .env-specs-grid, .impact-metrics-grid { grid-template-columns: 1fr; }
+  .travel-times-strip { grid-template-columns: repeat(3, 1fr); gap: 4px; }
+  .tt-min { font-size: 12.5px; }
 
   .modal-card { padding: 16px; border-radius: 12px; }
   .modal-card h2 { font-size: 16px; line-height: 1.25; }
