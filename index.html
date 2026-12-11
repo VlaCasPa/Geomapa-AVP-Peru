@@ -11,21 +11,22 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- MODAL DE ACCESO DUAL Y SUSTENTO OFICIAL -->
+  <!-- MODAL DE ACCESO DUAL, TRAZABILIDAD Y CRÉDITOS DE INVESTIGACIÓN -->
   <div id="auth-modal" class="modal-backdrop">
     <div class="modal-card">
-      <div class="modal-badge">VERSIÓN 2.1 &bull; INTELIGENCIA TERRITORIAL &amp; GESTIÓN DE INFRAESTRUCTURA</div>
+      <div class="modal-badge">VERSIÓN 2.1 &bull; INTELIGENCIA TERRITORIAL &amp; SÍNTESIS DE INVESTIGACIÓN</div>
       <h1>Geoportal Ejecutivo: Anillo Vial Periférico (AVP)</h1>
       <p class="modal-subtitle">
-        Plataforma WebGIS de análisis estratégico sobre habilitación ambiental (<strong>EIA-d Tramo I aprobado</strong>), ingeniería (<strong>2 EDI aprobados</strong>), avance predial (<strong>CALP &gt;S/ 86M</strong>) e impacto socioeconómico (Corte: Dic. 2026).
+        Plataforma WebGIS de divulgación técnica que sistematiza y plasma espacialmente los estudios oficiales, hitos ambientales (<strong>EIA-d Tramo I aprobado</strong>), avances prediales (<strong>CALP &gt;S/ 86M</strong>) y evaluaciones de impacto económico del corredor (Corte: Dic. 2026).
       </p>
 
       <div class="disclaimer-box">
-        <strong>Trazabilidad Oficial y Precisión Cartográfica:</strong>
+        <strong>Trazabilidad Oficial y Créditos de las Investigaciones:</strong>
         <ul>
-          <li>Derecho de Vía referencial basado en la <strong>R.M. N.° 869-2025-MTC/01.02</strong> (2,798 vértices WGS84) y cartografía abierta.</li>
-          <li><strong>Nota Técnica:</strong> La ubicación puntual de intercambios (IVD), pasos a desnivel, peajes, túneles y cruces es referencial y debe ser corroborada con los planos del <strong>Estudio Definitivo de Ingeniería (EDI)</strong>.</li>
-          <li>Hitos contractuales, ambientales y estudios de impacto extraídos de <strong>PROINVERSIÓN</strong> (Premio Internacional WAIPA 2026), <strong>OSITRAN</strong> y la <strong>Sociedad Concesionaria Anillo Vial S.A.C.</strong></li>
+          <li><strong>Cartografía Oficial:</strong> Polígono del Derecho de Vía basado en la <strong>R.M. N.° 869-2025-MTC/01.02</strong> (2,798 vértices WGS84) del <strong>Ministerio de Transportes y Comunicaciones (MTC)</strong>.</li>
+          <li><strong>Evaluación de Impacto Económico:</strong> Indicadores de movilidad, empleo y licencias extraídos del estudio elaborado por <strong>PROINVERSIÓN</strong> en colaboración con la economista <strong>Dra. Roxana Barrantes Cáceres</strong>.</li>
+          <li><strong>Avance Contractual, Ambiental y Financiero:</strong> Hitos de <strong>PROINVERSIÓN</strong> (Premio WAIPA 2026), <strong>OSITRAN</strong> y la <strong>Sociedad Concesionaria Anillo Vial S.A.C.</strong> (Cintra, Sacyr, ACCIONA).</li>
+          <li><strong>Nota Técnica:</strong> Las ubicaciones puntuales de obras singulares son referenciales y deben corroborarse con los planos del <strong>Estudio Definitivo de Ingeniería (EDI)</strong>.</li>
         </ul>
       </div>
 
@@ -52,7 +53,7 @@
       <p id="auth-error" class="auth-error hidden"></p>
 
       <div class="modal-footer">
-        Desarrollado por <strong>Ing. Vladimir J. Casas P.</strong> &bull; Maestría en Gestión de la Construcción (UTP)
+        Sistematización y Arquitectura WebGIS: <strong>Ing. Vladimir J. Casas P.</strong> &bull; Maestría en Gestión de la Construcción (UTP)
       </div>
     </div>
   </div>
@@ -85,8 +86,8 @@
           <span>Buzón</span>
         </button>
 
-        <button id="btn-sustento" class="btn-sustento" title="Abrir Informe de Sustento Técnico en pantalla completa">
-          Sustento Técnico
+        <button id="btn-sustento" class="btn-sustento" title="Abrir Informe de Sustento Técnico y Fuentes en pantalla completa">
+          Sustento &amp; Fuentes
         </button>
 
         <div class="user-chip">
@@ -117,7 +118,7 @@
           <button id="btn-base-sat" class="bm-btn">Satélite</button>
         </div>
 
-        <!-- CONTROL FLOTANTE DE CAPAS DINÁMICAS (SIN SCROLL EN WEB + FUCSIA DISTINTIVO PARA EIA-D) -->
+        <!-- CONTROL FLOTANTE DE CAPAS DINÁMICAS -->
         <aside id="layers-card" class="layers-card">
           <div class="layers-header" id="layers-header-bar">
             <span>Capas del Proyecto</span>
@@ -139,7 +140,7 @@
             <label class="layer-item"><input type="checkbox" data-layer="peajes" /><span class="ico-legend" style="background:#e0f2fe; color:#075985;">PJ</span> Estaciones de Peaje (5)</label>
             <label class="layer-item"><input type="checkbox" data-layer="cruces" /><span class="ico-legend" style="background:#ccfbf1; color:#115e59;">CR</span> Cruces Especiales (Río/FFCC)</label>
             <label class="layer-item"><input type="checkbox" data-layer="distritos" /><span class="swatch" style="background:#94a3b8; opacity:.5"></span> Distritos (Clic para beneficios)</label>
-            <div class="edi-micro-note">* Derecho de Vía basado en 2,798 vértices oficiales (R.M. N.° 869-2025-MTC/01.02). Ubicaciones puntuales referenciales; corroborar con planos del EDI.</div>
+            <div class="edi-micro-note">* Derecho de Vía: 2,798 vértices oficiales (R.M. N.° 869-2025-MTC/01.02). Ubicaciones puntuales referenciales (corroborar con EDI).</div>
           </div>
         </aside>
       </section>
@@ -189,7 +190,7 @@
 
           <div class="card-section">
             <h3>CAPEX Fase Inicial (2025&ndash;2029) vs. Inversión Total</h3>
-            <p class="small-muted">Desembolsos proyectados 2025&ndash;2029: <strong>US$ 2,048.79 M</strong> (60.3% del CAPEX total estimado de US$ 3,400 M):</p>
+            <p class="small-muted">Desembolsos proyectados 2025&ndash;2029 (Fuente: Plan de Negocios / OSITRAN): <strong>US$ 2,048.79 M</strong> (60.3% del CAPEX total de US$ 3,400 M):</p>
             <div class="capex-bars">
               <div class="bar-row"><span>2025</span><div class="bar-track"><div class="bar-fill" style="width:24%; background:#eab308"></div></div><strong>US$ 162.5M</strong></div>
               <div class="bar-row"><span>2026</span><div class="bar-track"><div class="bar-fill" style="width:21%; background:#eab308"></div></div><strong>US$ 140.8M</strong></div>
@@ -232,7 +233,7 @@
 
         <!-- TAB 2 (MÓDULO v2.1): GESTIÓN AMBIENTAL, HITOS E IMPACTO -->
         <div id="tab-ambiental" class="tab-content">
-          <!-- NIVEL 1: BANNER EJECUTIVO DE HITO AMBIENTAL APROBADO (TONO FUCSIA/MAGENTA DISTINTIVO) -->
+          <!-- NIVEL 1: BANNER EJECUTIVO DE HITO AMBIENTAL APROBADO -->
           <div class="env-hero-banner">
             <div class="env-hero-top">
               <span class="env-status-pill">
@@ -344,10 +345,12 @@
             </div>
           </div>
 
-          <!-- NIVEL 4: IMPACTO SOCIOECONÓMICO, CONECTIVIDAD Y GARANTÍA CIUDADANA -->
+          <!-- NIVEL 4: IMPACTO SOCIOECONÓMICO, CONECTIVIDAD Y CRÉDITOS DE INVESTIGACIÓN -->
           <div class="card-section">
-            <h3>3. Impacto Urbano y Tiempos de Viaje (Estudio ProInversión)</h3>
-            <p class="small-muted">Resultados del estudio de movilidad (ProInversión &ndash; Dra. Roxana Barrantes Cáceres; horizonte operación/2034):</p>
+            <h3>3. Evaluación de Impacto Económico y Conectividad Urbana</h3>
+            <p class="small-muted">
+              Indicadores sistematizados del estudio <em>"Evaluación del impacto económico potencial del proyecto &ndash; Anillo Vial Periférico"</em> (<strong>PROINVERSIÓN</strong> &ndash; Investigación de la economista <strong>Dra. Roxana Barrantes Cáceres</strong>; horizonte operación/2034):
+            </p>
             <div class="impact-metrics-grid">
               <div class="impact-tile it-sky">
                 <span class="impact-num">-50% Tiempo</span>
@@ -387,7 +390,7 @@
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg>
               </div>
               <div>
-                <strong>Aceleración Predial (Mecanismo CALP)</strong>
+                <strong>Aceleración Predial (Mecanismo CALP &ndash; PROINVERSIÓN)</strong>
                 <span><strong>174 cheques entregados</strong> por más de <strong>S/ 86 millones</strong> (moneda de desembolso) para adelantar pagos directos a propietarios.</span>
               </div>
             </div>
@@ -403,7 +406,7 @@
           </div>
 
           <div class="pmo-author-note">
-            <strong>Enfoque PMO &amp; Analítica Territorial:</strong> Síntesis jerárquica estructurada por <strong>Ing. Vladimir J. Casas P.</strong> integrando trazabilidad ambiental (EIA-d), ingeniería (EDI), gestión predial (CALP) e impacto socioeconómico para soporte de decisión ejecutiva.
+            <strong>Créditos y Propósito de Divulgación:</strong> Este geoportal plasma espacialmente investigaciones y reportes oficiales desarrollados por <strong>PROINVERSIÓN</strong>, la <strong>Dra. Roxana Barrantes Cáceres</strong>, el <strong>MTC</strong>, <strong>OSITRAN</strong> y la <strong>Sociedad Concesionaria Anillo Vial S.A.C.</strong> &bull; Sistematización WebGIS y analítica territorial elaborada por <strong>Ing. Vladimir J. Casas P.</strong>
           </div>
         </div>
 
@@ -487,7 +490,7 @@
           <div id="district-benefit-panel" class="district-panel"></div>
         </div>
 
-        <!-- TAB 5: GESTIÓN Y PLAZOS (RENOVADA CON PROGRESIÓN CROMÁTICA) -->
+        <!-- TAB 5: GESTIÓN Y PLAZOS -->
         <div id="tab-simulador" class="tab-content">
           <div class="card-section">
             <h3>Flujo Visual de Gestión Predial e Interferencias</h3>
@@ -528,10 +531,10 @@
           </div>
         </div>
 
-        <!-- PIE DE AUTORÍA (SOLO LINKEDIN) -->
+        <!-- PIE DE AUTORÍA -->
         <footer class="panel-footer">
-          <strong>Ing. Vladimir J. Casas P.</strong> &bull; Gestión de Proyectos, Predios, Permisos &amp; WebGIS &bull;
-          <a href="https://www.linkedin.com/in/vjcasasp/" target="_blank" rel="noopener">Perfil en LinkedIn</a>
+          Sistematización WebGIS: <strong>Ing. Vladimir J. Casas P.</strong> &bull; Fuentes: MTC, PROINVERSIÓN, OSITRAN &bull;
+          <a href="https://www.linkedin.com/in/vjcasasp/" target="_blank" rel="noopener">LinkedIn</a>
         </footer>
       </aside>
     </main>
@@ -554,12 +557,12 @@
         <div class="guide-step-box">
           <span class="gs-num">Paso 2</span>
           <strong>Revisa Ambiental &amp; Hitos</strong>
-          <p>Abre la pestaña <em>Ambiental &amp; Hitos</em> para inspeccionar el <strong>EIA-d aprobado del Tramo I</strong> (resaltado en fucsia en el mapa), los 2 EDI aprobados y el avance CALP.</p>
+          <p>Abre la pestaña <em>Ambiental &amp; Hitos</em> para inspeccionar el <strong>EIA-d aprobado del Tramo I</strong> (resaltado en fucsia en el mapa), los 2 EDI aprobados, el avance CALP y el estudio económico.</p>
         </div>
         <div class="guide-step-box">
           <span class="gs-num">Paso 3</span>
-          <strong>Analiza Indicadores</strong>
-          <p>Consulta <em>Resumen, Tramos, Distritos y Plazos</em> o abre el <strong>Sustento Técnico</strong> para ver gráficos completos y fuentes oficiales actualizadas.</p>
+          <strong>Consulta Sustento &amp; Fuentes</strong>
+          <p>Abre el botón <strong>Sustento &amp; Fuentes</strong> en la barra superior para revisar las citas completas y los créditos institucionales y académicos de cada investigación.</p>
         </div>
       </div>
 
@@ -602,12 +605,12 @@
     </div>
   </div>
 
-  <!-- MÓDULO DE LECTURA AMPLIADO: INFORME DE SUSTENTO TÉCNICO -->
+  <!-- MÓDULO DE LECTURA AMPLIADO: INFORME DE SUSTENTO TÉCNICO Y CRÉDITOS DE INVESTIGACIÓN -->
   <div id="sustento-modal" class="reader-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="sustento-title">
     <div class="reader-container">
       <div class="reader-topbar">
         <div class="reader-topbar-info">
-          <span class="reader-pill">DOCUMENTO TÉCNICO DE SUSTENTO v2.1 &bull; CORTE: DICIEMBRE 2026</span>
+          <span class="reader-pill">DOCUMENTO TÉCNICO DE SUSTENTO, FUENTES Y CRÉDITOS v2.1 &bull; CORTE: DICIEMBRE 2026</span>
           <strong id="sustento-title">Geoportal Ejecutivo: Proyecto Anillo Vial Periférico de Lima y Callao (AVP)</strong>
         </div>
         <div class="reader-topbar-actions">
@@ -618,34 +621,34 @@
 
       <article class="reader-body">
         <header class="doc-cover">
-          <div class="doc-kicker">INFORME TÉCNICO DE ARQUITECTURA, GESTIÓN AMBIENTAL Y DIRECCIÓN DE PROYECTOS</div>
-          <h1>Sustento Técnico y Metodológico: Visor WebGIS del Anillo Vial Periférico (v2.1)</h1>
+          <div class="doc-kicker">SISTEMATIZACIÓN TERRITORIAL, TRAZABILIDAD OFICIAL Y CRÉDITOS ACADÉMICOS</div>
+          <h1>Sustento Técnico, Fuentes y Créditos de Investigación: Visor WebGIS AVP (v2.1)</h1>
           <p class="doc-lead">
-            Sistematización cartográfica, contractual, ambiental, financiera y socio-predial de la autopista urbana de 34.8 km que articulará 11 distritos de Lima Metropolitana y la Provincia Constitucional del Callao, elaborada bajo estándares modernos de Dirección de Proyectos (PMBOK, Design Thinking y Analítica Geoespacial).
+            Este geoportal ha sido desarrollado con fines de divulgación técnica y análisis de gestión de proyectos para <strong>plasmar de manera visual, estructurada e interactiva</strong> las investigaciones económicas, instrumentos ambientales, resoluciones ministeriales y reportes de avance elaborados por las entidades oficiales y especialistas vinculados al <strong>Anillo Vial Periférico de Lima y Callao (34.8 km)</strong>.
           </p>
           <div class="doc-meta-strip">
-            <div><span>Autor:</span> <strong>Ing. Vladimir J. Casas P.</strong></div>
-            <div><span>Especialidad:</span> <strong>Maestría en Gestión de la Construcción (UTP)</strong></div>
-            <div><span>Actualización v2.1:</span> <strong>Diciembre 2026 (EIA-d T1 &amp; CALP)</strong></div>
+            <div><span>Arquitectura WebGIS:</span> <strong>Ing. Vladimir J. Casas P.</strong></div>
+            <div><span>Formación:</span> <strong>Maestría en Gestión de la Construcción (UTP)</strong></div>
+            <div><span>Actualización v2.1:</span> <strong>Diciembre 2026 (EIA-d T1, CALP &amp; Estudio Económico)</strong></div>
             <div><span>Contacto:</span> <a href="https://www.linkedin.com/in/vjcasasp/" target="_blank" rel="noopener">LinkedIn Oficial</a></div>
           </div>
         </header>
 
         <!-- SECCIÓN 1 -->
         <section class="doc-section">
-          <h2>1. Propósito Estratégico y Alcance del Geoportal</h2>
+          <h2>1. Alcance del Geoportal y Atribución de Autoría de las Investigaciones</h2>
           <p>
-            Los proyectos de infraestructura vial urbana de gran escala concentran información técnica dispersa entre resoluciones ministeriales, instrumentos ambientales, cuadros de coordenadas UTM, planos de planta, modelos financieros y planes de gestión socioambiental. En consecuencia, el presente geoportal ha sido concebido como una <strong>plataforma interactiva de inteligencia territorial</strong> destinada a sintetizar dichos insumos en un entorno visual único, facilitando la lectura ejecutiva del avance y los beneficios estructurales del <strong>Anillo Vial Periférico (AVP)</strong>.
+            El presente visor web no sustituye los expedientes oficiales de concesión, sino que actúa como una <strong>capa de inteligencia territorial y síntesis ejecutiva</strong> que integra en un entorno cartográfico abierto (WGS84 / EPSG:4326) los resultados de investigaciones y documentos oficiales producidos por sus respectivos autores e instituciones:
           </p>
           <p>
-            <strong>Precisión Cartográfica y Alcance Referencial:</strong> El polígono del Derecho de Vía proviene de los cuadros oficiales de coordenadas UTM WGS84 Zona 18S (<strong>2,798 vértices</strong>) aprobados mediante la <strong>R.M. N.° 869-2025-MTC/01.02</strong>. Por su parte, la ubicación puntual de las estructuras singulares (12 intercambios viales, 24 pasos a desnivel, 5 peajes, 2 túneles, 1 viaducto y 2 cruces) tiene carácter referencial y deberá ser corroborada con los planos de detalle del <strong>Estudio Definitivo de Ingeniería (EDI)</strong>.
+            <strong>Reconocimiento Expreso de Créditos:</strong> (i) La delimitación del Derecho de Vía corresponde al <strong>Ministerio de Transportes y Comunicaciones (MTC)</strong> mediante la <strong>R.M. N.° 869-2025-MTC/01.02</strong> (2,798 vértices UTM WGS84); (ii) los indicadores de impacto económico, ahorro de tiempo de viaje, mejora de acceso al empleo/educación y proyección de licencias de edificación corresponden a la investigación <em>"Evaluación del impacto económico potencial del proyecto &ndash; Anillo Vial Periférico"</em> promovida por <strong>PROINVERSIÓN</strong> y desarrollada por la economista <strong>Dra. Roxana Barrantes Cáceres</strong>; y (iii) los datos de estructuración financiera, CAPEX, obras singulares y avances en certificación ambiental (EIA-d Tramo I), ingeniería (2 EDI) y liberación predial (mecanismo CALP) provienen de los reportes oficiales de <strong>PROINVERSIÓN</strong>, <strong>OSITRAN</strong> y la <strong>Sociedad Concesionaria Anillo Vial S.A.C.</strong> (Cintra, Sacyr y ACCIONA).
           </p>
 
           <div class="doc-kpi-banner">
             <div class="dk-item"><strong>34.8 km</strong><span>Longitud total de autopista urbana (3 carriles/sentido)</span></div>
             <div class="dk-item"><strong>EIA-d T1 + 2 EDI</strong><span>Hitos técnicos y ambientales aprobados (Dic. 2026)</span></div>
             <div class="dk-item"><strong>&gt; S/ 86 M</strong><span>174 cheques pagados vía mecanismo CALP</span></div>
-            <div class="dk-item"><strong>-50% Tiempo</strong><span>Hasta 205 h/año recuperadas por conductor</span></div>
+            <div class="dk-item"><strong>-50% Tiempo</strong><span>Hasta 205 h/año recuperadas (Estudio PROINVERSIÓN)</span></div>
           </div>
         </section>
 
@@ -653,7 +656,7 @@
         <section class="doc-section">
           <h2>2. Estructura Técnica, Financiera y Contractual por Tramos</h2>
           <p>
-            De acuerdo con el Contrato de Concesión suscrito entre el Estado Peruano y la <strong>Sociedad Concesionaria Anillo Vial S.A.C.</strong> (conformada por los operadores internacionales <strong>Cintra, Sacyr y ACCIONA</strong>), el corredor se organiza en tres grandes tramos funcionales con identidades cromáticas diferenciadas:
+            De acuerdo con el Contrato de Concesión y el Plan de Negocios publicado en el portal de <strong>OSITRAN</strong>, el corredor se organiza en tres grandes tramos funcionales:
           </p>
 
           <div class="table-wrapper">
@@ -704,7 +707,7 @@
           <div class="charts-grid">
             <div class="chart-card">
               <h4>Gráfico 1: Curva CAPEX + Gasto Financiero (Fase 2025&ndash;2029)</h4>
-              <p class="chart-sub">Desembolsos proyectados: US$ 2,048.79 Millones (sobre US$ 3,400 M de inversión total)</p>
+              <p class="chart-sub">Fuente: Plan de Negocios (OSITRAN) &bull; Desembolsos proyectados: US$ 2,048.79 Millones</p>
               <svg viewBox="0 0 420 190" class="svg-chart" aria-label="Gráfico de barras CAPEX 2025 a 2029">
                 <line x1="45" y1="25" x2="400" y2="25" stroke="#e2e8f0" stroke-dasharray="3,3" />
                 <line x1="45" y1="65" x2="400" y2="65" stroke="#e2e8f0" stroke-dasharray="3,3" />
@@ -758,14 +761,14 @@
 
         <!-- SECCIÓN 3: GESTIÓN AMBIENTAL, HITOS DE DICIEMBRE 2026 E IMPACTO SOCIOECONÓMICO -->
         <section class="doc-section">
-          <h2>3. Gestión Ambiental (EIA-d Tramo I), Mecanismo CALP e Impacto Urbano</h2>
+          <h2>3. Gestión Ambiental (EIA-d Tramo I), Mecanismo CALP e Impacto Económico</h2>
           <p>
-            Los reportes oficiales de <strong>PROINVERSIÓN</strong> y la <strong>Sociedad Concesionaria Anillo Vial</strong> consolidan la madurez técnica y ambiental del proyecto hacia la fase de construcción, respaldados por estudios económicos desarrollados junto a la Dra. Roxana Barrantes Cáceres:
+            Sistematización de los hitos oficiales reportados por <strong>PROINVERSIÓN</strong> y la <strong>Sociedad Concesionaria Anillo Vial S.A.C.</strong>, junto con los resultados de la investigación económica liderada por la <strong>Dra. Roxana Barrantes Cáceres</strong> (PROINVERSIÓN):
           </p>
 
           <div class="chart-card" style="margin-bottom: 18px;">
             <h4>Gráfico 3: Hitos de Habilitación Ambiental, Predial e Impacto Metropolitano (v2.1)</h4>
-            <p class="chart-sub">Articulación entre certificación ambiental del Tramo I, liquidez predial CALP y beneficios urbanos</p>
+            <p class="chart-sub">Articulación entre certificación ambiental del Tramo I, liquidez predial CALP y estudio económico</p>
             <div class="multimodal-diagram">
               <div class="mm-node" style="border-top: 4px solid #d946ef;">
                 <span class="mm-badge" style="background:#fae8ff; color:#86198f;">AMBIENTAL &bull; TRAMO I</span>
@@ -775,17 +778,17 @@
               <div class="mm-node" style="border-top: 4px solid #eab308;">
                 <span class="mm-badge" style="background:#fef9c3; color:#854d0e;">INGENIERÍA &bull; EDI</span>
                 <strong>2 EDI Aprobados</strong>
-                <p>Avance decisivo de ingeniería de detalle para iniciar frentes de obra civil e intercambios viales.</p>
+                <p>Avance decisivo de ingeniería de detalle reportado por la Concesionaria hacia el inicio de obras civiles.</p>
               </div>
               <div class="mm-node" style="border-top: 4px solid #10b981;">
                 <span class="mm-badge" style="background:#d1fae5; color:#065f46;">PREDIAL &bull; CALP</span>
                 <strong>174 Cheques (&gt;S/ 86 M)</strong>
-                <p>Adelanto de recursos vía CALP para pago directo a propietarios, acelerando la entrega de áreas libres.</p>
+                <p>Adelanto de recursos vía CALP (PROINVERSIÓN) para pago directo a propietarios, agilizando liberación de áreas.</p>
               </div>
               <div class="mm-node" style="border-top: 4px solid #0284c7;">
-                <span class="mm-badge" style="background:#e0f2fe; color:#0369a1;">IMPACTO &bull; MOVILIDAD</span>
+                <span class="mm-badge" style="background:#e0f2fe; color:#0369a1;">ESTUDIO &bull; PROINVERSIÓN</span>
                 <strong>-50% Tiempo &amp; +20.7% Empleo</strong>
-                <p>Hasta 205 h/año recuperadas por conductor, 1,146 licencias/año desde 2034 y enlaces Ate&ndash;SJL en 10 min.</p>
+                <p>Investigación Dra. Roxana Barrantes: hasta 205 h/año ahorradas, 1,146 licencias/año desde 2034 y enlaces Ate&ndash;SJL en 10 min.</p>
               </div>
             </div>
           </div>
@@ -793,9 +796,9 @@
 
         <!-- SECCIÓN 4: METODOLOGÍA CON GRÁFICO DE FLUJO PREDIAL -->
         <section class="doc-section">
-          <h2>4. Marco Metodológico Aplicado (Enfoque de Maestría en Gestión de Proyectos)</h2>
+          <h2>4. Marco Metodológico Aplicado (Sistematización WebGIS &amp; Gestión de Proyectos)</h2>
           <p>
-            La arquitectura conceptual y funcional de este geoportal traduce en la práctica las metodologías contemporáneas de dirección de proyectos de construcción e infraestructura:
+            Aporte metodológico empleado para integrar las fuentes oficiales y estudios económicos en una plataforma visual de toma de decisiones:
           </p>
 
           <div class="table-wrapper">
@@ -816,7 +819,7 @@
                 <tr>
                   <td><strong>Design Thinking</strong></td>
                   <td>Diseño centrado en la experiencia del usuario ejecutivo mediante una interfaz de doble panel (Visor Cartográfico + 5 Módulos Analíticos) con acceso en menos de 3 clics.</td>
-                  <td>Elimina la fricción de revisar expedientes extensos o planos aislados, facilitando reuniones gerenciales y presentaciones institucionales.</td>
+                  <td>Elimina la fricción de revisar expedientes extensos o planos aislados, facilitando reuniones gerenciales y divulgación ciudadana.</td>
                 </tr>
                 <tr>
                   <td><strong>Data Mining &amp; WebGIS</strong></td>
@@ -849,20 +852,24 @@
           </div>
         </section>
 
-        <!-- SECCIÓN 5: SOLO FUENTES OFICIALES -->
+        <!-- SECCIÓN 5: FUENTES OFICIALES Y CRÉDITOS DE INVESTIGACIÓN -->
         <section class="doc-section sources-section">
-          <h2>5. Fuentes Oficiales y Trazabilidad Normativa (Corte: Diciembre 2026)</h2>
+          <h2>5. Fuentes Oficiales, Referencias Bibliográficas y Créditos (Corte: Diciembre 2026)</h2>
           <p>
-            Toda la información cartográfica, legal, ambiental, financiera y técnica contenida en este geoportal proviene exclusivamente de documentos y portales oficiales del Estado Peruano y de las entidades vinculadas al contrato de concesión:
+            Toda la información cartográfica, legal, ambiental, económica y financiera plasmada en este geoportal proviene de las siguientes investigaciones y fuentes oficiales, cuyos créditos corresponden íntegramente a sus respectivos autores e instituciones:
           </p>
           <ol class="official-sources-list">
+            <li>
+              <strong>Estudio de Impacto Económico (PROINVERSIÓN &ndash; Dra. Roxana Barrantes Cáceres):</strong> <em>"Evaluación del impacto económico potencial del proyecto &ndash; Anillo Vial Periférico"</em>, investigación presentada por PROINVERSIÓN (Noviembre 2026) sobre reducción de tiempos de viaje (-50 % / hasta 205 horas anuales recuperadas por conductor), incremento de acceso a empleo y educación (+20.7 %) y proyección de nuevas licencias de edificación (+1,146/año desde 2034).<br>
+              <a href="https://www.investinperu.pe/proinversion-consolida-titularidad-del-proyecto-anillo-vial-periferico/" target="_blank" rel="noopener">https://www.investinperu.pe/proinversion-consolida-titularidad-del-proyecto-anillo-vial-periferico/</a>
+            </li>
             <li>
               <strong>Ministerio de Transportes y Comunicaciones (MTC):</strong> Resolución Ministerial N.° 869-2025-MTC/01.02 (publicada en el Diario Oficial <em>El Peruano</em> el 30 de noviembre de 2025), que modifica los Anexos 1 y 2 de la R.M. N.° 918-2017-MTC/01.02 aprobando la Ampliación del Derecho de Vía del Proyecto "Anillo Vial Periférico" (2,798 vértices UTM WGS84 Zona 18S y láminas de planta DV-01 a DV-35).<br>
               <a href="https://www.gob.pe/institucion/mtc/normas-legales/7455007-869-2025-mtc-01-02" target="_blank" rel="noopener">https://www.gob.pe/institucion/mtc/normas-legales/7455007-869-2025-mtc-01-02</a>
             </li>
             <li>
-              <strong>Agencia de Promoción de la Inversión Privada (PROINVERSIÓN) &amp; Sociedad Concesionaria Anillo Vial S.A.C.:</strong> Reportes oficiales de diciembre 2026 sobre la aprobación del <strong>EIA-d del Tramo I (8.7 km)</strong>, aprobación de <strong>2 Estudios Definitivos de Ingeniería (EDI)</strong>, entrega de <strong>174 cheques por más de S/ 86 millones</strong> mediante el mecanismo <strong>CALP</strong>, obtención del <strong>Premio Internacional WAIPA 2026</strong> y estudios de impacto urbano y movilidad (en colaboración con la Dra. Roxana Barrantes Cáceres).<br>
-              <a href="https://www.investinperu.pe/proinversion-consolida-titularidad-del-proyecto-anillo-vial-periferico/" target="_blank" rel="noopener">https://www.investinperu.pe/proinversion-consolida-titularidad-del-proyecto-anillo-vial-periferico/</a>
+              <strong>PROINVERSIÓN &amp; Sociedad Concesionaria Anillo Vial S.A.C. (Cintra, Sacyr, ACCIONA):</strong> Comunicaciones oficiales de diciembre 2026 sobre la aprobación del <strong>Estudio de Impacto Ambiental Detallado (EIA-d) del Tramo I (8.7 km)</strong>, aprobación de <strong>2 Estudios Definitivos de Ingeniería (EDI)</strong>, entrega de <strong>174 cheques por más de S/ 86 millones</strong> mediante el mecanismo <strong>CALP</strong>, tiempos de viaje interdistritales (Ate&ndash;Independencia 15 min, Ate&ndash;SJL 10 min, SJL&ndash;Independencia 5 min) y obtención del <strong>Premio Internacional WAIPA 2026</strong>.<br>
+              <a href="https://www.investinperu.pe/" target="_blank" rel="noopener">https://www.investinperu.pe/</a>
             </li>
             <li>
               <strong>Organismo Supervisor de la Inversión en Infraestructura de Transporte de Uso Público (OSITRAN):</strong> Plan de Negocios Anillo Vial Periférico e Informe N.° 00052-2025-UFAVP-GSF-OSITRAN.<br>
@@ -875,8 +882,8 @@
           </ol>
 
           <div class="doc-signoff">
-            <strong>Ing. Vladimir J. Casas P.</strong> &mdash; Ingeniero Civil | Maestría en Gestión de la Construcción (UTP)<br>
-            <span>ConTech, Gestión de Proyectos de Infraestructura &amp; Analítica Geoespacial &bull; </span>
+            <strong>Sistematización, Ingeniería de Datos y Desarrollo WebGIS:</strong> Ing. Vladimir J. Casas P. &mdash; Ingeniero Civil | Maestría en Gestión de la Construcción (UTP)<br>
+            <span>Plataforma de divulgación técnica sin fines comerciales &bull; </span>
             <a href="https://www.linkedin.com/in/vjcasasp/" target="_blank" rel="noopener">linkedin.com/in/vjcasasp</a>
           </div>
         </section>
