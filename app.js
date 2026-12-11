@@ -201,7 +201,7 @@ const ESCENARIOS_GESTION = {
   }
 };
 
-// 4. INICIALIZACIÓN DE MAPA, CAPAS BASE Y BUSCADOR DE ESTRUCTURAS
+// 4. INICIALIZACIÓN DE MAPA, CAPAS BASE Y BUSCADOR UNIFICADO (ESTRUCTURAS + DISTRITOS)
 let map;
 let tileGray, tileSat;
 const layerGroups = {};
@@ -225,8 +225,8 @@ function crearIconoSVG(texto, bg, color, size = 24) {
   });
 }
 
-function registrarEnBuscador(label, latlng, layerKey, marker) {
-  searchIndex.push({ label, latlng, layerKey, marker });
+function registrarEnBuscador(label, latlng, layerKey, marker, districtKey = null, bounds = null) {
+  searchIndex.push({ label, latlng, layerKey, marker, districtKey, bounds });
   const dl = document.getElementById("struct-datalist");
   if (dl) {
     const opt = document.createElement("option");
@@ -260,13 +260,13 @@ function initMap() {
   map.getPane("paneEstructuras").style.zIndex = 620;
 
   tileGray = L.tileLayer("https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}", {
-    attribution: "&copy; Google Maps | Geoportal AVP v2.0 - Ing. Vladimir Casas",
+    attribution: "&copy; Google Maps | Geoportal AVP v2.1 - Ing. Vladimir Casas",
     maxZoom: 20,
     className: "google-gray-tiles"
   }).addTo(map);
 
   tileSat = L.tileLayer("https://mt1.google.com/vt/lyrs=s,h&x={x}&y={y}&z={z}", {
-    attribution: "&copy; Google Satélite | Geoportal AVP v2.0 - Ing. Vladimir Casas",
+    attribution: "&copy; Google Satélite | Geoportal AVP v2.1 - Ing. Vladimir Casas",
     maxZoom: 20,
     className: "google-sat-tiles"
   });
@@ -276,7 +276,7 @@ function initMap() {
   cargarLinea("tramo2", "II", "data/TRAZO TRAMO II.geojson", "#10b981", "Tramo II (15.1 km) — Panamericana Norte a Ramiro Prialé", "Tramo 2 • 15.1 km", "lbl-t2", true);
   cargarLinea("tramo3", "III", "data/TRAZO TRAMO III.geojson", "#0284c7", "Tramo III (11.0 km) — Ramiro Prialé a Circunvalación", "Tramo 3 • 11.0 km", "lbl-t3", true);
 
-  // Nueva capa v2.0: Halo verde esmeralda de habilitación ambiental EIA-d Tramo I (8.7 km)
+  // Capa v2.1: Halo Magenta/Fucsia distintivo para EIA-d Tramo I Aprobado (sin confundirse con Tramo II verde)
   cargarCapaEiadTramo1();
 
   cargarDistritos(false);
@@ -313,15 +313,15 @@ async function cargarCapaEiadTramo1() {
     const haloLayer = L.geoJSON(data, {
       pane: "paneEiadHighlight",
       style: {
-        color: "#10b981",
-        weight: 18,
+        color: "#d946ef",
+        weight: 19,
         opacity: 0.42,
         lineCap: "round"
       },
       onEachFeature: (f, lyr) => {
         lyr.bindPopup(`
           <div style="font-family:Inter,sans-serif;font-size:12.5px;max-width:265px;">
-            <span style="font-size:10px;font-weight:800;color:#059669;text-transform:uppercase;">CERTIFICACIÓN AMBIENTAL APROBADA</span><br/>
+            <span style="font-size:10px;font-weight:800;color:#a21caf;text-transform:uppercase;">CERTIFICACIÓN AMBIENTAL APROBADA</span><br/>
             <strong style="font-size:13.5px;color:#0f172a;">EIA-d del Tramo I (8.7 km)</strong><br/>
             <span>Comprende el eje entre el <strong>Óvalo 200 Millas</strong> y el <strong>Óvalo Naranjal</strong>, conectando Callao, San Martín de Porres, Los Olivos e Independencia.</span>
           </div>
@@ -335,7 +335,7 @@ async function cargarCapaEiadTramo1() {
       interactive: false,
       icon: L.divIcon({
         className: "tramo-label-wrapper",
-        html: `<div class="tramo-map-label" style="border-color:#059669;color:#064e3b;background:rgba(209,250,229,0.98);">✅ EIA-d Tramo I Aprobado</div>`,
+        html: `<div class="tramo-map-label lbl-eiad">✅ EIA-d Tramo I Aprobado</div>`,
         iconSize: null,
         iconAnchor: [65, 14]
       })
@@ -542,6 +542,10 @@ async function cargarDistritos(visibleInicial) {
       onEachFeature: (feature, lyr) => {
         const rawName = feature.properties?.NOMBDIST || "Distrito";
         const key = normalizarDistrito(rawName);
+        const bounds = lyr.getBounds();
+        const center = bounds.getCenter();
+        registrarEnBuscador(`Distrito: ${rawName}`, [center.lat, center.lng], "distritos", lyr, key, bounds);
+
         lyr.bindTooltip(`<strong>${rawName}</strong><br/><small>Clic para ver beneficios del AVP</small>`, { sticky: true });
         lyr.on("mouseover", () => lyr.setStyle({ fillOpacity: 0.28, weight: 2.5, color: "#0284c7" }));
         lyr.on("mouseout", () => lyr.setStyle({ fillOpacity: 0.1, weight: 1.5, color: "#475569" }));
@@ -769,18 +773,28 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const btnGray = document.getElementById("btn-base-gray");
   const btnSat = document.getElementById("btn-base-sat");
-  btnGray.addEventListener("click", () => {
+  const activarMapaGris = () => {
     btnGray.classList.add("active");
     btnSat.classList.remove("active");
     if (map && tileSat) map.removeLayer(tileSat);
     if (map && tileGray && !map.hasLayer(tileGray)) tileGray.addTo(map);
-  });
-  btnSat.addEventListener("click", () => {
+  };
+  const activarMapaSat = () => {
     btnSat.classList.add("active");
     btnGray.classList.remove("active");
     if (map && tileGray) map.removeLayer(tileGray);
     if (map && tileSat && !map.hasLayer(tileSat)) tileSat.addTo(map);
-  });
+  };
+  btnGray.addEventListener("click", activarMapaGris);
+  btnSat.addEventListener("click", activarMapaSat);
+
+  const btnQuickSatEnv = document.getElementById("btn-quick-sat-env");
+  if (btnQuickSatEnv) {
+    btnQuickSatEnv.addEventListener("click", () => {
+      if (btnSat.classList.contains("active")) activarMapaGris();
+      else activarMapaSat();
+    });
+  }
 
   const searchInput = document.getElementById("struct-search-input");
   searchInput.addEventListener("change", () => {
@@ -793,9 +807,15 @@ document.addEventListener("DOMContentLoaded", () => {
         chk.checked = true;
         if (layerGroups[found.layerKey]) map.addLayer(layerGroups[found.layerKey]);
       }
-      map.setView(found.latlng, 15);
-      if (found.marker && found.marker.openPopup) {
-        setTimeout(() => found.marker.openPopup(), 300);
+      if (found.districtKey && found.bounds) {
+        map.fitBounds(found.bounds, { padding: [30, 30] });
+        mostrarBeneficioDistrito(found.districtKey);
+        activarTab("distrito");
+      } else {
+        map.setView(found.latlng, 15);
+        if (found.marker && found.marker.openPopup) {
+          setTimeout(() => found.marker.openPopup(), 300);
+        }
       }
     }
   });
@@ -807,18 +827,21 @@ document.addEventListener("DOMContentLoaded", () => {
     btn.addEventListener("click", () => activarTab(btn.dataset.tab));
   });
 
-  // Botón de acción directa desde el módulo Ambiental & Hitos para encender y enfocar EIA-d Tramo I
+  // Botón de acción directa: enciende halo fucsia EIA-d Tramo I + Intercambios Viales (IVD) y hace zoom
   const btnFocusEiad = document.getElementById("btn-focus-eiad-t1");
   if (btnFocusEiad) {
     btnFocusEiad.addEventListener("click", () => {
       if (!map || !layerGroups.eiadTramo1) return;
-      const chk = document.querySelector("input[data-layer='eiadTramo1']");
-      if (chk && !chk.checked) {
-        chk.checked = true;
+      const chkEiad = document.querySelector("input[data-layer='eiadTramo1']");
+      if (chkEiad && !chkEiad.checked) chkEiad.checked = true;
+      if (!map.hasLayer(layerGroups.eiadTramo1)) map.addLayer(layerGroups.eiadTramo1);
+
+      if (layerGroups.ivd) {
+        const chkIvd = document.querySelector("input[data-layer='ivd']");
+        if (chkIvd && !chkIvd.checked) chkIvd.checked = true;
+        if (!map.hasLayer(layerGroups.ivd)) map.addLayer(layerGroups.ivd);
       }
-      if (!map.hasLayer(layerGroups.eiadTramo1)) {
-        map.addLayer(layerGroups.eiadTramo1);
-      }
+
       map.fitBounds(layerGroups.eiadTramo1.getBounds(), { padding: [38, 38] });
       registrarEvento("visualizar_eiad_tramo1", {});
     });
