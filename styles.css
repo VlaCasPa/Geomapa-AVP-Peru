@@ -9,6 +9,8 @@
   --t2-soft: #d1fae5;
   --t3: #0284c7;
   --t3-soft: #e0f2fe;
+  --eiad: #d946ef;
+  --eiad-soft: #fae8ff;
   --bg: #e2e8f0;
   --card: #ffffff;
   --text: #0f172a;
@@ -41,7 +43,7 @@ body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--tex
 }
 .bm-btn.active { background: #38bdf8; color: #0f172a; }
 
-/* ETIQUETAS DE TRAMOS (ÁMBAR / ESMERALDA / CELESTE) */
+/* ETIQUETAS DE TRAMOS (ÁMBAR / ESMERALDA / CELESTE / FUCSIA EIA-D) */
 .leaflet-div-icon.tramo-label-wrapper {
   background: transparent !important;
   border: none !important;
@@ -66,6 +68,7 @@ body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--tex
 .tramo-map-label.lbl-t1 { border-color: #ca8a04; color: #713f12; background: rgba(254, 249, 195, 0.97); }
 .tramo-map-label.lbl-t2 { border-color: #059669; color: #064e3b; background: rgba(209, 250, 229, 0.97); }
 .tramo-map-label.lbl-t3 { border-color: #0284c7; color: #0c4a6e; background: rgba(224, 242, 254, 0.97); }
+.tramo-map-label.lbl-eiad { border-color: #a21caf; color: #701a75; background: rgba(250, 232, 255, 0.98); }
 
 .tunnel-portal-badge {
   display: inline-flex;
@@ -148,7 +151,7 @@ body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--tex
 .brand-dot { width: 11px; height: 11px; border-radius: 50%; background: #38bdf8; box-shadow: 0 0 10px #38bdf8; flex-shrink: 0; }
 .brand-title { display: flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 700; letter-spacing: 0.3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .version-pill {
-  background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.45);
+  background: rgba(217, 70, 239, 0.22); color: #f5d0fe; border: 1px solid rgba(217, 70, 239, 0.5);
   font-size: 10px; font-weight: 800; padding: 1px 7px; border-radius: 999px; letter-spacing: 0.3px;
 }
 .brand-sub { display: block; font-size: 11px; color: #94a3b8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -192,26 +195,37 @@ body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--tex
 .tramo-btn.active { background: var(--navy); color: #fff; }
 .pill-dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
 
+/* LEYENDA FLOTANTE EN WEB: COMPLETA SIN SCROLL VERTICAL Y COMPACTA */
 .layers-card {
-  position: absolute; bottom: 22px; left: 14px; z-index: 500; background: #f1f5f9;
-  border-radius: 12px; width: 274px; box-shadow: 0 10px 28px rgba(15, 23, 42, 0.24); border: 1.5px solid #64748b;
-  font-size: 12px; overflow: hidden;
+  position: absolute; bottom: 16px; left: 14px; z-index: 500; background: #f1f5f9;
+  border-radius: 11px; width: 266px; box-shadow: 0 10px 28px rgba(15, 23, 42, 0.24); border: 1.5px solid #64748b;
+  font-size: 11px; overflow: hidden;
 }
 .layers-header {
-  background: #1e293b; color: #fff; padding: 9px 12px; font-weight: 700; display: flex;
+  background: #1e293b; color: #fff; padding: 7px 11px; font-size: 11.5px; font-weight: 700; display: flex;
   justify-content: space-between; align-items: center; cursor: pointer;
 }
-.layers-header button { background: none; border: none; color: #38bdf8; font-size: 16px; cursor: pointer; font-weight: 800; }
-.layers-body { padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; max-height: 380px; overflow-y: auto; background: #f8fafc; }
-.layers-group-title { font-size: 10.5px; font-weight: 800; text-transform: uppercase; color: #475569; letter-spacing: 0.4px; }
-.layers-body hr { border: none; border-top: 1px solid #cbd5e1; margin: 2px 0; }
-.layer-item { display: flex; align-items: center; gap: 8px; cursor: pointer; color: #0f172a; font-weight: 500; }
-.swatch { width: 16px; height: 6px; border-radius: 2px; display: inline-block; flex-shrink: 0; }
-.ico-legend {
-  width: 18px; height: 18px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
-  font-size: 9px; font-weight: 800; flex-shrink: 0;
+.layers-header button { background: none; border: none; color: #38bdf8; font-size: 15px; cursor: pointer; font-weight: 800; line-height: 1; }
+.layers-body {
+  padding: 8px 10px; display: flex; flex-direction: column; gap: 4.5px;
+  max-height: none; overflow-y: visible; background: #f8fafc;
 }
-.edi-micro-note { font-size: 10px; color: #475569; line-height: 1.35; margin-top: 4px; border-top: 1px dashed #94a3b8; padding-top: 5px; }
+.layers-group-title { font-size: 9.5px; font-weight: 800; text-transform: uppercase; color: #475569; letter-spacing: 0.4px; }
+.layers-body hr { border: none; border-top: 1px solid #cbd5e1; margin: 1.5px 0; }
+.layer-item {
+  display: flex; align-items: center; gap: 7px; cursor: pointer; color: #0f172a;
+  font-size: 11px; font-weight: 500; line-height: 1.2;
+}
+.layer-item input[type="checkbox"] { width: 13px; height: 13px; flex-shrink: 0; cursor: pointer; }
+.swatch { width: 15px; height: 5px; border-radius: 2px; display: inline-block; flex-shrink: 0; }
+.ico-legend {
+  width: 16px; height: 16px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+  font-size: 8.5px; font-weight: 800; flex-shrink: 0;
+}
+.edi-micro-note {
+  font-size: 9.2px; color: #475569; line-height: 1.28; margin-top: 3px;
+  border-top: 1px dashed #94a3b8; padding-top: 4px;
+}
 
 /* DASHBOARD DERECHO */
 .dashboard-pane {
@@ -244,7 +258,7 @@ body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--tex
 .tab-btn.active { color: var(--primary-dark); border-bottom-color: var(--primary); background: #e0f2fe; }
 .tab-btn.tab-env-highlight { position: relative; }
 .tab-dot-new {
-  display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #10b981;
+  display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #d946ef;
   margin-left: 3px; vertical-align: middle;
 }
 .tab-content { display: none; padding: 14px; overflow-y: auto; flex: 1; }
@@ -256,6 +270,7 @@ body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--tex
 .kpi-sky { background: #f0f9ff; border-color: #38bdf8; }
 .kpi-emerald { background: #ecfdf5; border-color: #10b981; }
 .kpi-violet { background: #f5f3ff; border-color: #a78bfa; }
+.kpi-fuchsia { background: #fdf4ff; border-color: #e879f9; }
 .kpi-label { display: block; font-size: 11px; font-weight: 600; color: #475569; margin-bottom: 3px; }
 .kpi-value { display: block; font-size: 17.5px; font-weight: 800; color: var(--navy); }
 .kpi-note { display: block; font-size: 10.5px; color: #64748b; margin-top: 2px; }
@@ -295,19 +310,19 @@ body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--tex
 .pillar-box span { font-size: 11px; color: #334155; line-height: 1.35; }
 
 /* ==========================================================================
-   ESTILOS NUEVO MÓDULO v2.0: AMBIENTAL, HITOS & CONECTIVIDAD (SOBRIO Y DIDÁCTICO)
+   ESTILOS MÓDULO v2.1: AMBIENTAL, HITOS & CONECTIVIDAD (FUCSIA DISTINTIVO)
    ========================================================================== */
 .env-hero-banner {
-  background: linear-gradient(135deg, #064e3b 0%, #0f172a 100%);
+  background: linear-gradient(135deg, #4a044e 0%, #0f172a 100%);
   color: #ffffff; border-radius: 12px; padding: 14px 15px; margin-bottom: 14px;
-  border: 1px solid #10b981; box-shadow: 0 4px 14px rgba(6, 78, 59, 0.2);
+  border: 1px solid #d946ef; box-shadow: 0 4px 14px rgba(112, 26, 117, 0.24);
 }
 .env-hero-top {
   display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; flex-wrap: wrap;
 }
 .env-status-pill {
-  display: inline-flex; align-items: center; gap: 5px; background: rgba(16, 185, 129, 0.22);
-  color: #a7f3d0; border: 1px solid #34d399; font-size: 10px; font-weight: 800;
+  display: inline-flex; align-items: center; gap: 5px; background: rgba(217, 70, 239, 0.24);
+  color: #f5d0fe; border: 1px solid #e879f9; font-size: 10px; font-weight: 800;
   padding: 3px 9px; border-radius: 999px; letter-spacing: 0.4px;
 }
 .env-waipa-tag {
@@ -315,13 +330,36 @@ body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--tex
   border: 1px solid rgba(250, 204, 21, 0.45); padding: 2px 8px; border-radius: 6px;
 }
 .env-hero-banner h3 { font-size: 14.5px; font-weight: 800; color: #ffffff; margin-bottom: 5px; }
-.env-hero-banner p { font-size: 11.8px; color: #cbd5e1; line-height: 1.45; margin-bottom: 10px; }
+.env-hero-banner p { font-size: 11.8px; color: #e2e8f0; line-height: 1.45; margin-bottom: 10px; }
+.env-hero-actions { display: flex; gap: 6px; }
 .btn-env-map-focus {
-  width: 100%; display: flex; align-items: center; justify-content: center; gap: 7px;
-  background: #10b981; color: #064e3b; border: none; padding: 8px 12px; border-radius: 8px;
-  font-size: 12px; font-weight: 800; cursor: pointer; transition: 0.18s;
+  flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px;
+  background: #d946ef; color: #ffffff; border: none; padding: 8px 10px; border-radius: 8px;
+  font-size: 11.5px; font-weight: 800; cursor: pointer; transition: 0.18s;
 }
-.btn-env-map-focus:hover { background: #34d399; color: #022c22; }
+.btn-env-map-focus:hover { background: #c026d3; }
+.btn-env-sat-quick {
+  display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+  background: rgba(255,255,255,0.14); color: #f8fafc; border: 1px solid rgba(255,255,255,0.35);
+  padding: 8px 10px; border-radius: 8px; font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap;
+}
+.btn-env-sat-quick:hover { background: rgba(255,255,255,0.24); }
+
+/* INDICADOR SHOVEL-READINESS (AVANCE DE HABILITACIÓN DEL CORREDOR) */
+.readiness-box {
+  background: #fdf4ff; border: 1.5px solid #f0abfc; border-radius: 10px; padding: 10px 12px; margin-bottom: 10px;
+}
+.readiness-head {
+  display: flex; justify-content: space-between; align-items: center; font-size: 11.5px; margin-bottom: 6px;
+}
+.readiness-head strong { color: #701a75; }
+.readiness-head span { font-weight: 800; color: #a21caf; }
+.readiness-bar {
+  display: flex; height: 12px; border-radius: 99px; overflow: hidden; background: #e2e8f0; margin-bottom: 6px;
+}
+.readiness-legend {
+  display: flex; justify-content: space-between; font-size: 10.2px; color: #475569; gap: 6px; flex-wrap: wrap;
+}
 
 /* SEMÁFORO DE MADUREZ TÉCNICO-AMBIENTAL POR TRAMO */
 .env-tramo-list { display: flex; flex-direction: column; gap: 8px; }
@@ -329,14 +367,14 @@ body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--tex
   border-radius: 10px; padding: 10px 12px; border: 1.5px solid #cbd5e1; background: #f8fafc;
 }
 .env-tramo-card.approved-t1 {
-  background: #ecfdf5; border-color: #10b981; border-left: 5px solid #059669;
+  background: #fdf4ff; border-color: #e879f9; border-left: 5px solid #c026d3;
 }
 .env-tramo-head {
   display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 4px; flex-wrap: wrap;
 }
 .env-tramo-head strong { font-size: 12.2px; color: var(--navy); }
 .badge-approved {
-  background: #059669; color: #ffffff; font-size: 10px; font-weight: 800;
+  background: #c026d3; color: #ffffff; font-size: 10px; font-weight: 800;
   padding: 2px 8px; border-radius: 999px; letter-spacing: 0.2px;
 }
 .badge-progress {
@@ -379,14 +417,14 @@ body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--tex
 }
 .tt-card {
   background: #0f172a; color: #ffffff; border-radius: 9px; padding: 8px 6px; text-align: center;
-  border-bottom: 3px solid #10b981;
+  border-bottom: 3px solid #38bdf8;
 }
 .tt-route { display: block; font-size: 9.8px; color: #cbd5e1; line-height: 1.25; margin-bottom: 3px; font-weight: 600; }
-.tt-min { display: block; font-size: 14px; font-weight: 800; color: #34d399; }
+.tt-min { display: block; font-size: 14px; font-weight: 800; color: #38bdf8; }
 
 .calp-highlight-box {
   display: flex; align-items: center; gap: 11px; background: #ecfdf5; border: 1.5px solid #10b981;
-  border-radius: 10px; padding: 10px 12px;
+  border-radius: 10px; padding: 10px 12px; margin-bottom: 10px;
 }
 .calp-ico-badge {
   width: 36px; height: 36px; border-radius: 9px; background: #059669; color: #ffffff;
@@ -394,6 +432,13 @@ body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--tex
 }
 .calp-highlight-box strong { display: block; font-size: 12.2px; color: #064e3b; margin-bottom: 2px; }
 .calp-highlight-box span { display: block; font-size: 11.2px; color: #065f46; line-height: 1.35; }
+
+.citizen-card-box {
+  background: #f0f9ff; border: 1.5px solid #7dd3fc; border-radius: 10px; padding: 10px 12px;
+}
+.citizen-card-box strong { display: block; font-size: 12px; color: #0c4a6e; margin-bottom: 4px; }
+.citizen-card-box ul { margin-left: 16px; font-size: 11.2px; color: #1e293b; line-height: 1.4; }
+.citizen-card-box li { margin-bottom: 3px; }
 
 .pmo-author-note {
   background: #f8fafc; border-left: 3px solid #0284c7; padding: 8px 10px; border-radius: 6px;
@@ -647,7 +692,7 @@ body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--tex
   .bm-btn { padding: 4px 7px; font-size: 10px; }
 
   .layers-card { bottom: 12px; left: 10px; width: 230px; }
-  .layers-body { max-height: 200px; font-size: 11px; }
+  .layers-body { max-height: 220px; overflow-y: auto; font-size: 10.5px; }
 
   .quick-search-bar { padding: 6px 10px; }
   .quick-search-bar input { font-size: 11.5px; padding: 6px 8px; }
@@ -658,6 +703,7 @@ body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--tex
   .pillars-grid, .modal-triggers-grid, .glossary-grid, .env-specs-grid, .impact-metrics-grid { grid-template-columns: 1fr; }
   .travel-times-strip { grid-template-columns: repeat(3, 1fr); gap: 4px; }
   .tt-min { font-size: 12.5px; }
+  .env-hero-actions { flex-direction: column; }
 
   .modal-card { padding: 16px; border-radius: 12px; }
   .modal-card h2 { font-size: 16px; line-height: 1.25; }
