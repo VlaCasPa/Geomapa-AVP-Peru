@@ -1,36 +1,42 @@
-# Geoportal Ejecutivo WebGIS: Anillo Vial Periférico de Lima y Callao (AVP)
-Desarrollado por Ing. CIP Vladimir Casas Palomino
+# Geoportal Ejecutivo WebGIS v2.0: Anillo Vial Periférico de Lima y Callao (AVP)
+Desarrollado por **Ing. CIP Vladimir Casas Palomino** | Maestría en Gestión de la Construcción (UTP)
 
-Plataforma interactiva de inteligencia territorial y analítica geoespacial para el monitoreo estratégico del **Proyecto Anillo Vial Periférico (34.8 km)**, autopista urbana concesionada bajo modalidad APP que articula **11 distritos de Lima Metropolitana y 1 del Callao** con una inversión estimada de **US$ 3,400 millones**.
+Plataforma interactiva de inteligencia territorial, gestión ambiental y analítica geoespacial para el monitoreo estratégico del **Proyecto Anillo Vial Periférico (34.8 km)**, autopista urbana concesionada bajo modalidad APP que articula **11 distritos de Lima Metropolitana y 1 del Callao** con una inversión estimada de **US$ 3,400 millones**.
+
+---
+
+## Novedades de la Versión 2.0 (Corte Oficial: Diciembre 2026)
+
+1. **Nuevo Módulo Ejecutivo "Ambiental & Hitos":**
+   * **Aprobación del EIA-d del Tramo I (8.7 km):** Sistematización técnica y territorial del Estudio de Impacto Ambiental Detallado aprobado entre el **Óvalo 200 Millas** y el **Óvalo Naranjal** (conectando Callao, San Martín de Porres, Los Olivos e Independencia), con sincronización cartográfica directa en el mapa Leaflet.
+   * **Avance de Ingeniería (2 EDI Aprobados):** Integración de hitos de aprobación de Estudios Definitivos de Ingeniería hacia el inicio de obras físicas.
+   * **Semáforo de Madurez por Tramo:** Seguimiento diferenciado entre el Tramo I habilitado, la remediación ambiental del ex vertedero *La Vizcachera* en el Tramo II (Mes 78) y el *Parque Lineal Separadora Industrial* en el Tramo III.
+2. **Aceleración Predial y Reconocimiento Internacional:**
+   * Incorporación del avance del mecanismo **CALP** (**174 cheques entregados por más de S/ 86 millones**) para el pago directo y ágil a propietarios.
+   * Registro del **Premio Internacional WAIPA 2026** obtenido por **PROINVERSIÓN** por su gestión del proyecto hacia la ejecución.
+3. **Indicadores Socioeconómicos y Conectividad Metropolitana (Estudio ProInversión – Dra. Roxana Barrantes Cáceres):**
+   * Reducción a la mitad (**-50 %**) en los tiempos de viaje en Lima y Callao (**hasta 205 horas/año** recuperadas por conductor frecuente).
+   * **+20.7 %** de mejora en el acceso efectivo a oportunidades de empleo y educación, y proyección de **1,146 nuevas licencias** de edificación adicionales por año desde 2034.
+   * Tiempos expresos interdistritales: **Ate – Independencia (15 min)**, **Ate – San Juan de Lurigancho (10 min)** y **SJL – Independencia (5 min)**.
 
 ---
 
 ## Motivo y Propósito del Portal
 
-Los megaproyectos de infraestructura vial urbana involucran miles de datos dispersos entre resoluciones ministeriales, cuadros de coordenadas UTM, planos de planta, cronogramas de inversión y estudios socioambientales. 
+Los megaproyectos de infraestructura vial urbana involucran miles de datos dispersos entre resoluciones ministeriales, instrumentos ambientales, cuadros de coordenadas UTM, planos de planta y cronogramas de inversión. 
 
-Este geoportal nace con el objetivo de **sintetizar y estructurar esa complejidad técnica en una herramienta visual de soporte a la toma de decisiones**, demostrando cómo la integración de **Ingeniería Civil + Gestión de Proyectos (PMBOK / Design Thinking) + Analítica Geoespacial (ConTech / WebGIS)** permite monitorear obras de gran escala con claridad gerencial.
-
----
-
-## Beneficios Clave de Contar con este Geoportal
-
-1. **Visión Integral y Multicapa del Corredor (34.8 km):** Permite inspeccionar simultáneamente los ejes troncales de los **Tramos I, II y III**, el polígono oficial del Derecho de Vía (**2,798 vértices** según **R.M. N.° 869-2025-MTC/01.02**) y las **46 obras singulares** (12 Intercambios Viales, 24 Pasos a Desnivel, 2 Túneles de 4.22 km, Viaducto Av. El Sol de 1.41 km, 5 Peajes y cruces especiales).
-2. **Soporte Financiero y Contractual a Nivel Gerencial:** Consolida indicadores macroeconómicos (**US$ 3,400 millones** de inversión, impacto de **2.5 % en el PBI de Lima**, **4.5 millones de beneficiarios**), la curva de desembolsos **CAPEX 2025–2029** y los plazos clave por tramo.
-3. **Lectura Territorial por Jurisdicción (12 Distritos):** Al seleccionar cualquier distrito atravesado por el proyecto (*Callao, San Martín de Porres, Los Olivos, Independencia, Comas, San Juan de Lurigancho, Lurigancho-Chosica, El Agustino, Santa Anita, Ate, La Molina y San Luis*), se despliega el análisis específico de conectividad multimodal, logística urbana y revalorización que aporta la obra.
-4. **Módulo de Lectura de Sustento Técnico Integrado:** Incluye un visor documental interactivo dentro de la misma aplicación web con tablas comparativas, gráficos financieros y trazabilidad normativa oficial.
-5. **Modelamiento de Gestión Predial e Interferencias:** Incorpora un simulador referencial de flujos y plazos basado en el **TUO del D. Leg. N.° 1192** y los estándares socioambientales del **BID y Banco Mundial**, replicable a cualquier proyecto de infraestructura lineal.
+Este geoportal nace con el objetivo de **sintetizar y estructurar esa complejidad técnica en una herramienta visual de soporte a la toma de decisiones**, demostrando cómo la integración de **Ingeniería Civil + Gestión de Proyectos (PMBOK / Design Thinking) + Analítica Geoespacial (ConTech / WebGIS)** permite monitorear obras de gran escala con claridad gerencial tanto en computadora como en dispositivos móviles.
 
 ---
 
 ## Estructura del Repositorio
 
 ```text
-Geomapa-Anillo-Vial/
-├── index.html          # Estructura del visor WebGIS, dashboard gerencial y módulo de sustento técnico
-├── styles.css          # Hoja de estilos corporativa, diseño editorial y responsivo
-├── app.js              # Lógica geoespacial (Leaflet), simulador PMBOK y conexión Firebase
-├── README.md           # Documentación general del repositorio
+Geomapa-AVP-Peru/
+├── index.html          # Visor WebGIS v2.0, 5 módulos gerenciales (incl. Ambiental & Hitos) y Sustento Técnico
+├── styles.css          # Hoja de estilos corporativa, paleta cromática por tramo y diseño responsivo blindado
+├── app.js              # Lógica geoespacial (Leaflet), capa EIA-d Tramo I, simulador PMBOK y Firebase
+├── README.md           # Documentación técnica y funcional de la versión 2.0
 └── data/               # Capas vectoriales depuradas en WGS84 (EPSG:4326)
     ├── DERECHO DE VIA.geojson
     ├── TRAZO TRAMO I.geojson
@@ -42,4 +48,5 @@ Geomapa-Anillo-Vial/
     ├── VIADUCTO.geojson
     ├── PEAJES.geojson
     ├── CRUCES.geojson
-    └── DISTRITOS DE LIMA Y CALLAO.geojson
+    └── DISTRITOS DE LIMA Y CALLAO (2).geojson
+```
